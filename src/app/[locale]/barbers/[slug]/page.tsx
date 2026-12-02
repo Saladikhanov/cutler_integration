@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { BarIntent } from "@/components/BarIntent";
 import { BarberHero } from "@/components/BarberHero";
+import { PageLoader } from "@/components/PageLoader";
 import { BarberWorks } from "@/components/BarberWorks";
 import { BookingButton } from "@/components/BookingButton";
 import { Link } from "@/i18n/navigation";
@@ -102,7 +103,7 @@ async function BarberContent({ params }: Props) {
 
 export default function BarberPage({ params }: Props) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoader />}>
       <BarberContent params={params} />
     </Suspense>
   );

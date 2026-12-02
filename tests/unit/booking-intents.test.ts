@@ -87,6 +87,14 @@ describe("applyIntent", () => {
     );
   });
 
+  it("clears the service-first route when the next opening is another button (default intent)", () => {
+    const w = widgetWithInternals();
+    applyIntent(w, { kind: "service", productId: "333" }, "111111");
+    applyIntent(w, { kind: "default" }, "111111");
+    expect(w._url.postfix).toBe("");
+    expect(w.setBranch).toHaveBeenCalledWith("111111");
+  });
+
   it("falls back to the branch for a service without a barber when the widget's internals are not there", () => {
     const w = widget();
     applyIntent(w, { kind: "service", productId: "333" }, "111111");
