@@ -14,8 +14,14 @@ test.beforeEach(async ({ page }) => {
 const SLOT = '[data-hero-photo], [data-placeholder="photo"]';
 
 test.describe("home hero: the barbershop photo slot", () => {
-  test("is there and above the wordmark so the letters sit behind it", async ({ page }) => {
+  test("wide screens: a smaller frame above the wordmark, so some letters sit behind it", async ({
+    page,
+  }) => {
     await page.goto("/");
+    test.skip(
+      (page.viewportSize()?.width ?? 0) < 640,
+      "phones have the full-bleed photo, tested below",
+    );
     const photo = page.locator(SLOT);
     await expect(photo).toBeVisible();
 
@@ -31,6 +37,9 @@ test.describe("home hero: the barbershop photo slot", () => {
     const overlapH = Math.min(w.y + w.height, p.y + p.height) - Math.max(w.y, p.y);
     expect(overlapW, "the picture overlaps the wordmark").toBeGreaterThan(20);
     expect(overlapH, "the picture overlaps the wordmark").toBeGreaterThan(10);
+    // The frame is a small part of the sign: it never hides more than half of the letters' height.
+    expect(overlapH, "the frame stays small").toBeLessThan(w.height * 0.5);
+    expect(p.width, "a smaller frame than before (it was 380 px wide)").toBeLessThanOrEqual(290);
 
     // At the middle of the overlap, the topmost element is the picture, not a letter.
     const cx = Math.max(w.x, p.x) + overlapW / 2;
@@ -40,6 +49,40 @@ test.describe("home hero: the barbershop photo slot", () => {
       [cx, cy, SLOT],
     );
     expect(topmostIsPhoto).toBe(true);
+  });
+
+  test("phones: the photo fills the hero behind a white sign, and nothing indicates how many photos there are", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 640,
+      "wide screens keep the framed photo, tested above",
+    );
+    const photo = page.locator("[data-hero-photo]");
+    test.skip(
+      (await photo.count()) === 0,
+      "no home photos in the dataset (then the small slot stays)",
+    );
+    await expect(photo).toBeVisible();
+
+    const hero = (await page.locator("main section").first().boundingBox())!;
+    const p = (await photo.boundingBox())!;
+    expect(p.x).toBeLessThanOrEqual(1);
+    expect(Math.abs(p.width - hero.width)).toBeLessThanOrEqual(2);
+    expect(Math.abs(p.height - hero.height)).toBeLessThanOrEqual(2);
+
+    // The sign is in front of the photo and white, so it reads on the dark veil in both themes.
+    const wordmarkBox = page.locator("[data-hero-wordmark]");
+    const w = (await wordmarkBox.boundingBox())!;
+    const topmostIsSign = await page.evaluate(
+      ([x, y]) =>
+        !!document.elementFromPoint(Number(x), Number(y))?.closest("[data-hero-wordmark]"),
+      [w.x + w.width / 2, w.y + w.height / 2],
+    );
+    expect(topmostIsSign).toBe(true);
+    await expect(wordmarkBox).toHaveCSS("color", "rgb(254, 254, 254)");
+    await expect(page.locator(".hero-scrim")).toBeVisible();
   });
 
   test("never covers the heading or the Book button", async ({ page }) => {

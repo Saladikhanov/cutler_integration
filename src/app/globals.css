@@ -66,6 +66,9 @@ html[data-bar="on"] {
 }
 
 @theme {
+  /* Text over a photograph: always the light ink, in both themes (the photo and its dark scrim stay dark either way). */
+  --color-photo-ink: #fefefe;
+
   /*
     Corner radii: square, by decision (2026-11-01). The EasyWeek widget has 10px and 16px corners that we
     cannot restyle; we prefer our own sharp look. The tokens stay so a change is one line.
@@ -317,6 +320,13 @@ html[data-bar="on"] {
     animation: lift 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms both;
   }
 
+  /* The same lift, from the sm breakpoint up: on a phone the hero photo fills the screen and must not move. */
+  @media (min-width: 40rem) {
+    .lift-wide {
+      animation: lift 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms both;
+    }
+  }
+
   /* A barber page: the person appears first, then the name rises from behind their head and shoulders. */
   .person-in {
     animation: fade-in 700ms ease-out both;
@@ -486,6 +496,15 @@ html[data-bar="on"] {
   }
 }
 
+/* On a phone the wordmark has 1 rem of side padding: drift no further than that, so no letter is cut at the screen edge. */
+@media (max-width: 39.99rem) {
+  @keyframes drift {
+    to {
+      transform: translateX(-1rem);
+    }
+  }
+}
+
 /*
   The map (specs/002-shop-map-directions): the library's one-finger and wheel hint on the site's own ground and font,
   square, in both themes. Everything else on the map is styled in code from the same tokens.
@@ -541,4 +560,14 @@ html[data-hero-logo="on"] [data-header-logo] {
   html[data-hero-logo="on"] [data-header-logo] {
     transition: none;
   }
+}
+
+/*
+  The veil over the home hero's photo on phones (docs/design.md): an even dark layer, a little darker toward the bottom
+  where the tagline and Book sit, so white type stays readable on every photo, the pale ones too.
+*/
+.hero-scrim {
+  background:
+    linear-gradient(to bottom, rgb(34 34 34 / 0.5), rgb(34 34 34 / 0.5)),
+    linear-gradient(to top, rgb(34 34 34 / 0.55), transparent 45%);
 }

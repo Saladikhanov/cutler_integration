@@ -37,9 +37,9 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
             image={photo.image}
             alt={photo.alt}
             width={1200}
-            sizes="(min-width: 640px) 30vw, 50vw"
+            sizes="(min-width: 640px) 22vw, 100vw"
             priority={index === 0}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-[50%_30%]"
           />
         </div>
       ))}
