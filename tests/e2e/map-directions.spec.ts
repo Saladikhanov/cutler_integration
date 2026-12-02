@@ -83,7 +83,14 @@ test.describe("directions in the contact section", () => {
     await prepare(page);
     await page.goto("/en");
     test.skip((await page.locator(`${SECTION} details`).count()) === 0, "no confirmed destination");
-    await expect(page.locator(SECTION).getByRole("link", { name: /Open in maps/ })).toBeVisible();
+    // While the map loads (and if it cannot start) its panel offers the same link, so take the section's own: it is
+    // the first in the page, beside the address.
+    await expect(
+      page
+        .locator(SECTION)
+        .getByRole("link", { name: /Open in maps/ })
+        .first(),
+    ).toBeVisible();
   });
 
   test.describe("with scripts disabled", () => {
