@@ -23,7 +23,7 @@ export const siteSettings = defineType({
       type: "array",
       of: [defineArrayMember({ type: "localizedImage" })],
       description:
-        "Photos of the barbershop for the top of the home page, up to four, shown one after another with a fade. Portrait 3:4, for example 1200 x 1600 px. Real CUTLER photos only, with no text or logo in them.",
+        "Photos of the barbershop for the top of the home page, up to four, shown one after another with a fade. Portrait 3:4, for example 1200 x 1600 px. Real CUTLER photos only, with no text or logo in them. On phones the photo fills the screen and is cropped to its middle two thirds: open each photo and drag its focus point (hotspot) over the part that must stay in view.",
       validation: (rule) => rule.max(4),
     }),
     defineField({

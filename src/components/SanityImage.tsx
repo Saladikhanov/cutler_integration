@@ -13,6 +13,8 @@ type Props = {
   native?: boolean;
   /** With `native`: an extra cap on the height (a CSS length such as "62svh"); the smaller of the two wins. */
   maxHeight?: string;
+  /** For a cropped (`object-cover`) picture: which part stays in view, as a CSS `object-position`. */
+  objectPosition?: string;
 };
 
 /**
@@ -28,6 +30,7 @@ export function SanityImage({
   priority,
   native,
   maxHeight,
+  objectPosition,
 }: Props) {
   const dimensions = imageDimensions(image?.asset?._ref);
   if (!image || !dimensions) return null;
@@ -42,12 +45,17 @@ export function SanityImage({
       priority={priority}
       draggable={false}
       style={
-        native
+        native || objectPosition
           ? {
-              maxWidth: dimensions.width,
-              maxHeight: maxHeight
-                ? `min(${dimensions.height}px, ${maxHeight})`
-                : dimensions.height,
+              ...(native
+                ? {
+                    maxWidth: dimensions.width,
+                    maxHeight: maxHeight
+                      ? `min(${dimensions.height}px, ${maxHeight})`
+                      : dimensions.height,
+                  }
+                : {}),
+              ...(objectPosition ? { objectPosition } : {}),
             }
           : undefined
       }

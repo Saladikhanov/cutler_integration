@@ -85,6 +85,32 @@ test.describe("home hero: the barbershop photo slot", () => {
     await expect(page.locator(".hero-scrim")).toBeVisible();
   });
 
+  test("shows the photos in a random order, so the first picture can differ between visits", async ({
+    page,
+  }) => {
+    const first = async (random: number) => {
+      await page.addInitScript(`Math.random = () => ${random};`);
+      await page.goto("/");
+      const photo = page.locator("[data-hero-photo]");
+      test.skip((await photo.count()) === 0, "no home photos in the dataset");
+      const order = (await photo.getAttribute("data-order"))!.split(",").map(Number);
+      expect([...order].sort()).toEqual([...order.keys()]);
+      const shown = Number(await photo.getAttribute("data-current"));
+      expect(shown).toBe(order[0]);
+      // The picture that is visible is the one `data-current` names, the others are transparent.
+      const opacities = await photo
+        .locator("> [data-i]")
+        .evaluateAll((layers) => layers.map((el) => Number(getComputedStyle(el).opacity)));
+      expect(opacities[shown]).toBe(1);
+      expect(opacities.filter((o) => o === 1)).toHaveLength(1);
+      return shown;
+    };
+    // With the lowest random number the shuffle starts with photo 2, with the highest with photo 1.
+    const low = await first(0);
+    const high = await first(0.999999);
+    expect(low).not.toBe(high);
+  });
+
   test("never covers the heading or the Book button", async ({ page }) => {
     await page.goto("/");
     for (const target of [

@@ -563,6 +563,21 @@ html[data-hero-logo="on"] [data-header-logo] {
 }
 
 /*
+  Which of the home hero's photos shows: the one `data-current` names (set by the inline script before the first paint,
+  then by HomePhotoRotation), with a fade between them. Up to four photos, as in the Studio.
+*/
+[data-hero-photo] > [data-i] {
+  opacity: 0;
+}
+
+[data-hero-photo][data-current="0"] > [data-i="0"],
+[data-hero-photo][data-current="1"] > [data-i="1"],
+[data-hero-photo][data-current="2"] > [data-i="2"],
+[data-hero-photo][data-current="3"] > [data-i="3"] {
+  opacity: 1;
+}
+
+/*
   The veil over the home hero's photo on phones (docs/design.md): an even dark layer, a little darker toward the bottom
   where the tagline and Book sit, so white type stays readable on every photo, the pale ones too.
 */
