@@ -213,14 +213,21 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
       if (passed && !ready && now >= revealAt) {
         ready = true;
         callbacks.current.onReady();
-        waveStart = now + 60;
       }
+      // The flat wordmark is hidden by React re-rendering the wrapper, which on a busy phone can take longer than a few
+      // frames; the first roll waits until that has actually happened, or the flat letters show behind the flip.
+      if (
+        ready &&
+        !Number.isFinite(waveStart) &&
+        element.parentElement?.dataset.wordmark3d === "ready"
+      )
+        waveStart = now + 60;
       if (ready && times.length >= WATCH_FRAMES) {
         const average = times.reduce((sum, value) => sum + value, 0) / times.length;
         if (average > MAX_WATCH_MS) return fail();
         times.length = 0;
       }
-      const moving = waving || !ready;
+      const moving = waving || !ready || !Number.isFinite(waveStart);
       if (moving) schedule();
       else last = 0;
     };
@@ -317,6 +324,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
         fit();
         repeat = window.setInterval(() => {
           if (!ready || !visible || document.hidden) return;
+          if (element.parentElement?.dataset.wordmark3d !== "ready") return;
           waveStart = performance.now();
           schedule();
         }, REPEAT_MS);

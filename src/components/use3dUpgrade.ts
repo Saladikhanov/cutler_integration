@@ -35,6 +35,8 @@ export function use3dUpgrade(
   const [failed, setFailed] = useState(false);
   const [Canvas, setCanvas] = useState<ComponentType<Upgrade3dProps> | null>(null);
   const loader = useRef(load);
+  // The canvas component, once it has been downloaded: set when the page is shown again after a visit to another page.
+  const loaded = useRef<ComponentType<Upgrade3dProps> | null>(null);
   useEffect(() => {
     loader.current = load;
   });
@@ -42,6 +44,12 @@ export function use3dUpgrade(
   // flat -> loading, once the page has loaded and the browser has a moment.
   useEffect(() => {
     if (!enabled || failed || !canUseWordmark3D(readWordmarkSignals())) return;
+    // The page is back from another one (its effects run again, its state was kept) and the canvas starts afresh: show
+    // the flat wordmark until it has passed its test again, and do not download it a second time.
+    if (loaded.current) {
+      setState("loading");
+      return;
+    }
     let cancelled = false;
     let idle: number | undefined;
     let timer: number | undefined;
@@ -51,8 +59,11 @@ export function use3dUpgrade(
         .current()
         .then((component) => {
           if (cancelled) return;
+          loaded.current = component;
           setCanvas(() => component);
-          setState("loading");
+          // Never take "ready" back: when the page comes back from another one the canvas may already have passed its
+          // test by the time this download resolves, and the flat version must not show behind it again.
+          setState((current) => (current === "ready" ? current : "loading"));
         })
         .catch(() => {
           if (!cancelled) setFailed(true);
