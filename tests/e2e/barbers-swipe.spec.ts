@@ -32,6 +32,25 @@ test.describe("barbers row on a phone", () => {
     await expect(page.getByRole("button", { name: "Наступний барбер" }).first()).toBeHidden();
   });
 
+  test("coming back from a barber's page returns to the card that was opened", async ({ page }) => {
+    await page.goto("/barbers");
+    const row = page.getByRole("group", { name: "Барбери" }).first();
+    await expect(page.getByText(/^1 \/ (\d+)$/).first()).toBeVisible();
+    const count = await row.locator("article").count();
+    test.skip(count < 3, "needs at least three barbers");
+    // Swipe to the third card.
+    await row.evaluate((element) => {
+      const card = element.querySelectorAll("article")[2] as HTMLElement;
+      element.scrollTo({ left: card.offsetLeft - (element.clientWidth - card.offsetWidth) / 2 });
+    });
+    await expect(page.getByText(/^3 \/ \d+$/).first()).toBeVisible();
+    await row.locator("article").nth(2).getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/barbers\/.+/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/barbers$/);
+    await expect(page.getByText(/^3 \/ \d+$/).first()).toBeVisible();
+  });
+
   test("the counter has a spoken form", async ({ page }) => {
     await page.goto("/en/barbers");
     await expect(page.getByText(/^Barber 1 of \d+$/).first()).toBeAttached();
@@ -49,5 +68,17 @@ test.describe("barbers row on a phone", () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);
+  });
+
+  test("a barber's page reveals the person, the glow and the name once the picture has loaded", async ({
+    page,
+  }) => {
+    await page.goto("/barbers");
+    const href = await page.locator('a[href*="/barbers/"]').first().getAttribute("href");
+    await page.goto(href ?? "/barbers");
+    await page.waitForLoadState("load");
+    // The mark that holds the entrance back is cleared when the file has arrived (or at the latest after 3 s).
+    await expect(page.locator("[data-person-pending]")).toHaveCount(0, { timeout: 5000 });
+    await expect(page.locator("h1")).toBeVisible();
   });
 });
