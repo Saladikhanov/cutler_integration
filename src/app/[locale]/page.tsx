@@ -3,10 +3,12 @@ import { BarberList } from "@/components/BarberList";
 import { ContactSection } from "@/components/ContactSection";
 import { BookingButton } from "@/components/BookingButton";
 import { HomePhotoRotation } from "@/components/HomePhotoRotation";
+import { HeroLogoWatch } from "@/components/HeroLogoWatch";
 import { Logo } from "@/components/Logo";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { ServiceList } from "@/components/ServiceList";
 import type { Locale } from "@/i18n/routing";
+import { heroLogoInitScript } from "@/lib/hero-logo";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getSiteSettings } from "@/lib/sanity/queries";
 
@@ -28,13 +30,16 @@ export default async function Home() {
         {/* The wordmark and the picture move as one group, so the picture always overlaps the wordmark. */}
         <div className="my-auto">
           {/* The giant wordmark rises into place on load and drifts sideways as the hero scrolls away. */}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden" data-hero-wordmark>
             <div className="drift">
               <div className="rise">
                 <Logo variant="wordmark" className="w-full" />
               </div>
             </div>
           </div>
+          {/* Hides the header's small logo before the first paint while this one is on screen; HeroLogoWatch keeps it current. */}
+          <script dangerouslySetInnerHTML={{ __html: heroLogoInitScript }} />
+          <HeroLogoWatch />
           {/* The picture sits above the wordmark, so the letters are behind it. The photos come from the Studio (up to four, fading in turn); a placeholder until the owner adds them. */}
           {photos.length > 0 ? (
             <HomePhotoRotation photos={photos.slice(0, 4)} className={slot} />

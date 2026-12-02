@@ -508,3 +508,37 @@ html[data-bar="on"] {
   outline-offset: -6px;
   box-shadow: none;
 }
+
+/*
+  One logo at a time on the home page. While the giant wordmark is on screen the header's wordmark is hidden; once the
+  giant one has scrolled away, C U T L E R enter one after another, and they leave again the same way when it comes back
+  (HeroLogoWatch sets data-hero-logo; --i is the letter's place, 0 to 5). Without scripts the attribute is never set, so
+  the whole wordmark always shows. The shapes move in the SVG's own units (3276 wide), so 140 is about a sixth of the
+  letter height. Each letter keeps its place and the link keeps its box, so nothing shifts. Hidden, the link itself is
+  `visibility: hidden`, after the letters have finished leaving, so it is out of the tab order and not announced.
+*/
+[data-header-letter] {
+  transition:
+    opacity 260ms ease-out,
+    transform 260ms ease-out;
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+html[data-hero-logo="on"] [data-header-letter] {
+  opacity: 0;
+  transform: translateY(140px);
+  transition-delay: calc((5 - var(--i)) * 35ms);
+}
+
+html[data-hero-logo="on"] [data-header-logo] {
+  visibility: hidden;
+  transition: visibility 0s linear 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-header-letter],
+  html[data-hero-logo="on"] [data-header-letter],
+  html[data-hero-logo="on"] [data-header-logo] {
+    transition: none;
+  }
+}

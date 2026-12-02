@@ -24,7 +24,7 @@ test.describe("home hero: the barbershop photo slot", () => {
       expect((await photo.innerText()).trim()).toBe("");
     }
 
-    const wordmark = page.getByRole("img", { name: /CUTLER/ }).nth(1); // the hero wordmark (the header one is first)
+    const wordmark = page.locator("[data-hero-wordmark]").getByRole("img", { name: /CUTLER/ }); // the header logo is hidden while this one shows
     const w = (await wordmark.boundingBox())!;
     const p = (await photo.boundingBox())!;
     const overlapW = Math.min(w.x + w.width, p.x + p.width) - Math.max(w.x, p.x);
