@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   bothLanguagesMessage,
+  geoPairMessage,
   isValidEasyweekId,
+  isValidGeoPair,
   isValidPhone,
   isValidTime,
   isValidSlug,
@@ -98,5 +100,39 @@ describe("isValidTime (HH:mm, 24 hours)", () => {
   it("rejects invalid times", () => {
     for (const time of ["", "9:30", "24:00", "12:60", "12-30", "noon", "10:00 "])
       expect(isValidTime(time)).toBe(false);
+  });
+});
+
+describe("isValidGeoPair (both coordinates or neither)", () => {
+  it("accepts a pair inside the ranges, edges included", () => {
+    expect(isValidGeoPair(48.466135, 35.0562421)).toBe(true);
+    expect(isValidGeoPair(90, 180)).toBe(true);
+    expect(isValidGeoPair(-90, -180)).toBe(true);
+    expect(isValidGeoPair(0, 0)).toBe(true);
+  });
+
+  it("accepts no coordinates at all (the field is optional)", () => {
+    expect(isValidGeoPair(undefined, undefined)).toBe(true);
+    expect(isValidGeoPair(null, null)).toBe(true);
+    expect(isValidGeoPair(undefined, null)).toBe(true);
+  });
+
+  it("rejects a half-filled pair", () => {
+    expect(isValidGeoPair(48.46, undefined)).toBe(false);
+    expect(isValidGeoPair(undefined, 35.05)).toBe(false);
+    expect(isValidGeoPair(48.46, null)).toBe(false);
+  });
+
+  it("rejects values outside latitude -90 to 90 and longitude -180 to 180, and non-numbers", () => {
+    expect(isValidGeoPair(90.1, 35)).toBe(false);
+    expect(isValidGeoPair(-90.1, 35)).toBe(false);
+    expect(isValidGeoPair(48, 180.1)).toBe(false);
+    expect(isValidGeoPair(48, -180.1)).toBe(false);
+    expect(isValidGeoPair(Number.NaN, 35)).toBe(false);
+    expect(isValidGeoPair(48, Number.POSITIVE_INFINITY)).toBe(false);
+  });
+
+  it("explains what to do in the message", () => {
+    expect(geoPairMessage).toMatch(/both latitude and longitude/i);
   });
 });

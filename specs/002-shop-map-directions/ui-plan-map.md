@@ -89,13 +89,13 @@ Desktop (md and up)                               Phone
 | Directions button | Прокласти маршрут | Get directions |
 | Group label for the three choices | Відкрити маршрут у застосунку | Open directions in |
 | App names | Google Maps · Apple Maps · Waze | the same (proper names) |
-| Panel name (accessible name of the region) | Карта: де знаходиться CUTLER | Map: where CUTLER is |
+| Panel name (accessible name of the region) | Мапа: де знаходиться CUTLER | Map: where CUTLER is |
 | Marker name | CUTLER | CUTLER |
 | Zoom in / Zoom out | Збільшити / Зменшити | Zoom in / Zoom out |
-| Touch hint | Щоб рухати карту, використовуйте два пальці | Use two fingers to move the map |
+| Touch hint | Щоб рухати мапу, використовуйте два пальці | Use two fingers to move the map |
 | Desktop hint | Щоб змінити масштаб, утримуйте Ctrl і прокручуйте | Hold Ctrl and scroll to zoom the map |
 | Desktop hint, Mac | Щоб змінити масштаб, утримуйте ⌘ і прокручуйте | Hold ⌘ and scroll to zoom the map |
-| Data-saver button | Показати карту | Show map |
+| Data-saver button | Показати мапу | Show map |
 | Attribution | © OpenStreetMap contributors · Protomaps | the same (proper names) |
 | Open in maps (existing) | already in the messages | already in the messages |
 

@@ -16,6 +16,21 @@ export const isValidTime = (value: string): boolean => TIME.test(value);
 /** EasyWeek branch, barber and service ids are plain numbers. */
 export const isValidEasyweekId = (value: string): boolean => /^\d+$/.test(value);
 
+export const geoPairMessage = "Enter both latitude and longitude, or neither.";
+
+/**
+ * The map position is both numbers or neither: latitude -90 to 90, longitude -180 to 180. A half-filled pair would
+ * put the marker and the directions in the wrong place, so it is an error and not a silent gap.
+ */
+export function isValidGeoPair(lat: unknown, lng: unknown): boolean {
+  const empty = (value: unknown) => value === undefined || value === null;
+  if (empty(lat) && empty(lng)) return true;
+  const number = (value: unknown): value is number =>
+    typeof value === "number" && Number.isFinite(value);
+  if (!number(lat) || !number(lng)) return false;
+  return lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+}
+
 export const bothLanguagesMessage = "Fill in both Ukrainian and English before publishing.";
 
 type LocalizedValue = { uk?: string | null; en?: string | null } | null | undefined;

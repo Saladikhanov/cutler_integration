@@ -1,17 +1,29 @@
 import { BookingButton } from "@/components/BookingButton";
+import { DirectionLinks } from "@/components/DirectionLinks";
+import { DirectionsMenu } from "@/components/DirectionsMenu";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Link } from "@/i18n/navigation";
-import { getTranslations } from "next-intl/server";
-import { getBarbers } from "@/lib/sanity/queries";
+import type { Locale } from "@/i18n/routing";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getDestination } from "@/lib/maps/destination";
+import { getBarbers, getShopDetails } from "@/lib/sanity/queries";
 
 /**
  * Site header, fixed to the top with a solid ground so it never overlaps the content: the wordmark (a
- * link home), then the language link, the theme toggle and the Book button, on every page (FR-003).
+ * link home), then the language link, the theme toggle, a secondary "Get directions" menu (while there is a confirmed
+ * destination, specs/002-shop-map-directions FR-018) and the Book button, on every page (FR-003).
  */
 export async function Header() {
-  const [t, barbers] = await Promise.all([getTranslations("Nav"), getBarbers()]);
+  const [t, tc, locale, barbers, shop] = await Promise.all([
+    getTranslations("Nav"),
+    getTranslations("Contact"),
+    getLocale() as Promise<Locale>,
+    getBarbers(),
+    getShopDetails(),
+  ]);
+  const destination = shop ? getDestination(shop, locale) : null;
   return (
     <header className="fade-in sticky top-0 z-40 border-b-3 border-ink bg-bg">
       <div className="flex h-18 w-full items-center justify-between gap-4 px-4 sm:px-6">
@@ -32,6 +44,15 @@ export async function Header() {
           {/* Below 360 px there is no room; the footer always has the language links. */}
           <LanguageSwitcher variant="other" className="hidden min-[360px]:block" />
           <ThemeToggle />
+          {destination && (
+            <DirectionsMenu label={tc("directions.button")}>
+              <DirectionLinks
+                destination={destination}
+                className="flex flex-col gap-2"
+                linkClassName="inline-flex min-h-11 w-full items-center justify-center bg-bg px-6 text-ui text-ink transition-colors duration-150 hover:bg-ink hover:text-bg active:bg-ink active:text-bg motion-reduce:transition-none"
+              />
+            </DirectionsMenu>
+          )}
           <BookingButton location="header" className="max-md:hidden" />
         </div>
       </div>

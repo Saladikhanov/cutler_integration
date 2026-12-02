@@ -69,6 +69,13 @@
     "title": "Контакти",
     "openMap": "Відкрити на мапі",
     "googleMaps": "Google Maps",
+    "directions": {
+      "button": "Прокласти маршрут",
+      "group": "Відкрити маршрут у застосунку",
+      "google": "Google Maps",
+      "apple": "Apple Maps",
+      "waze": "Waze"
+    },
     "closed": "Зачинено",
     "networks": {
       "instagram": "Instagram",

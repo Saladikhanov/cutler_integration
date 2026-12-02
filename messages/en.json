@@ -69,6 +69,13 @@
     "title": "Contacts",
     "openMap": "Open in maps",
     "googleMaps": "Google Maps",
+    "directions": {
+      "button": "Get directions",
+      "group": "Open directions in",
+      "google": "Google Maps",
+      "apple": "Apple Maps",
+      "waze": "Waze"
+    },
     "closed": "Closed",
     "networks": {
       "instagram": "Instagram",

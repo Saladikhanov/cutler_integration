@@ -1,10 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ContactLink } from "@/components/ContactLink";
+import { DirectionsPicker } from "@/components/DirectionsPicker";
 import { VisuallyHidden } from "@/components/VisuallyHidden";
 import { buttonClasses } from "@/components/Button";
 import type { Locale } from "@/i18n/routing";
 import { formatPhone, phoneHref } from "@/lib/format";
 import { groupHours } from "@/lib/hours";
+import { getDestination } from "@/lib/maps/destination";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getShopDetails } from "@/lib/sanity/queries";
 
@@ -26,7 +28,8 @@ const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 /**
  * Where the shop is and how to reach it: address, a map link, opening hours as a list of days, the phone and the
  * social links. Each item appears only when the owner has entered it; with nothing entered there is no section.
- * No reviews or ratings (FR-029), and no embedded map (it would load a third party before consent).
+ * No reviews or ratings (FR-029). A "Get directions" action (the three navigation apps) appears while there are
+ * confirmed coordinates or a confirmed address (specs/002-shop-map-directions); the map itself is a later slice.
  */
 export async function ContactSection() {
   const [locale, t, shop] = await Promise.all([
@@ -41,8 +44,15 @@ export async function ContactSection() {
   const note = pickLocale(shop.hoursNote, locale);
   const tel = phoneHref(shop.phone);
   const social = (shop.social ?? []).filter((item) => item.url);
+  const destination = getDestination(shop, locale);
   const hasAnything =
-    address || shop.mapUrl || shop.googleMapsListingUrl || hours || tel || social.length > 0;
+    address ||
+    destination ||
+    shop.mapUrl ||
+    shop.googleMapsListingUrl ||
+    hours ||
+    tel ||
+    social.length > 0;
   if (!hasAnything) return null;
 
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -55,9 +65,10 @@ export async function ContactSection() {
           {t("title")}
         </h2>
         <div className="grid gap-10 md:col-span-2 md:grid-cols-2">
-          {(address || shop.mapUrl || shop.googleMapsListingUrl) && (
+          {(address || destination || shop.mapUrl || shop.googleMapsListingUrl) && (
             <div className="flex flex-col items-start gap-3">
               {address && <p className="text-body">{address}</p>}
+              {destination && <DirectionsPicker destination={destination} />}
               {shop.mapUrl && (
                 <ContactLink
                   method="maps"
