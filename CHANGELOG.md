@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.6.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.5.0...cutler-v0.6.0) (2026-12-02)
+
+
+### Features
+
+* **home:** show customer reviews from EasyWeek on the home page ([6bbf5d3](https://github.com/Saladikhanov/cutler_integration/commit/6bbf5d3d3fb65bdb03e8331ce024fae6bcc1ce46))
+* **home:** show customer reviews from EasyWeek on the home page ([a991e47](https://github.com/Saladikhanov/cutler_integration/commit/a991e4770dceae4a642b2a5ba318dea037122431))
+
+
+### Bug Fixes
+
+* **home:** finish the hero photo wipe at the end of the transition ([5a6d0ee](https://github.com/Saladikhanov/cutler_integration/commit/5a6d0ee6a241c2a86945b8afc453c5c29638f4f2))
+* **home:** finish the hero photo wipe at the end of the transition ([220f04d](https://github.com/Saladikhanov/cutler_integration/commit/220f04da774e8df78f8ffbbdd09638ffa8c39036))
+* **home:** load sharper photos for the 3D hero canvas ([cfbb023](https://github.com/Saladikhanov/cutler_integration/commit/cfbb023b0bd7d1433fef7e58802318d35e457380))
+* **home:** make the wordmark roll again and stop the flash when coming back to the home page ([addf33a](https://github.com/Saladikhanov/cutler_integration/commit/addf33ae3204563bbb2a2c3b7e0bd667ca57223a))
+* **home:** no flash of the header logo and bottom bar when coming back with Back ([2e33e47](https://github.com/Saladikhanov/cutler_integration/commit/2e33e47835f181a4c7f1c44a7d988f4cf496d631))
+* **home:** stop back-navigation flash and sharpen 3D hero photos ([30d8709](https://github.com/Saladikhanov/cutler_integration/commit/30d8709133977110585986fa8db29d7beadc4fb9))
+* **home:** stop the header logo and bottom bar flashing when coming back with Back ([badc96e](https://github.com/Saladikhanov/cutler_integration/commit/badc96ed1b85d984a1e21b86bc022e396ec87ffe))
+* **home:** wordmark roll and no flash when coming back to the home page ([b3aac3e](https://github.com/Saladikhanov/cutler_integration/commit/b3aac3e0ca7cda66de953b7b51960ffa4145d7f3))
+
 ## [0.5.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.4.0...cutler-v0.5.0) (2026-12-02)
 
 
