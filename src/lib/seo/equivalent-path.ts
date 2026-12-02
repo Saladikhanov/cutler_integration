@@ -14,7 +14,7 @@ function splitPath(pathname: string): { locale: Locale; rest: string[] } {
 
 function isKnownRoute(rest: string[]): boolean {
   if (rest.length === 0) return true;
-  if (rest.length === 1) return rest[0] === "barbers";
+  if (rest.length === 1) return rest[0] === "barbers" || rest[0] === "privacy";
   if (rest.length === 2) return rest[0] === "barbers" && SLUG.test(rest[1]);
   return false;
 }
