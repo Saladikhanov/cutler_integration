@@ -15,7 +15,7 @@
   --surface: #f2f2f0;
   --ink: #222222;
   --muted: #5a5a5a;
-  --accent: #edee1b;
+  --accent: #ffa500;
   --on-accent: #222222;
 }
 
@@ -37,7 +37,7 @@ html[data-bar="on"] {
     --surface: #2c2c2c;
     --ink: #fefefe;
     --muted: #a8a8a8;
-    --accent: #edee1b;
+    --accent: #ffa500;
     --on-accent: #222222;
   }
 }
@@ -48,7 +48,7 @@ html[data-bar="on"] {
   --surface: #2c2c2c;
   --ink: #fefefe;
   --muted: #a8a8a8;
-  --accent: #edee1b;
+  --accent: #ffa500;
   --on-accent: #222222;
 }
 

@@ -26,8 +26,8 @@ Tested against the real widget on a phone and on desktop on 2026-11-01. Theme: *
 |---|---|---|
 | Content background | `#FEFEFE` | white cards, our `--bg` light value |
 | Text color | `#000000` | text on the cards, and the color of the widget's back arrow and close icons (those are drawn at about 40% opacity, so black gives the most contrast, about 2.8:1) |
-| Brand color | `#EDEE1B` | our neon; EasyWeek puts dark text on it (the Next button reads black on neon) |
-| Accent color | `#EDEE1B` | the selected service outline and check circle |
+| Brand color | `#FFA500` (was `#EDEE1B`) | our accent, changed 2026-12-02: **set in EasyWeek by the owner**, not by the site; EasyWeek puts dark text on it (the Next button reads black on neon) |
+| Accent color | `#FFA500` (was `#EDEE1B`) | the selected service outline and check circle |
 | Background | `#E6E6E3` | light grey behind the white cards, so the cards separate and the icons stay visible |
 
 What this gives: white cards with 16 px corners on a light grey page, neon Next button with black text, neon
