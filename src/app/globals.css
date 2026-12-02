@@ -585,9 +585,15 @@ html[data-hero-logo="on"] [data-header-logo] {
   transition: visibility 0s linear 450ms;
 }
 
-html[data-hero-logo-instant] [data-header-letter],
-html[data-hero-logo-instant] [data-header-logo] {
+html[data-arrival] [data-header-letter],
+html[data-arrival] [data-header-logo],
+html[data-arrival] [data-mobile-bar] {
   transition: none;
+}
+
+html[data-bar="off"] [data-mobile-bar] {
+  visibility: hidden;
+  transform: translateY(100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
