@@ -26,6 +26,10 @@ describe("tagsForDocument (contracts/revalidation-webhook.md)", () => {
     expect(tagsForDocument({ _type: "siteSettings" })).toEqual(["siteSettings"]);
   });
 
+  it("maps the customer reviews to the reviews tag", () => {
+    expect(tagsForDocument({ _type: "customerReviews" })).toEqual(["reviews"]);
+  });
+
   it("ignores unknown or missing types", () => {
     expect(tagsForDocument({ _type: "somethingElse" })).toEqual([]);
     expect(tagsForDocument({})).toEqual([]);

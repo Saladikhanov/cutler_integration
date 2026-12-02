@@ -68,6 +68,17 @@
     "next": "Наступний барбер",
     "years": "{n, plural, one {# рік} few {# роки} many {# років} other {# року}}"
   },
+  "Reviews": {
+    "title": "Відгуки",
+    "summary": "{count, plural, one {# відгук клієнтів CUTLER} few {# відгуки клієнтів CUTLER} many {# відгуків клієнтів CUTLER} other {# відгуку клієнтів CUTLER}}",
+    "ratingLabel": "Оцінка {rating} з 5",
+    "groupLabel": "Відгуки клієнтів",
+    "previous": "Попередній відгук",
+    "next": "Наступний відгук",
+    "pause": "Зупинити перемикання відгуків",
+    "play": "Запустити перемикання відгуків",
+    "counter": "Відгук {index} з {count}"
+  },
   "Contact": {
     "title": "Контакти",
     "openMap": "Відкрити на мапі",

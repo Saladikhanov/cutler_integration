@@ -4,4 +4,5 @@ export const TAGS = {
   barberSlug: (slug: string) => `barber:${slug}`,
   shopDetails: "shopDetails",
   siteSettings: "siteSettings",
+  reviews: "reviews",
 } as const;
