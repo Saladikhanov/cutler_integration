@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { BookingButton } from "@/components/BookingButton";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
+import { FadeInWhenLoaded } from "@/components/FadeInWhenLoaded";
 import { SanityImage } from "@/components/SanityImage";
 import { heroNameRows, heroNameSize } from "@/lib/sanity/barber-content";
 import { imageDimensions } from "@/lib/sanity/image";
@@ -91,8 +92,24 @@ export function BarberHero({
     return (
       <section
         style={heroStyle}
+        data-person-pending=""
+
         className="relative isolate flex flex-col justify-end overflow-hidden [--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-8rem-var(--hero-pad))))] sm:min-h-[calc(100svh-4.5rem-var(--mobile-bar-h))] sm:[--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-var(--hero-pad))))] md:min-h-[calc(100svh-4.5rem)] md:[--img-cap:62svh]"
       >
+        {/* The brand C, as on PageLoader, until the person's picture has arrived (see .person-wait). */}
+        <div
+          aria-hidden="true"
+          className="person-wait pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icon.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 motion-safe:animate-pulse"
+          />
+        </div>
         <div className="relative mx-auto w-4/5 sm:w-auto">
           {/* A neutral glow behind the person's body, centred below the name so the name stays readable in both
               themes. Decorative; it only pulses slowly for visitors who allow motion. */}
@@ -107,16 +124,18 @@ export function BarberHero({
           >
             {nameRows}
           </h1>
-          <SanityImage
-            image={barber.cutout}
-            alt={photoAlt}
-            width={1400}
-            sizes="(min-width: 640px) 60vw, 80vw"
-            priority
-            native
-            maxHeight="var(--img-cap)"
-            className="person-in relative z-10 block h-auto w-full object-contain [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] sm:aspect-(--cut-ratio) sm:h-[min(var(--cut-h),var(--img-cap))] sm:w-auto"
-          />
+          <FadeInWhenLoaded>
+            <SanityImage
+              image={barber.cutout}
+              alt={photoAlt}
+              width={1400}
+              sizes="(min-width: 640px) 60vw, 80vw"
+              priority
+              native
+              maxHeight="var(--img-cap)"
+              className="person-in relative z-10 block h-auto w-full object-contain [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] sm:aspect-(--cut-ratio) sm:h-[min(var(--cut-h),var(--img-cap))] sm:w-auto"
+            />
+          </FadeInWhenLoaded>
         </div>
         {meta}
       </section>
@@ -124,7 +143,10 @@ export function BarberHero({
   }
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden">
+    <section
+      data-person-pending={barber.photo?.asset ? "" : undefined}
+      className="relative isolate min-h-[calc(100svh-4.5rem)] overflow-hidden"
+    >
       <h1
         style={style}
         className="hero-name name-in relative z-0 px-4 pt-10 sm:absolute sm:top-[6%] sm:px-6 sm:pt-0"
@@ -132,15 +154,17 @@ export function BarberHero({
         {nameRows}
       </h1>
       {barber.photo?.asset ? (
-        <SanityImage
-          image={barber.photo}
-          alt={photoAlt}
-          width={1000}
-          sizes="(min-width: 640px) 36vw, 70vw"
-          priority
-          native
-          className="person-in relative z-10 mt-6 mr-4 ml-auto block aspect-4/5 w-3/5 object-cover sm:absolute sm:right-[6%] sm:bottom-0 sm:mt-0 sm:mr-0 sm:w-[min(36vw,460px)]"
-        />
+        <FadeInWhenLoaded>
+          <SanityImage
+            image={barber.photo}
+            alt={photoAlt}
+            width={1000}
+            sizes="(min-width: 640px) 36vw, 70vw"
+            priority
+            native
+            className="person-in relative z-10 mt-6 mr-4 ml-auto block aspect-4/5 w-3/5 object-cover sm:absolute sm:right-[6%] sm:bottom-0 sm:mt-0 sm:mr-0 sm:w-[min(36vw,460px)]"
+          />
+        </FadeInWhenLoaded>
       ) : (
         <PhotoPlaceholder
           kind="person"

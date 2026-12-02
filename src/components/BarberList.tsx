@@ -107,15 +107,21 @@ export async function BarberList({ variant = "all" }: Props) {
           {grouped ? (
             <>
               <div>
-                <SwipeRow className={grid}>{available.map(cardFor)}</SwipeRow>
+                <SwipeRow id="available" className={grid}>
+                  {available.map(cardFor)}
+                </SwipeRow>
               </div>
               <div className="mt-16">
                 <h3 className="mb-8 font-display text-display-m">{t("unavailableGroup")}</h3>
-                <SwipeRow className={grid}>{others.map((card) => cardFor(card, 1))}</SwipeRow>
+                <SwipeRow id="others" className={grid}>
+                  {others.map((card) => cardFor(card, 1))}
+                </SwipeRow>
               </div>
             </>
           ) : (
-            <SwipeRow className={grid}>{shown.map(cardFor)}</SwipeRow>
+            <SwipeRow id="all" className={grid}>
+              {shown.map(cardFor)}
+            </SwipeRow>
           )}
         </div>
       </div>

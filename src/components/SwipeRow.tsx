@@ -8,7 +8,22 @@ import { Children, useEffect, useRef, useState, type ReactNode } from "react";
  * ordinary children, so they are all in the HTML and the row works without scripts (only the counter needs them).
  * Cards hidden by a filter are not counted. From `sm` up the same element is a grid and the counter is hidden.
  */
-export function SwipeRow({ className, children }: { className: string; children: ReactNode }) {
+function visibleCards(row: HTMLElement) {
+  return [...row.children].filter(
+    (child): child is HTMLElement => child instanceof HTMLElement && child.offsetParent !== null,
+  );
+}
+
+export function SwipeRow({
+  id,
+  className,
+  children,
+}: {
+  /** Tells this row from another on the same page; used to bring the visitor back to the card they opened. */
+  id: string;
+  className: string;
+  children: ReactNode;
+}) {
   const t = useTranslations("Barbers");
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ index: 0, count: 0 });
@@ -36,6 +51,16 @@ export function SwipeRow({ className, children }: { className: string; children:
         now.index === index && now.count === cards.length ? now : { index, count: cards.length },
       );
     };
+    // Back from a barber's page: the row starts at the card that was opened, not at the first one.
+    const key = `swipe-return:${location.pathname}:${id}`;
+    const saved = Number(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    const target = saved > 0 ? visibleCards(row)[saved] : undefined;
+    if (target) {
+      const rowBox = row.getBoundingClientRect();
+      const box = target.getBoundingClientRect();
+      row.scrollLeft += box.left - rowBox.left - (row.clientWidth - box.width) / 2;
+    }
     const frame = requestAnimationFrame(update);
     row.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -44,7 +69,7 @@ export function SwipeRow({ className, children }: { className: string; children:
       row.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [id]);
 
   // Buttons as well as swiping: a mouse, a keyboard or a switch can step through the row too.
   function go(step: -1 | 1) {
@@ -72,7 +97,17 @@ export function SwipeRow({ className, children }: { className: string; children:
 
   return (
     <>
-      <div ref={ref} role="group" aria-label={t("title")} className={className}>
+      <div
+        ref={ref}
+        role="group"
+        aria-label={t("title")}
+        className={className}
+        // Opening a card remembers which one, so the back button returns to it.
+        onClickCapture={(event) => {
+          if (!(event.target instanceof Element) || !event.target.closest("a")) return;
+          sessionStorage.setItem(`swipe-return:${location.pathname}:${id}`, String(position.index));
+        }}
+      >
         {children}
       </div>
       {/* The row for the buttons and the counter takes its space from the first paint (the numbers fill in once the

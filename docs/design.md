@@ -200,3 +200,5 @@ Responsive from 320 px; visible keyboard focus everywhere (a 3 px ink outline wi
 2. Owner approval of the neon accent and of the whiter palette (the logo itself stays black and white).
 3. Photography for the hero and the barbers, and the consent for client photos.
 4. Owner review of this direction.
+- 2026-12-02: a barber page's entrance (the person fades in, the glow and the name follow) now starts when the person's picture has arrived, not when the page paints; before that the brand C (the same mark as the page loader) pulses in the middle of the hero and fades out as the person fades in. A grey silhouette placeholder was tried and dropped as ugly. Without scripts, or if the file never loads, everything shows after 3 s. Under reduced motion nothing waits. Fixes the cutout popping in with no fade on a slow connection.
+- 2026-12-02: on a phone, coming back from a barber's page returns the swipe row to the card that was opened (remembered per row for the session, only when a card was opened).
