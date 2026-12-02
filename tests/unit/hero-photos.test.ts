@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { heroPhotosInitScript, parseOrder, shuffledOrder } from "@/lib/hero-photos";
 
-// A repeatable "random": a small linear congruential generator.
 function seeded(seed: number) {
   let s = seed;
   return () => {

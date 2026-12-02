@@ -14,7 +14,6 @@ import {
 type Image = {
   asset?: { _ref: string } | null;
   alt?: LocalizedField;
-  /** The focus point the owner set in the Studio, if any. */
   hotspot?: { x?: number | null; y?: number | null } | null;
 } | null;
 
@@ -34,7 +33,6 @@ export type Barber = {
   name: LocalizedField;
   position?: LocalizedField;
   photo?: Image;
-  /** Portrait with a transparent background, for the name-behind-the-head effect. */
   cutout?: Image;
   languages?: string[] | null;
   shortDescription?: LocalizedField;
@@ -61,13 +59,11 @@ export type ShopDetails = {
 export type SiteSettings = {
   seoDefaults?: { title?: LocalizedField; description?: LocalizedField } | null;
   shareImage?: Image;
-  /** The home hero's pictures (up to four), shown in turn. */
   homePhotos?: Image[] | null;
 };
 
 const IMAGE = `{ asset, alt }`;
 
-// A safety net in case a publish webhook is missed (contracts/revalidation-webhook.md).
 async function fetchTagged<T>(
   query: string,
   params: Record<string, string>,
@@ -90,15 +86,12 @@ export async function getServices(): Promise<Service[]> {
 
 const BARBER_FIELDS = `{ _id, "slug": slug.current, name, position, photo${IMAGE}, "cutout": cutout{ asset }, languages, shortDescription, experienceSinceYear, heroImage${IMAGE}, works[]${IMAGE}, easyweekUserId }`;
 
-// The daily check's status of who EasyWeek lets visitors book (src/lib/sanity/availability.ts).
 const AVAILABILITY = `*[_id == "barberAvailability"][0]{ checkedAt, entries[]{ userId, visible, nextFree } }`;
 
 type WithAvailability<T> = { barbers: T; availability: Availability };
 
-/** A barber as listed on the site: the Studio's content plus whether visitors can book them now. */
 export type ListedBarber = Barber &
   BarberStatus & {
-    /** Whole years since `experienceSinceYear`, counted inside the cached read (a page may not read the clock itself). */
     experienceYears: number | null;
   };
 
@@ -109,12 +102,8 @@ function listed(barbers: Barber[], availability: Availability, now: number): Lis
   }));
 }
 
-// The barber list carries day-relative labels ("Free today") and a daily rotation, so it is kept fresh: a
-// quarter of an hour (it was an hour), and never older than an hour. The Sanity read itself is cheap. `stale` must
-// stay at 5 minutes or more: a shorter client-side time makes Next treat the data as dynamic and flags the layout.
 const BARBER_CACHE = { stale: 300, revalidate: 900, expire: 3600 } as const;
 
-/** Every barber is listed (their page has the bio either way); `bookable` and `nextFree` say who can be booked. */
 export async function getBarbers(): Promise<ListedBarber[]> {
   "use cache";
   cacheTag(TAGS.barber);

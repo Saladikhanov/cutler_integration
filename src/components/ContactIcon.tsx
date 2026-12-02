@@ -1,9 +1,3 @@
-/**
- * A small line glyph for a way to reach the shop, drawn on a 24-unit grid with `currentColor`, so it follows the text
- * color in both themes. Decorative: the link that holds it carries the name for screen readers. Simple shapes (a rounded
- * square and a circle for Instagram, a stylised "f", a play button, a note, a handset for the phone); an unknown network
- * gets a chain-link glyph.
- */
 export type SocialNetwork = "instagram" | "facebook" | "tiktok" | "youtube" | "other";
 export type ContactGlyph = SocialNetwork | "phone";
 

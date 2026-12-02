@@ -1,7 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Needs NEXT_PUBLIC_GA_MEASUREMENT_ID set when the site was started or built (any value, for example G-TEST123456).
-// Requests to Google are answered here, so the tests never send data to a real property.
 const GOOGLE = /googletagmanager\.com|google-analytics\.com/;
 const ALLOWED_PARAMS = new Set([
   "language",
@@ -24,7 +22,6 @@ const WIDGET_STUB = `
 `;
 
 async function setUp(page: Page) {
-  // The Next.js dev tools button floats over the bottom-left in `next dev` only; keep it out of the clicks.
   await page.addInitScript(() => {
     const style = document.createElement("style");
     style.textContent = "nextjs-portal { display: none !important; }";
@@ -43,7 +40,6 @@ async function setUp(page: Page) {
   return googleRequests;
 }
 
-/** The events the page pushed to Google's data layer, as [name, params]. */
 async function recordedEvents(page: Page) {
   return page.evaluate(() => {
     const layer = (window as never as { dataLayer?: unknown[] }).dataLayer ?? [];
@@ -58,7 +54,6 @@ async function recordedEvents(page: Page) {
 
 const accept = (page: Page) => page.getByRole("button", { name: "Прийняти" });
 const decline = (page: Page) => page.getByRole("button", { name: "Відхилити" });
-// The home page's own main Book button: the header has none on a phone, so this works on every screen size.
 const headerBook = (page: Page) =>
   page.locator("main").getByRole("link", { name: "Записатися", exact: true }).first();
 

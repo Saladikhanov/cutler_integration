@@ -12,18 +12,10 @@ type Props = {
   english: boolean;
   englishLabel: string;
   unavailableLabel: string;
-  /** "Free from 3 Nov", only for a barber who can be booked and whose earliest free time is known. */
   freeFromLabel?: string;
-  /** The first card on a page: its picture loads right away (it is what the visitor sees first). */
   priority?: boolean;
 };
 
-/**
- * A barber on a list: the picture (or the profile placeholder), name, position, an English mark only when the
- * owner confirmed it, and a Book button that opens the booking window on this barber. The picture and name link
- * to the barber's page. A barber who cannot be booked now has a grey picture and a plain label instead of the button. The card is a column that fills its grid row and the button stays at the bottom, so
- * buttons line up when one card has an extra line (the English mark).
- */
 export function BarberCard({
   barber,
   name,

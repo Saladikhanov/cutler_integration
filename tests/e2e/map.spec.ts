@@ -1,16 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-// The map in the contact section (specs/002-shop-map-directions). Like the other specs these read the real dataset until
-// the planned fixtures exist (T044 of spec 001), so they stand down when the shop has no coordinates inside the map data
-// (then no map is shown, which is the rule). The map needs WebGL; the test browser draws it in software.
-
 const PANEL = 'section[aria-labelledby="contact-title"] [role="region"]';
 
 async function prepare(page: Page) {
   await page.addInitScript(() => {
     localStorage.setItem("cutler-consent", "declined");
-    // The Next.js dev tools button floats over the page in `next dev` only.
     const style = document.createElement("style");
     style.textContent = "nextjs-portal { display: none !important; }";
     document.addEventListener("DOMContentLoaded", () => document.head.append(style));
@@ -39,7 +34,6 @@ test.describe("the map in the contact section", () => {
     page,
   }) => {
     const panel = await open(page);
-    // Before anything runs, the panel is already there with its fallback text and the owner's map link.
     await expect(panel).toBeAttached();
     await expect(panel).toHaveAccessibleName("Map: where CUTLER is");
     expect((await panel.boundingBox())!.height).toBeGreaterThan(300);
@@ -135,8 +129,6 @@ test.describe("the map never gets in the way", () => {
 
     const foreign = requests.filter((url) => {
       const { origin, hostname } = new URL(url);
-      // Not the map's: photos from the owner's content service may still be arriving while the page scrolls, and the
-      // site's booking provider preloads the EasyWeek script when the browser is idle (stubbed here, still requested).
       const others = ["cdn.sanity.io", "booking.easyweek.com.ua"];
       return origin !== site && !url.startsWith("data:") && !others.includes(hostname);
     });
@@ -158,7 +150,6 @@ test.describe("the map never gets in the way", () => {
     });
     const panel = await open(page);
     await panel.scrollIntoViewIfNeeded();
-    // Let the scroll and the page's own late items settle, then measure only what the map start adds.
     await page.waitForTimeout(1500);
     const before = await page.evaluate(
       () => (window as unknown as { __shifts: number[] }).__shifts.length,
@@ -188,7 +179,6 @@ test.describe("the map never gets in the way", () => {
   test("can be passed with the keyboard without getting stuck", async ({ page }) => {
     const panel = await open(page);
     await panel.scrollIntoViewIfNeeded();
-    // Ready means the fallback has gone and the zoom buttons are there (a canvas exists a moment before that).
     await expect(panel.getByRole("button", { name: "Zoom in" })).toBeVisible({ timeout: 20000 });
     await expect(panel.getByRole("link", { name: /Open in maps/ })).toHaveCount(0);
 
@@ -223,7 +213,7 @@ test.describe("the map never gets in the way", () => {
     const check = () =>
       new AxeBuilder({ page })
         .include('section[aria-labelledby="contact-title"]')
-        .disableRules(["color-contrast"]) // the map canvas is a picture; text contrast is checked by the site's own test
+        .disableRules(["color-contrast"])
         .analyze();
     const withMap = await check();
     expect(

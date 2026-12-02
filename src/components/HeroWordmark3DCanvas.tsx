@@ -17,48 +17,27 @@ import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { useEffect, useRef } from "react";
 import type { Upgrade3dProps } from "@/components/use3dUpgrade";
 
-/** The traced wordmark's size (its viewBox), the box the flat wordmark occupies. */
 const VIEW_W = 3276;
 const VIEW_H = 845;
-/**
- * Extra room around the box so the bevel and the turning letters are not cut: a few pixels at the sides (the wordmark
- * nearly fills a phone's width, and a wider canvas would make the page scroll sideways) and a share of the height above
- * and below.
- */
 const PAD_X_PX = 6;
 const PAD_Y = 0.45;
 const DEPTH = 220;
 const BEVEL = 10;
-/** Far away on purpose: the nearer the camera, the more of each letter's side wall shows even at rest. */
 const CAMERA_Z = 14000;
-/** Frame-rate test: after this many warm-up frames the median frame must be under this many milliseconds. */
 const WARMUP_FRAMES = 10;
 const TEST_FRAMES = 40;
 const MAX_MEDIAN_MS = 22;
-/** Afterwards: any run of this many drawn frames averaging slower than this many milliseconds is too slow. */
 const WATCH_FRAMES = 90;
 const MAX_WATCH_MS = 40;
-/** The showcase: each letter in turn flips a full turn around its own upright axis, so its depth shows from every side. */
 const FLIP_MS = 1300;
 const STAGGER_MS = 140;
-/** It plays once on load and then repeats now and then; between rolls the wordmark is still and flat. */
 const REPEAT_MS = 7000;
 
-/** The 3D canvas fades in over the flat wordmark (they are the same at rest) before the flat one is hidden. */
 const FADE_MS = 320;
-/**
- * The glint: a soft light band that sweeps across the letters in step with the roll, left to right, tilted a little.
- * Its half-width and how far it whitens what it passes over (white letters cannot get brighter, so it shows on their
- * darker sides; on dark letters it shows on every face).
- */
 const GLINT_WIDTH = 420;
 const GLINT_STRENGTH = 0.6;
 const GLINT_TILT = 0.35;
 
-/**
- * The sides and bevel are one solid tone, not shaded: light letters get a mid grey, dark letters a lighter grey, so the
- * thickness reads clearly against the front in both themes.
- */
 function sideColor(ink: Color): Color {
   const luminance = 0.2126 * ink.r + 0.7152 * ink.g + 0.0722 * ink.b;
   const side = ink.clone();
@@ -67,12 +46,6 @@ function sideColor(ink: Color): Color {
   return side;
 }
 
-/**
- * The 3D wordmark (specs/003-hero-wordmark-3d, plan.md): the owner's traced logo, extruded into solid letters and drawn
- * on a transparent canvas over the flat wordmark's box. At rest the front face is the flat wordmark's exact color and
- * shape; its depth shows only during the roll (each letter in turn flips a full turn while a light glint sweeps across).
- * It draws only while something moves, only while on screen, and gives up (onFail) rather than ever show a broken or slow logo. The only file that imports three.js.
- */
 export function HeroWordmark3DCanvas({ onReady, onFail }: Upgrade3dProps) {
   const host = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onReady, onFail });
@@ -110,7 +83,6 @@ export function HeroWordmark3DCanvas({ onReady, onFail }: Upgrade3dProps) {
     const group = new Group();
     scene.add(group);
 
-    // The glint: one position and one strength, shared by both materials through a patched shader.
     const glint = { x: { value: 0 }, k: { value: 0 } };
     for (const material of [front, side])
       material.onBeforeCompile = (shader) => {
@@ -135,8 +107,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
           );
       };
 
-    // Between rolls nothing moves: the wordmark is the flat one's exact size and shape.
-    // The roll starts only once the frame-rate test has passed and the flat wordmark has been hidden (see `ready`).
     let waveStart = Number.POSITIVE_INFINITY;
     const letters: Group[] = [];
     let repeat: number | undefined;
@@ -167,7 +137,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       renderer.setSize(w, h, false);
-      // One world unit is VIEW_W / width css pixels, so the front face (z = 0) covers the flat wordmark's box exactly.
       const worldHeight = (h * VIEW_W) / width;
       camera.fov = (2 * Math.atan(worldHeight / 2 / CAMERA_Z) * 180) / Math.PI;
       camera.aspect = w / h;
@@ -193,7 +162,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
         const eased = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
         letter.rotation.y = eased * Math.PI * 2;
       });
-      // The glint sweeps once across the wordmark while the letters roll; one frame past the end switches it off.
       const total = FLIP_MS + (letters.length - 1) * STAGGER_MS;
       const progress = started ? (now - waveStart) / total : -1;
       glint.k.value = progress > 0 && progress < 1 ? 1 : 0;
@@ -209,13 +177,10 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
         canvas.style.opacity = "1";
         revealAt = now + FADE_MS + 40;
       }
-      // Once the canvas has faded in over the flat wordmark, the flat one is hidden and the first roll starts.
       if (passed && !ready && now >= revealAt) {
         ready = true;
         callbacks.current.onReady();
       }
-      // The flat wordmark is hidden by React re-rendering the wrapper, which on a busy phone can take longer than a few
-      // frames; the first roll waits until that has actually happened, or the flat letters show behind the flip.
       if (
         ready &&
         !Number.isFinite(waveStart) &&
@@ -257,7 +222,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
       fit();
     });
     resize.observe(box);
-    // A theme change (the toggle sets attributes on <html>, the device setting flips the color scheme).
     const theme = new MutationObserver(() => {
       applyColor();
       draw();
@@ -272,7 +236,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
     document.addEventListener("visibilitychange", onVisibility);
     canvas.addEventListener("webglcontextlost", onContextLost);
 
-    // The letters: the site's own traced file, even-odd fill (the R has a counter).
     fetch("/brand/logo-wordmark.svg")
       .then((response) => {
         if (!response.ok) throw new Error("wordmark");
@@ -282,7 +245,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
         if (disposed) return;
         const data = new SVGLoader().parse(text);
         const shapes = data.paths.flatMap((path) => SVGLoader.createShapes(path));
-        // One mesh per letter (shapes that overlap in x belong together), each turning about its own center.
         const parts = shapes
           .map((shape) => {
             const bounds = new Box2();
@@ -308,13 +270,11 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
             bevelSegments: 2,
             curveSegments: 6,
           });
-          // Turn about the letter's own center (middle of its depth too), then flip SVG's downward y axis.
           geometry.translate(-center.x, -center.y, -DEPTH / 2);
           geometries.push(geometry);
           const mesh = new Mesh(geometry, [front, side]);
           mesh.scale.y = -1;
           const letter = new Group();
-          // The front face ends up at z = 0, so at rest it covers the flat wordmark's box.
           letter.position.set(center.x - VIEW_W / 2, VIEW_H / 2 - center.y, -(DEPTH / 2 + BEVEL));
           letter.add(mesh);
           group.add(letter);

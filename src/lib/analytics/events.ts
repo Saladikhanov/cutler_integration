@@ -1,6 +1,3 @@
-// The analytics events and their payloads (contracts/analytics-events.md). Parameters come from a fixed set with
-// fixed shapes: never free text, a name, a phone number or an email address. Nothing is sent before the visitor
-// accepted, and `booking_completed` stays off until the completion signal is verified.
 import type { ConsentState } from "./consent";
 
 export type EventName =
@@ -25,7 +22,6 @@ const CTA_LOCATIONS = new Set([
   "mobile_bar",
   "contact",
 ]);
-// Short lowercase words and slugs only, and never a run of digits (a phone number written without a plus).
 const WORD = /^[a-z][a-z0-9_-]{0,39}$/;
 const LONG_DIGITS = /\d{6,}/;
 const safeWord = (value: string) => WORD.test(value) && !LONG_DIGITS.test(value);
@@ -47,7 +43,6 @@ const ALLOWED: Record<EventName, (keyof EventParams)[]> = {
   booking_completed: ["language"],
 };
 
-/** Keeps only the parameters this event allows, and only values of the allowed shape. */
 export function sanitizeParams(name: EventName, params: EventParams): Record<string, string> {
   const clean: Record<string, string> = {};
   for (const key of ALLOWED[name]) {
@@ -62,7 +57,6 @@ type TrackerOptions = {
   send: (name: EventName, params: Record<string, string>) => void;
   now: () => number;
   completionVerified: () => boolean;
-  /** A repeat of the same event with the same payload inside this time counts once. */
   debounceMs?: number;
 };
 
@@ -75,7 +69,6 @@ export function createTracker({
 }: TrackerOptions) {
   const last = new Map<string, number>();
   return {
-    /** Returns true when the event was sent. */
     track(name: EventName, params: EventParams): boolean {
       if (consent() !== "accepted") return false;
       if (name === "booking_completed" && !completionVerified()) return false;

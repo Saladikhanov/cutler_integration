@@ -49,6 +49,11 @@ EasyWeek research and widget findings: `specs/001-cutler-website-mvp/research-ea
 - Do not deploy, change DNS, create paid services or touch business-owned accounts without owner approval.
 - Do not use the CUTLER name, screenshots or analytics in a public portfolio without owner permission.
 
+## Comments in code
+- No comments at all, in any source, test or config file: not doc comments, not `// Why:`, not JSX comments, not TODO notes. The code says what it does through names, types and small functions; reasons and decisions live in the spec, the plan and `docs/` (for example `docs/design.md`).
+- Enforced by `cutler/no-comments` (`eslint-rules/no-comments.mjs`) with `noInlineConfig` on, so `eslint-disable` and `@ts-ignore`-style escapes do nothing. Do not weaken the rule or its config to get past it; fix the code, or record the reason in the spec or plan.
+- Stylesheets (`globals.css`) are not covered by the rule; keep their comments short.
+
 ## Design
 - Direction ("the sign, up close", `docs/design.md`, reference `docs/design-reference/sign-up-close.html`):
   contemporary urban barbershop; a giant logo wordmark across the hero, tiny quiet interface, scale contrast,

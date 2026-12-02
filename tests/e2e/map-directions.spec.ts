@@ -1,10 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-// "Get directions" (specs/002-shop-map-directions): the menu in the header on every page and the one in the contact
-// section. Like the other specs these read the real dataset until the planned fixtures exist (T044 of spec 001), so
-// they check the shape of the links and not the numbers (the owner may still correct the coordinates), and they stand
-// down when the shop has neither coordinates nor an address (then nothing is shown, which is the rule).
-
 const APPS = [
   { name: "Google Maps", start: "https://www.google.com/maps/dir/?api=1&destination=" },
   { name: "Apple Maps", start: "https://maps.apple.com/directions?destination=" },
@@ -14,10 +9,8 @@ const APPS = [
 const SECTION = 'section[aria-labelledby="contact-title"]';
 
 async function prepare(page: Page) {
-  // The visitor has already chosen on the consent banner, so it does not sit over the page.
   await page.addInitScript(() => {
     localStorage.setItem("cutler-consent", "declined");
-    // The Next.js dev tools button floats over the page in `next dev` only.
     const style = document.createElement("style");
     style.textContent = "nextjs-portal { display: none !important; }";
     document.addEventListener("DOMContentLoaded", () => document.head.append(style));
@@ -30,7 +23,6 @@ async function prepare(page: Page) {
   );
 }
 
-/** The navigation apps open in a new tab; keep the test page where it is. */
 async function keepOnPage(links: Locator) {
   await links.evaluateAll((anchors) =>
     anchors.forEach((a) => a.addEventListener("click", (event) => event.preventDefault())),
@@ -66,7 +58,6 @@ test.describe("directions in the contact section", () => {
       const summary = details.locator("summary");
       await summary.scrollIntoViewIfNeeded();
       await expect(summary).toContainText(label);
-      // Closed, the three links are in the page but hidden (so not in the accessibility tree either).
       await expect(details.locator("a")).toHaveCount(3);
       await expect(details.locator("a").first()).toBeHidden();
 
@@ -83,8 +74,6 @@ test.describe("directions in the contact section", () => {
     await prepare(page);
     await page.goto("/en");
     test.skip((await page.locator(`${SECTION} details`).count()) === 0, "no confirmed destination");
-    // While the map loads (and if it cannot start) its panel offers the same link, so take the section's own: it is
-    // the first in the page, beside the address.
     await expect(
       page
         .locator(SECTION)
@@ -117,7 +106,6 @@ test.describe("directions in the header", () => {
 
       const summary = details.locator("summary");
       await expect(summary).toBeVisible();
-      // From md it reads as a text button; below it is an icon button with the same accessible name.
       await expect(summary).toHaveAccessibleName(label);
       const box = (await summary.boundingBox())!;
       if (testInfo.project.name === "mobile") {

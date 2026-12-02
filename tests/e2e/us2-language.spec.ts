@@ -63,7 +63,6 @@ test.describe("language switcher", () => {
     await page.goto("/");
     const footer = page.locator("footer");
     await expect(footer.getByRole("link", { name: "English" })).toBeVisible();
-    // The current language is shown but is not a link to itself.
     await expect(footer.getByRole("link", { name: "Українська" })).toHaveCount(0);
     await expect(footer.locator('[aria-current="true"]')).toContainText("UA");
   });

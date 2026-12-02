@@ -1,15 +1,8 @@
 type Props = {
-  /** "person" is a profile silhouette (barber pages and cards); "place" is a neutral picture icon (the barbershop photo on the home hero). */
   kind: "person" | "place";
   className?: string;
 };
 
-/**
- * A stand-in for a real photo until the owner supplies one. It carries no text and is hidden from assistive
- * technology, because it says nothing; a real photo replaces it and must come with a description in both
- * languages (constitution V and VII). Real photography only: this is never a substitute for content, only
- * for the empty slot, and every placeholder must be gone before launch.
- */
 export function PhotoPlaceholder({ kind, className = "" }: Props) {
   return (
     <div

@@ -1,10 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Reads the real dataset until the planned fixtures exist (T044): address, Mon to Sat hours, phone, Instagram.
 const PHONE = "tel:+380976494909";
 
 async function stubExternal(page: Page) {
-  // The Next.js dev tools button floats over the bottom-left in `next dev` only; keep it out of the clicks.
   await page.addInitScript(() => {
     const style = document.createElement("style");
     style.textContent = "nextjs-portal { display: none !important; }";
@@ -19,7 +17,6 @@ async function stubExternal(page: Page) {
       body: "window.EasyWeekWidget=class{show(){}hide(){}destroy(){}setBranch(){}}",
     }),
   );
-  // A tel: link has no handler in the test browser; keep the page where it is.
   await page.addInitScript(() => {
     document.addEventListener(
       "click",
@@ -66,7 +63,6 @@ for (const { path, title, range, closed, closedText, map } of locales) {
       const phone = section.getByRole("link", { name: "+380 97 649 49 09" });
       await expect(phone).toHaveAttribute("href", PHONE);
 
-      // The map's panel repeats this link until the map is ready; the section's own is the first in the page.
       const mapLink = section.getByRole("link", { name: map }).first();
       await expect(mapLink).toHaveAttribute("target", "_blank");
       await expect(mapLink).toHaveAttribute("rel", /noopener/);
@@ -124,7 +120,6 @@ test.describe("phone bar", () => {
   });
 
   test("never covers the footer, and the consent banner sits above it", async ({ page }) => {
-    // No entrance animation, so the banner is measured where it settles.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await stubExternal(page);
     await page.setViewportSize({ width: 390, height: 800 });
@@ -139,7 +134,6 @@ test.describe("phone bar", () => {
     expect(bannerBox.y + bannerBox.height).toBeLessThanOrEqual(barBox.y + 1);
 
     await page.getByRole("button", { name: "Відхилити" }).click();
-    // Lazy content can grow the page while scrolling: keep jumping to the end until we are really there.
     await expect
       .poll(async () => {
         await page.evaluate(() =>
@@ -175,7 +169,6 @@ test.describe("phone bar", () => {
   });
 });
 
-// How many Book buttons a phone shows at once (see the 2026-11-01 review of the amount of buttons).
 const bookInView = (page: Page) =>
   page.evaluate(() => {
     const links = [...document.querySelectorAll("a")].filter((a) =>
@@ -198,7 +191,6 @@ const bookInView = (page: Page) =>
 
 test.describe("Book buttons on a phone", () => {
   test.beforeEach(async ({ page }) => {
-    // The Next.js dev tools button floats over the bottom-left in `next dev` only; keep it out of the clicks.
     await page.addInitScript(() => {
       const style = document.createElement("style");
       style.textContent = "nextjs-portal { display: none !important; }";
@@ -228,7 +220,6 @@ test.describe("Book buttons on a phone", () => {
     await page.goto("/barbers/ivan");
     await page.waitForTimeout(600);
     expect(await bookInView(page)).toBe(1);
-    // Keyboard, like a real visitor who tabs to it: Playwright's scroll-into-view stalls on this fixed bar here.
     const barBook = page
       .locator("div.fixed.bottom-0")
       .getByRole("link", { name: /^Записатися · Іван$/ });

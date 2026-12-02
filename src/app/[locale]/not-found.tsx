@@ -3,7 +3,6 @@ import { BookingButton } from "@/components/BookingButton";
 import { buttonClasses } from "@/components/Button";
 import { Link } from "@/i18n/navigation";
 
-// Shown inside the normal layout, in the language of the URL, for any path that does not exist.
 export default async function NotFound() {
   const t = await getTranslations("NotFound");
 

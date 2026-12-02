@@ -3,11 +3,6 @@
 import { useTranslations } from "next-intl";
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
-/**
- * A row that swipes sideways on phones, one card at a time, with a "2 / 7" counter under it. The cards are
- * ordinary children, so they are all in the HTML and the row works without scripts (only the counter needs them).
- * Cards hidden by a filter are not counted. From `sm` up the same element is a grid and the counter is hidden.
- */
 function visibleCards(row: HTMLElement) {
   return [...row.children].filter(
     (child): child is HTMLElement => child instanceof HTMLElement && child.offsetParent !== null,
@@ -19,7 +14,6 @@ export function SwipeRow({
   className,
   children,
 }: {
-  /** Tells this row from another on the same page; used to bring the visitor back to the card they opened. */
   id: string;
   className: string;
   children: ReactNode;
@@ -51,7 +45,6 @@ export function SwipeRow({
         now.index === index && now.count === cards.length ? now : { index, count: cards.length },
       );
     };
-    // Back from a barber's page: the row starts at the card that was opened, not at the first one.
     const key = `swipe-return:${location.pathname}:${id}`;
     const saved = Number(sessionStorage.getItem(key));
     sessionStorage.removeItem(key);
@@ -71,7 +64,6 @@ export function SwipeRow({
     };
   }, [id]);
 
-  // Buttons as well as swiping: a mouse, a keyboard or a switch can step through the row too.
   function go(step: -1 | 1) {
     const row = ref.current;
     if (!row) return;
@@ -102,7 +94,6 @@ export function SwipeRow({
         role="group"
         aria-label={t("title")}
         className={className}
-        // Opening a card remembers which one, so the back button returns to it.
         onClickCapture={(event) => {
           if (!(event.target instanceof Element) || !event.target.closest("a")) return;
           sessionStorage.setItem(`swipe-return:${location.pathname}:${id}`, String(position.index));
@@ -110,8 +101,6 @@ export function SwipeRow({
       >
         {children}
       </div>
-      {/* The row for the buttons and the counter takes its space from the first paint (the numbers fill in once the
-          page is running), so the content below never jumps. */}
       {Children.count(children) > 1 && (
         <div
           className={`mt-3 flex h-11 items-center justify-center gap-6 sm:hidden ${

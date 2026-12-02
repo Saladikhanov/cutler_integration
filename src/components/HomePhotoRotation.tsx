@@ -9,20 +9,11 @@ type Photo = { image: { asset?: { _ref: string } | null }; alt: string; focus?: 
 
 const SHOW_MS = 5000;
 
-/**
- * The home hero's pictures, one on top of the other, fading from one to the next in a random order for each visit
- * (so the first picture differs from visit to visit). Which picture shows is set by `data-current` on the container and
- * the stylesheet, so the inline script (`heroPhotosInitScript`) can choose the first one before the first paint; this
- * component then adopts that order and keeps the rotation going. Without scripts the first photo in the Studio shows,
- * and visitors who ask for reduced motion keep the first picture chosen.
- */
 export function HomePhotoRotation({ photos, className }: { photos: Photo[]; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const [order, setOrder] = useState<number[]>(() => photos.map((_, index) => index));
   const [step, setStep] = useState(0);
 
-  // Adopt the order the inline script chose; where it did not run (a client-side navigation) pick one here, before
-  // the first paint.
   useLayoutEffect(() => {
     setOrder(
       parseOrder(root.current?.dataset.order, photos.length) ?? shuffledOrder(photos.length),
@@ -39,7 +30,6 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
   }, [photos.length]);
 
   const current = order[step] ?? 0;
-  // On a capable device the change from one photo to the next is drawn in 3D over these photos (HeroPhotoCanvas).
   const upgrade = use3dUpgrade(
     () => import("@/components/HeroPhotoCanvas").then((module) => module.HeroPhotoCanvas),
     photos.length > 1,
@@ -51,7 +41,6 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
       data-hero-photo="photos"
       data-current={current}
       data-photo-3d={upgrade.state}
-      // The inline script may already have set `data-current` and `data-order` before this was hydrated.
       suppressHydrationWarning
       className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}
     >

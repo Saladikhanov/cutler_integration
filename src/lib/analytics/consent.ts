@@ -1,9 +1,6 @@
-// The visitor's analytics choice (contracts/analytics-events.md). Stored in the browser; any storage failure
-// (blocked storage, private window, no window) means "undecided", which never loads analytics.
 export type ConsentState = "undecided" | "accepted" | "declined";
 
 export const CONSENT_KEY = "cutler-consent";
-/** Fired on the window when the choice changes, so the banner and the analytics loader stay in step. */
 export const CONSENT_EVENT = "cutler-consent-change";
 
 export type ConsentStorage = Pick<Storage, "getItem" | "setItem">;
@@ -28,7 +25,6 @@ export function readConsent(storage: ConsentStorage | null = browserStorage()): 
   }
 }
 
-/** Returns false when the choice could not be saved (it then stays undecided on the next visit). */
 export function writeConsent(
   state: Exclude<ConsentState, "undecided">,
   storage: ConsentStorage | null = browserStorage(),

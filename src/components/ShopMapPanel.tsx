@@ -9,20 +9,12 @@ type Props = {
   lat: number;
   lng: number;
   locale: Locale;
-  /** The owner's own map link, offered inside the panel until the map is ready (and whenever it cannot start). */
   mapUrl?: string | null;
   className?: string;
 };
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/**
- * The map panel of the contact section (specs/002-shop-map-directions): a square box with a fixed height (20 rem on
- * phones, 24 rem from `md`), so its space is reserved before anything loads (an aspect ratio together with a minimum
- * height would force the box wider than a phone), with its fallback (a label and the owner's "Open in maps" link) in the HTML,
- * and below it the attribution the map data's licence requires (OpenStreetMap's; the Protomaps credit is optional and not shown). The attribution is plain text with links, so it stays
- * visible when the map does not load. The map itself starts later, on demand (see `ShopMap`).
- */
 export async function ShopMapPanel({ lat, lng, locale, mapUrl, className = "" }: Props) {
   const t = await getTranslations("Contact");
   return (

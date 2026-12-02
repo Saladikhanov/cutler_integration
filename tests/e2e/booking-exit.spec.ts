@@ -1,7 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// A stub of the real widget's relevant behaviour: show() locks page scrolling, hide() unlocks it, and its
-// own close button (not available to us) is simulated by calling hide() from the page.
 const STUB = `
   window.__hidden = 0;
   window.EasyWeekWidget = class {
@@ -20,12 +18,11 @@ async function openBooking(page: Page) {
     route.fulfill({ contentType: "application/javascript", body: STUB }),
   );
   await page.goto("/");
-  await page.waitForTimeout(2500); // let the idle preload finish
+  await page.waitForTimeout(2500);
   await page.locator("main").getByRole("link").first().click();
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("hidden");
 }
 
-// The real widget on phones: a container that is hidden with a class; the page is not scroll-locked.
 const PHONE_STUB = `
   window.EasyWeekWidget = class {
     constructor() {}
@@ -66,9 +63,8 @@ test("closing with the widget's own button does not leave a dead Back step", asy
   await openBooking(page);
   const before = await page.evaluate(() => history.length);
   await page.evaluate(() => {
-    document.body.style.overflow = ""; // what the real widget does when its X is tapped
+    document.body.style.overflow = "";
   });
-  // Back must now go to the page before ours (about:blank here), not to a stale booking step.
   await page.waitForTimeout(500);
   await page.goBack();
   await page.waitForTimeout(500);

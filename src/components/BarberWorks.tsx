@@ -1,9 +1,6 @@
 import { SanityImage } from "@/components/SanityImage";
 import type { Barber } from "@/lib/sanity/queries";
 
-/**
- * Example works: the real photos only. With none, the whole section is left out rather than showing empty slots.
- */
 export function BarberWorks({
   works,
   alts,

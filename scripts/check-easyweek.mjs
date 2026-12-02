@@ -1,15 +1,3 @@
-// Compares what the Studio holds (barbers, EasyWeek ids, services, prices, durations) with what EasyWeek shows
-// for the Dnipro branch, and reports drift. It never changes EasyWeek.
-//
-//   npm run check:easyweek
-//
-// It also works out which barbers EasyWeek lets visitors book (the "Choose a barber" list, ignoring free time) and,
-// when SANITY_AVAILABILITY_TOKEN is set, saves that to the Studio's "Barber availability" document, which the site
-// reads to hide barbers who cannot be booked. Without the token it only reports (a dry run).
-//
-// It reads the public company page (the team and their ids) and drives the real booking widget in a browser, the
-// way a visitor does. It never calls EasyWeek's data endpoints directly: those answer only to its own pages.
-// See docs/easyweek-check.md for when to run it.
 import { appendFileSync, existsSync } from "node:fs";
 import http from "node:http";
 import vm from "node:vm";
@@ -70,7 +58,6 @@ async function team() {
   return users.map((user) => ({ id: user.id, name: user.name }));
 }
 
-// A page that only loads the widget script, served locally, so no deployed site is needed.
 function hostPage() {
   const server = http.createServer((_request, response) => {
     response.setHeader("content-type", "text/html; charset=utf-8");
@@ -82,11 +69,9 @@ function hostPage() {
 }
 
 async function once(read) {
-  // The widget script sometimes loads slowly; one more try before giving up.
   return (await read()) ?? (await read());
 }
 
-/** Opens the widget with `open` (a script run in the page) and reads the services listed in the frame. */
 async function readServices(browser, host, open) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
   try {
@@ -105,7 +90,6 @@ async function readServices(browser, host, open) {
       return null;
     })();
     if (!frame) return null;
-    // The footer "Працює на" shows once the page has loaded, with or without services.
     await frame.waitForFunction(() => document.body?.innerText.includes("Працює на"), null, {
       timeout: 25000,
     });
@@ -131,10 +115,6 @@ async function readServices(browser, host, open) {
   }
 }
 
-/**
- * Opens the branch, picks the service at `index`, presses "Далі" and returns the ids in the "Choose a barber" list.
- * A barber with no free time still shows there ("Доступно з <date>"); someone who is not bookable does not.
- */
 async function readBarberIds(browser, host, index) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
   try {

@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// The pairs in the contrast table of docs/design.md, checked against the tokens in globals.css.
 const css = readFileSync(new URL("../../src/app/globals.css", import.meta.url), "utf8");
 
 function block(selector: RegExp): Record<string, string> {
@@ -45,7 +44,6 @@ describe.each([
 
 describe("the neon accent", () => {
   it("is a fill only: on the light ground it fails the 3:1 shape minimum", () => {
-    // Documented in docs/design.md: never a thin line, text or focus ring on the light theme.
     expect(ratio(light["--accent"], light["--bg"])).toBeLessThan(3);
   });
 

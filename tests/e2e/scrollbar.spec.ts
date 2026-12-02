@@ -1,8 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// The real widget locks page scrolling when it opens (body overflow: hidden), which removes the scrollbar
-// and would shift the page sideways by the scrollbar's width. Needs classic (non-overlay) scrollbars, so
-// the browser is launched with scrollbars visible (Playwright hides them in headless Chrome by default).
 test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] } });
 
 test("opening the widget does not shift the page sideways", async ({ page }, testInfo) => {
@@ -24,7 +21,6 @@ test("opening the widget does not shift the page sideways", async ({ page }, tes
   await page.goto("/");
   const bookInHeader = page.locator("header").getByRole("link").last();
   await expect(bookInHeader).toBeVisible();
-  // Let the idle preload finish, so the click opens the widget straight away.
   await page.waitForTimeout(2500);
   const before = (await bookInHeader.boundingBox())!.x;
   const scrollbarBefore = await page.evaluate(

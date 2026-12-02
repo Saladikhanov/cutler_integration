@@ -6,21 +6,14 @@ export type WidgetConstructor = new (options: { url: string }) => WidgetInstance
 
 type LoaderOptions = {
   scriptUrl: string;
-  /** Company-wide booking address, locked to the Dnipro branch by `branchId`. */
   widgetUrl: string;
   branchId: string | undefined;
   injectScript: (src: string) => Promise<void>;
   getConstructor: () => WidgetConstructor | undefined;
   timeoutMs: number;
-  /** Called once per opening, after the booking frame has loaded (booking_widget_open). */
   onOpen: () => void;
 };
 
-/**
- * Loads the EasyWeek widget once and keeps one instance for the current language
- * (contracts/booking-widget.md). `open` resolves false when the caller should follow the plain
- * link instead: script blocked, offline, too slow, or no widget exposed.
- */
 export function createWidgetLoader(options: LoaderOptions) {
   let state: LoaderState = "idle";
   let scriptReady: Promise<void> | undefined;
@@ -88,7 +81,6 @@ export function createWidgetLoader(options: LoaderOptions) {
     }
   }
 
-  /** Closes the booking window (the widget's own close button does the same). */
   function hide() {
     instance?.hide();
   }
@@ -100,7 +92,6 @@ export type WidgetLoader = ReturnType<typeof createWidgetLoader>;
 
 const injected = new Map<string, Promise<void>>();
 
-/** Injects a script once per address and resolves when it has loaded. */
 export function injectScript(src: string): Promise<void> {
   const existing = injected.get(src);
   if (existing) return existing;

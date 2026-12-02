@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-// The barbers row on a phone: swipe, or use the buttons. Reads the real dataset until the fixtures exist (T044).
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("cutler-consent", "declined"));
   await page.setViewportSize({ width: 390, height: 800 });
@@ -8,7 +7,6 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("barbers row on a phone", () => {
   test("shows a counter, and a mouse can step with the buttons", async ({ page }, testInfo) => {
-    // Touch devices swipe and do not show the arrows; they are for a mouse or trackpad in a narrow window.
     test.skip(testInfo.project.name === "mobile", "the arrows are hidden on touch devices");
     await page.goto("/barbers");
     const row = page.getByRole("group", { name: "Барбери" }).first();
@@ -38,7 +36,6 @@ test.describe("barbers row on a phone", () => {
     await expect(page.getByText(/^1 \/ (\d+)$/).first()).toBeVisible();
     const count = await row.locator("article").count();
     test.skip(count < 3, "needs at least three barbers");
-    // Swipe to the third card.
     await row.evaluate((element) => {
       const card = element.querySelectorAll("article")[2] as HTMLElement;
       element.scrollTo({ left: card.offsetLeft - (element.clientWidth - card.offsetWidth) / 2 });
@@ -77,7 +74,6 @@ test.describe("barbers row on a phone", () => {
     const href = await page.locator('a[href*="/barbers/"]').first().getAttribute("href");
     await page.goto(href ?? "/barbers");
     await page.waitForLoadState("load");
-    // The mark that holds the entrance back is cleared when the file has arrived (or at the latest after 3 s).
     await expect(page.locator("[data-person-pending]")).toHaveCount(0, { timeout: 5000 });
     await expect(page.locator("h1")).toBeVisible();
   });

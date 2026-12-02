@@ -18,7 +18,6 @@ type Network = (typeof NETWORKS)[number] | "other";
 const networkOf = (value: string): Network =>
   (NETWORKS as readonly string[]).includes(value) ? (value as Network) : "other";
 
-/** "mon" -> "Пн" / "Mon" in the visitor's language. 1 January 2024 was a Monday. */
 function dayLabel(index: number, locale: Locale) {
   const text = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(
     new Date(Date.UTC(2024, 0, 1 + index)),
@@ -28,15 +27,6 @@ function dayLabel(index: number, locale: Locale) {
 
 const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
-/**
- * How to reach the shop and where it is, in two groups. First the quick facts a visitor looks for (the hours, the phone,
- * the social links as small icon links), then the address with its actions (Get directions, the owner's map link)
- * directly beside the map, so what a visitor does about the address sits next to where it is. Each item appears only when the owner has entered it; with nothing
- * entered there is no section. No reviews or ratings (FR-029). "Get directions" (the three navigation apps) appears
- * while there are confirmed coordinates or a confirmed address, and the map while the confirmed coordinates are inside
- * the map data we host (specs/002-shop-map-directions). The map starts later, on demand; its fallback and attribution
- * are in the HTML.
- */
 export async function ContactSection() {
   const [locale, t, shop] = await Promise.all([
     getLocale() as Promise<Locale>,
@@ -61,7 +51,6 @@ export async function ContactSection() {
 
   const external = { target: "_blank", rel: "noopener noreferrer" } as const;
   const link = "inline-flex min-h-11 items-center text-ui underline underline-offset-4";
-  // The number is a plain line with a handset glyph; it underlines only on hover or focus.
   const phoneLink =
     "inline-flex min-h-11 items-center gap-2 text-ui tabular-nums underline-offset-4 hover:underline focus-visible:underline";
   const iconLink =
@@ -105,7 +94,6 @@ export async function ContactSection() {
                 </div>
               )}
 
-              {/* Rows of 44 px beside the hours rows (their 1 px rule is the gap), so each pair shares a centre line. */}
               {hasReach && (
                 <div
                   className={`flex flex-col items-start gap-2 md:gap-px ${hours ? "md:col-span-3" : "md:col-span-5"}`}
