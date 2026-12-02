@@ -585,6 +585,11 @@ html[data-hero-logo="on"] [data-header-logo] {
   transition: visibility 0s linear 450ms;
 }
 
+html[data-hero-logo-instant] [data-header-letter],
+html[data-hero-logo-instant] [data-header-logo] {
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-header-letter],
   html[data-hero-logo="on"] [data-header-letter],

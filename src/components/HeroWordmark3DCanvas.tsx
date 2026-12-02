@@ -184,9 +184,11 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
       if (
         ready &&
         !Number.isFinite(waveStart) &&
-        element.parentElement?.dataset.wordmark3d === "ready"
-      )
+        element.parentElement?.getAttribute("data-wordmark-3d") === "ready"
+      ) {
         waveStart = now + 60;
+        waving = true;
+      }
       if (ready && times.length >= WATCH_FRAMES) {
         const average = times.reduce((sum, value) => sum + value, 0) / times.length;
         if (average > MAX_WATCH_MS) return fail();
@@ -284,7 +286,7 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
         fit();
         repeat = window.setInterval(() => {
           if (!ready || !visible || document.hidden) return;
-          if (element.parentElement?.dataset.wordmark3d !== "ready") return;
+          if (element.parentElement?.getAttribute("data-wordmark-3d") !== "ready") return;
           waveStart = performance.now();
           schedule();
         }, REPEAT_MS);

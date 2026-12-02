@@ -86,3 +86,36 @@ test.describe("the header logo on the home page", () => {
     });
   });
 });
+
+test.describe("coming back to the home page", () => {
+  test("the header logo and the bottom bar are already in place on the first frame", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "the bottom bar is a phone feature");
+    await open(page, "/");
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => document.querySelector<HTMLElement>('a[href*="/barbers/"]')?.click());
+    await page.waitForURL(/\/barbers\//);
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => {
+      const frames: string[] = [];
+      Object.assign(window, { frames });
+      const read = () => {
+        const logo = document.querySelector("[data-header-logo]");
+        const bar = document.querySelector("div.fixed.inset-x-0.bottom-0");
+        const home = location.pathname === "/";
+        const logoHidden = logo ? getComputedStyle(logo).visibility === "hidden" : false;
+        const barHidden = bar ? bar.className.includes("invisible") : false;
+        frames.push(`${home}:${logoHidden}:${barHidden}`);
+        if (frames.length < 30) requestAnimationFrame(read);
+      };
+      requestAnimationFrame(read);
+    });
+    await page.goBack();
+    await page.waitForTimeout(1000);
+    const frames = await page.evaluate(() => (window as unknown as { frames: string[] }).frames);
+    const onHome = frames.filter((frame) => frame.startsWith("true:"));
+    expect(onHome.length).toBeGreaterThan(0);
+    expect(onHome.every((frame) => frame === "true:true:true")).toBe(true);
+  });
+});

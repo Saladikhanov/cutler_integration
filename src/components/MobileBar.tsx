@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { BookingLink } from "@/components/BookingLink";
 import { buttonClasses } from "@/components/Button";
 import { ContactLink } from "@/components/ContactLink";
@@ -9,28 +9,31 @@ import { usePathname } from "@/i18n/navigation";
 import { getBarIntent, subscribeBarIntent } from "@/lib/booking/bar-intent";
 import { phoneHref } from "@/lib/format";
 
+function isPrimaryBookOnScreen() {
+  return [...document.querySelectorAll("[data-primary-book]")].some((target) => {
+    const box = target.getBoundingClientRect();
+    return box.bottom > 0 && box.top < window.innerHeight;
+  });
+}
+
+function subscribePrimaryBook(onChange: () => void) {
+  const targets = [...document.querySelectorAll("[data-primary-book]")];
+  if (targets.length === 0 || typeof IntersectionObserver === "undefined") return () => {};
+  const observer = new IntersectionObserver(onChange);
+  targets.forEach((target) => observer.observe(target));
+  return () => observer.disconnect();
+}
+
 export function MobileBar({ phone }: { phone?: string | null }) {
   const t = useTranslations("Common");
-  const pathname = usePathname();
+  usePathname();
   const tel = phoneHref(phone);
   const barIntent = useSyncExternalStore(subscribeBarIntent, getBarIntent, () => null);
-  const [primary, setPrimary] = useState({ path: pathname, visible: false });
-  const hidden = primary.path === pathname && primary.visible;
-
-  useEffect(() => {
-    const targets = [...document.querySelectorAll("[data-primary-book]")];
-    if (targets.length === 0 || typeof IntersectionObserver === "undefined") return;
-    const inView = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) inView.add(entry.target);
-        else inView.delete(entry.target);
-      }
-      setPrimary({ path: pathname, visible: inView.size > 0 });
-    });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
-  }, [pathname]);
+  const hidden = useSyncExternalStore(
+    (onChange) => subscribePrimaryBook(onChange),
+    isPrimaryBookOnScreen,
+    () => false,
+  );
 
   useEffect(() => {
     document.documentElement.dataset.bar = hidden ? "off" : "on";
