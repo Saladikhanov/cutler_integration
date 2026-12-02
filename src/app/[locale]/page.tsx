@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BarberList } from "@/components/BarberList";
 import { ContactSection } from "@/components/ContactSection";
 import { BookingButton } from "@/components/BookingButton";
+import { FirstLoadScript } from "@/components/FirstLoadScript";
 import { HomePhotoRotation } from "@/components/HomePhotoRotation";
 import { HeroLogoWatch } from "@/components/HeroLogoWatch";
 import { HeroWordmark3D } from "@/components/HeroWordmark3D";
@@ -53,14 +54,14 @@ export default async function Home() {
             </div>
           </div>
           {/* Hides the header's small logo before the first paint while this one is on screen; HeroLogoWatch keeps it current. */}
-          <script dangerouslySetInnerHTML={{ __html: heroLogoInitScript }} />
+          <FirstLoadScript code={heroLogoInitScript} />
           <HeroLogoWatch />
           {/* The photos come from the Studio (up to four, fading in turn); a placeholder until the owner adds them. On phones they fill the hero behind the sign, under a dark veil; from sm up the frame sits above the wordmark, so the lower right letters are behind it. */}
           {hasPhotos ? (
             <>
               <HomePhotoRotation photos={photos.slice(0, 4)} className={frame} />
               {/* Picks this visit's random photo order before the first paint (see heroPhotosInitScript). */}
-              <script dangerouslySetInnerHTML={{ __html: heroPhotosInitScript }} />
+              <FirstLoadScript code={heroPhotosInitScript} />
               <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[1] sm:hidden" />
             </>
           ) : (
