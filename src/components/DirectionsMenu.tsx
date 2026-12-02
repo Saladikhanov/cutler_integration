@@ -33,11 +33,17 @@ export function DirectionsMenu({ label, children }: Props) {
     const onPointerDown = (event: PointerEvent) => {
       if (!details.contains(event.target as Node)) close(false);
     };
+    // Choosing an app opens it in a new tab, so close the menu then (one listener for the three links).
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element).closest("a")) details.open = false;
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    details.addEventListener("click", onClick);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      details.removeEventListener("click", onClick);
     };
   }, []);
 
@@ -62,12 +68,7 @@ export function DirectionsMenu({ label, children }: Props) {
         </svg>
         <span className="max-md:sr-only">{label}</span>
       </summary>
-      <div
-        className="absolute inset-x-0 top-full z-10 bg-surface p-4 md:inset-x-auto md:right-6 md:w-72"
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest("a") && ref.current) ref.current.open = false;
-        }}
-      >
+      <div className="absolute inset-x-0 top-full z-10 bg-surface p-4 md:inset-x-auto md:right-6 md:w-72">
         {children}
       </div>
     </details>

@@ -6,44 +6,38 @@ Adds a map and a directions action to the home page's contact section. It adds n
 
 **Change to the earlier contact plan**: that plan said "no embedded map: it would load a third party before consent and slow the page". This design answers both reasons: the map data and fonts come from the site's own files (no third party, no cookie), and the map code loads only when the section is about to be seen.
 
-## Layout
+## Layout (revised 2026-12-02: quick facts first, the location beside the map)
+
+Two groups in the area right of the heading. **Reach** comes first: the hours, the phone and the social links, the quick facts a walk-in looks for ("is it open?", "can I call?"). They are small, so on a phone they are visible without scrolling past a map. **Where** follows: the address with what a visitor does about it (Get directions, the owner's map link) directly beside the map. Both rows share one five-column grid, so the hours line up with the address column and the phone and icons line up with the map.
 
 ```text
-Desktop (md and up)
-────────────────────────────────────────────────────────────────────
- КОНТАКТИ    Ламана 18, Дніпро, 49000, Україна     Пн–Сб  10:00 – 20:00
-             [ Прокласти маршрут  ▾ ]              Нд     зачинено
-               Google Maps · Apple Maps · Waze     +380 … · Instagram
-             Відкрити на карті ↗
-             ┌────────────────────────────────────────────────────┐
-             │                                                    │
-             │                 map (16 : 9, min 20rem)         [+]│
-             │                       ■                         [−]│
-             │                                                    │
-             └────────────────────────────────────────────────────┘
-             © OpenStreetMap contributors · Protomaps
-
-Phone
-──────────────────
- КОНТАКТИ
- Ламана 18, ...
- [ Прокласти маршрут ▾ ]
-   Google Maps
-   Apple Maps
-   Waze
- Відкрити на карті ↗
- ┌────────────────┐
- │  map (4 : 3)   │
- │      ■      [+]│
- │             [−]│
- └────────────────┘
- © OpenStreetMap …
- Пн–Сб   10:00 – 20:00
- ...
+Desktop (md and up)                                       Phone
+─────────────────────────────────────────────────         ──────────────────
+ CONTACTS   Mon–Sat  10:00 – 20:00    +380 97 649 49 09    Mon–Sat 10:00 – 20:00
+            Sun      Closed           [ig] [fb]            Sun     Closed
+                                                           +380 97 649 49 09
+            Lamana St 18, Dnipro…   ┌─────────────────┐    [ig] [fb]
+            [ Get directions  ▾ ]   │                 │
+            [ Open in maps ]        │   map (24 rem)  │    Lamana St 18, …
+                                    │        ■     [+]│    [ Get directions ▾ ]
+                                    └─────────────────┘    [ Open in maps ]
+                                    © OpenStreetMap …      ┌────────────────┐
+                                                           │ map (20 rem)[+]│
+                                                           └────────────────┘
+                                                           © OpenStreetMap …
 ```
 
-- The map follows the address and the directions action, then the hours and contacts. On phones the order is address, directions, map, then the rest, so the action is reached before the map, and a visitor scrolling past never has to cross it to read the hours.
-- The map box spans the details area (the two columns beside the heading) on desktop, full width on phones. Its aspect ratio is fixed (4:3 on phones, 16:9 from `md`), with a minimum height, so the space is reserved.
+- The address, its two actions and the map are one unit: on desktop the actions are in the column to the left of the map (two fifths against three fifths); on phones the actions come first and the map follows.
+- The map panel has a fixed height (20 rem on phones, 24 rem from `md`) and fills its columns, so its space is reserved. An aspect ratio together with a minimum height would force it wider than a phone.
+- Without map coordinates inside the map data, the address column simply takes the whole row.
+- The directions action is also in the header on every page, and phones have Call in the bottom bar, so neither depends on where the section sits.
+- Chosen over putting the location group first (the first revision): the quick facts are small and are what most visitors want first, while the map is the bulky part.
+
+### Social links as icons
+
+- Each network (Instagram, Facebook, and TikTok or YouTube when the owner adds them; any other network gets a chain-link glyph) is a 44 px square tile: `surface` fill, a line glyph in `ink`, the fill and glyph swapping on hover and tap like the other secondary controls. Square, no border, nothing neon.
+- The glyphs are decorative (`aria-hidden`); each link keeps its text name for screen readers, "Instagram (opens in a new tab)", with the network name marked `translate="no"` so browser translation cannot garble it. They open in a new tab and record `click_contact` with the network name only, as before.
+- The phone stays a text link: a number is read and copied, and its digits are the information.
 
 ## The directions action
 
@@ -96,7 +90,7 @@ Desktop (md and up)                               Phone
 | Desktop hint | Щоб змінити масштаб, утримуйте Ctrl і прокручуйте | Hold Ctrl and scroll to zoom the map |
 | Desktop hint, Mac | Щоб змінити масштаб, утримуйте ⌘ і прокручуйте | Hold ⌘ and scroll to zoom the map |
 | Data-saver button | Показати мапу | Show map |
-| Attribution | © OpenStreetMap contributors · Protomaps | the same (proper names) |
+| Attribution | © OpenStreetMap contributors | the same (a proper name, required by the data's licence) |
 | Open in maps (existing) | already in the messages | already in the messages |
 
 These are interface strings in the `next-intl` message files, not CMS content. Nothing in them is a business fact.

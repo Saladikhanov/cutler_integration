@@ -44,7 +44,7 @@ export async function DirectionLinks({ destination, className, linkClassName }: 
           rel="noopener noreferrer"
           className={linkClassName ?? buttonClasses("secondary", "w-full md:w-auto")}
         >
-          {t(`directions.${NAME[link.id]}`)}
+          <span translate="no">{t(`directions.${NAME[link.id]}`)}</span>
           <VisuallyHidden> {t("newTab")}</VisuallyHidden>
         </ContactLink>
       ))}

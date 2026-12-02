@@ -31,7 +31,7 @@ All three are BSD-3-Clause. Versions are pinned exactly at install.
 **Performance Goals and budgets**:
 - The header menu is the only client code added to every page: one small component (about 1 KB) for closing the dropdown; the links themselves are server-rendered.
 - Map code in the main bundle: 0 KB. The map code is a separate chunk of at most **320 KB gzip** (v5.24.1 measured at 276 KB, plus pmtiles and the style package), fetched only when the panel is within one viewport of the screen and the browser is idle.
-- Map data and glyphs fetched for a first view: at most **400 KB**.
+- Map data and glyphs fetched for a first view: at most **450 KB**. (Raised from 400 KB on 2026-12-02: measured at about 132 KB of map data and 201 KB of fonts, then the 512-767 font range, 95 KB for the Regular fontstack, was added so Ukrainian street names keep their apostrophe, which takes a first view to about 428 KB. The fonts are fetched only when labels need them.)
 - The committed map-data file: at most **6 MB**.
 - Layout shift caused by the map: **0**. Home page reading time: unchanged against spec 001 SC-005.
 

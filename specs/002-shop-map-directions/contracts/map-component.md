@@ -9,7 +9,7 @@ Inside the contact section, when a destination exists:
 - The address text (existing).
 - The "Get directions" disclosure with three links ([directions-links.md](directions-links.md)).
 - A **map panel**: a square-cornered box with a fixed aspect ratio, so its space is reserved. Its fallback content is a short label and the existing "Open in maps" link (the owner's `mapUrl`, when set).
-- A visible attribution line under the panel: "© OpenStreetMap contributors" and "Protomaps", both links. It is text in the page, not part of the map, so it stays when the map does not load.
+- A visible attribution line under the panel: "© OpenStreetMap contributors", a link to OpenStreetMap's copyright page (the credit its licence requires; the Protomaps credit is optional and is not shown). It is text in the page, not part of the map, so it stays when the map does not load.
 
 ## Props of the client component
 
@@ -31,14 +31,14 @@ The component reads no content on its own and calls no network API except the ma
 | `saver` | the fallback panel with a "Show map" button | the browser reports a data-saver preference; pressing the button enters `loading` |
 | `failed` | the fallback panel | any failure: code, WebGL, tile file |
 
-- **Map options**: cooperative gestures on (one finger scrolls the page on touch; two fingers move the map; a modifier plus scroll zooms with a mouse); rotation and tilt off; no compass; a zoom range limited to the extract's maximum; attribution control off (the attribution line above replaces it).
+- **Map options**: cooperative gestures on (one finger scrolls the page on touch; two fingers move the map; a modifier plus scroll zooms with a mouse); rotation and tilt off; no compass; zoom 11 to 17 (the data stops at zoom 15, and vector tiles overzoom crisply) and panning limited to the extract's bounds; attribution control off (the attribution line above replaces it).
 - **Gesture hints** use the translated strings; they are shown by the map's own overlay.
 - **Controls**: two square zoom buttons in the site's style, each with a text label in the visitor's language and visible focus (dark outline).
 - **Keyboard**: the map can be focused and moved with the arrow keys and zoomed with plus and minus; Tab leaves it in one step (no trap); Escape is not needed.
 - **Marker**: a neon-filled square with the dark C (the same file as the favicon). It is decorative for pointer use and named for assistive technology with the shop name.
 - **Theme**: the map's colours come from the site's two colour sets and switch when the theme changes (an attribute change on the root element, or the device setting), with no reload.
 - **Language**: label language follows the page locale (`uk` or `en`).
-- **Reduced motion**: when the visitor prefers it, no animated move, fly or ease is started by the site; zoom steps jump.
+- **Reduced motion**: MapLibre 5.24 itself skips animated moves, flies and inertia for visitors who prefer reduced motion, unless an animation is marked `essential`; the site never marks one, so zoom steps jump.
 - **Cleanup**: leaving the page removes the map and its listeners.
 
 ## Files the browser fetches (all same-origin)

@@ -76,6 +76,17 @@
       "apple": "Apple Maps",
       "waze": "Waze"
     },
+    "map": {
+      "region": "Мапа: де знаходиться CUTLER",
+      "marker": "CUTLER",
+      "zoomIn": "Збільшити",
+      "zoomOut": "Зменшити",
+      "hintTouch": "Щоб рухати мапу, використовуйте два пальці",
+      "hintScroll": "Щоб змінити масштаб, утримуйте Ctrl і прокручуйте",
+      "hintScrollMac": "Щоб змінити масштаб, утримуйте ⌘ і прокручуйте",
+      "show": "Показати мапу",
+      "attribution": "© OpenStreetMap contributors"
+    },
     "closed": "Зачинено",
     "networks": {
       "instagram": "Instagram",
