@@ -35,6 +35,10 @@ export default defineConfig({
             S.documentTypeListItem("barber").title("Barbers"),
             S.divider(),
             S.listItem()
+              .title("Customer reviews")
+              .id("customerReviews")
+              .child(S.document().schemaType("customerReviews").documentId("customerReviews")),
+            S.listItem()
               .title("Barber availability (automatic)")
               .id("barberAvailability")
               .child(
