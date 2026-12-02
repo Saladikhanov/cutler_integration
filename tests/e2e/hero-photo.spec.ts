@@ -8,15 +8,21 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("cutler-consent", "declined"));
 });
 
-test.describe("home hero: the place for the barbershop photo", () => {
-  test("is there, decorative, and above the wordmark so the letters sit behind it", async ({
-    page,
-  }) => {
+// The hero's picture slot is either the owner's photos (`data-hero-photo`) or, while the Studio has none, the
+// decorative placeholder (`data-placeholder="photo"`). These tests read the real dataset, so they hold for whichever
+// one is there; only the placeholder has to be decorative and empty.
+const SLOT = '[data-hero-photo], [data-placeholder="photo"]';
+
+test.describe("home hero: the barbershop photo slot", () => {
+  test("is there and above the wordmark so the letters sit behind it", async ({ page }) => {
     await page.goto("/");
-    const photo = page.locator('[data-placeholder="photo"]');
+    const photo = page.locator(SLOT);
     await expect(photo).toBeVisible();
-    await expect(photo).toHaveAttribute("aria-hidden", "true");
-    expect((await photo.innerText()).trim()).toBe("");
+
+    if ((await photo.getAttribute("data-placeholder")) === "photo") {
+      await expect(photo).toHaveAttribute("aria-hidden", "true");
+      expect((await photo.innerText()).trim()).toBe("");
+    }
 
     const wordmark = page.getByRole("img", { name: /CUTLER/ }).nth(1); // the hero wordmark (the header one is first)
     const w = (await wordmark.boundingBox())!;
@@ -30,8 +36,8 @@ test.describe("home hero: the place for the barbershop photo", () => {
     const cx = Math.max(w.x, p.x) + overlapW / 2;
     const cy = Math.max(w.y, p.y) + overlapH / 2;
     const topmostIsPhoto = await page.evaluate(
-      ([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-placeholder="photo"]'),
-      [cx, cy],
+      ([x, y, slot]) => !!document.elementFromPoint(Number(x), Number(y))?.closest(String(slot)),
+      [cx, cy, SLOT],
     );
     expect(topmostIsPhoto).toBe(true);
   });

@@ -23,7 +23,10 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
   }, [photos.length]);
 
   return (
-    <div className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}>
+    <div
+      data-hero-photo="photos"
+      className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}
+    >
       {photos.map((photo, index) => (
         <div
           key={photo.image.asset?._ref ?? index}
