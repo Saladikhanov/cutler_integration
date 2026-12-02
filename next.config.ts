@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Development only: let a phone on the same Wi-Fi open the dev server by its network address (Next.js otherwise answers
+  // 403 to scripts requested from any host but localhost). Ignored by `next build` and `next start`.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   experimental: {
     agentUpgrade: "security",
   },
