@@ -136,6 +136,14 @@
         ]
       },
       {
+        "title": "Customer reviews",
+        "body": [
+          "The home page can show reviews that customers left on EasyWeek after their appointments. Once a month we copy the overall rating, the number of reviews and a selection of 5-star review texts from EasyWeek's public reviews list to our content system.",
+          "We show only the first two letters of the reviewer's first name followed by asterisks, the month and year, and the text they wrote. We do not store or show surnames, phone numbers, booking details or any other data from EasyWeek. Showing this does not set cookies or send your data to EasyWeek or any other service.",
+          "If you left a review and want yours removed from this site, contact us using the details in the footer. Removing it from EasyWeek also removes it here at the next monthly update."
+        ]
+      },
+      {
         "title": "Cookies and storage",
         "body": [
           "Before you choose, the site sets no cookies. It stores two small items in your browser: your analytics choice and, if you change it, your theme (light or dark). Neither leaves your device.",
