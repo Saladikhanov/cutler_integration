@@ -586,3 +586,37 @@ html[data-hero-logo="on"] [data-header-logo] {
     linear-gradient(to bottom, rgb(34 34 34 / 0.5), rgb(34 34 34 / 0.5)),
     linear-gradient(to top, rgb(34 34 34 / 0.55), transparent 45%);
 }
+
+/*
+  The home hero's 3D wordmark (specs/003-hero-wordmark-3d). Its canvas is drawn over the flat wordmark's box (the host
+  has no size of its own; the script places the canvas with a margin around the box) and never takes a pointer or focus.
+  Once the 3D one has passed its frame-rate test the flat one is made transparent at once, not removed: it keeps the logo's one
+  accessible name. Print and forced-colors always show the flat one.
+*/
+.wordmark-3d-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-wordmark-3d="ready"] > [role="img"] {
+  opacity: 0;
+}
+
+@media print, (forced-colors: active) {
+  .wordmark-3d-canvas {
+    display: none;
+  }
+
+  [data-wordmark-3d="ready"] > [role="img"] {
+    opacity: 1;
+  }
+}
+
+/*
+  The hero clips the wordmark above and below so it rises out of a slot. The 3D wordmark only shows once that rise is
+  over, and its tilted letters reach past the box, so while it shows the clip is off.
+*/
+.hero-wordmark:has([data-wordmark-3d="ready"]) {
+  clip-path: none;
+}
