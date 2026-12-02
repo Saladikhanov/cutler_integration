@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.5.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.4.0...cutler-v0.5.0) (2026-12-02)
+
+
+### Features
+
+* **footer:** add copyright, phone, address and a privacy policy page ([7d7e169](https://github.com/Saladikhanov/cutler_integration/commit/7d7e169cc7da2c2b9796f6491a1163a7003d9de7))
+* **footer:** copyright, phone, address and privacy policy ([ea4222d](https://github.com/Saladikhanov/cutler_integration/commit/ea4222df34f04e23ccbf6a9199274b233e2a35f6))
+
+
+### Bug Fixes
+
+* **barbers:** start the page entrance when the picture arrives, and keep the swipe row place ([2ddfd7f](https://github.com/Saladikhanov/cutler_integration/commit/2ddfd7f62fabcf1dee08415423883536a43bd462))
+* **home:** keep the flat wordmark from showing behind the 3D roll ([7f4019b](https://github.com/Saladikhanov/cutler_integration/commit/7f4019b30caa9c94743460fd92ebe3332a51cb95))
+* **home:** render the first-load inline scripts only on a full page load ([83b8296](https://github.com/Saladikhanov/cutler_integration/commit/83b82966a68285d9aa3c2067dce9e4d7fd7a42b7))
+* wordmark roll, barber page entrance and swipe row position ([1f5f5c9](https://github.com/Saladikhanov/cutler_integration/commit/1f5f5c99c254f487c5c21da8d8656fb2a8695c99))
+
 ## [0.4.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.3.0...cutler-v0.4.0) (2026-12-02)
 
 
