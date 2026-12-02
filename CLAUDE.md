@@ -7,6 +7,8 @@ The main conversion is a visitor starting a booking on the existing EasyWeek pag
 Stack: Next.js 16 (App Router, Cache Components) · React 19 · TypeScript strict · Tailwind CSS v4 · next-intl
 (uk at `/`, en at `/en`) · hosted Sanity CMS for business content and images (owner-owned) · Node 26 LTS.
 Site covers the Dnipro branch only. The app is scaffolded; features are built from `specs/001-cutler-website-mvp/tasks.md`.
+The contact section's map (`specs/002-shop-map-directions`) is MapLibre drawn from self-hosted Protomaps data and fonts under
+`public/map/` (`docs/map-data.md`): no third-party map service, no cookies. "Get directions" opens the visitor's own app.
 Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/` (see `AGENTS.md`): this Next.js
 has breaking changes. Caching: Sanity reads are `'use cache'` functions with `cacheTag`; the webhook calls
 `revalidateTag(tag, { expire: 0 })`.
@@ -15,7 +17,7 @@ EasyWeek research and widget findings: `specs/001-cutler-website-mvp/research-ea
 ## Commands
 - `nvm use` (Node 26 from `.nvmrc`), `npm install`
 - `npm run dev`, `npm run build`, `npm run start`
-- `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test` (Vitest), `npm run test:e2e` (Playwright, needs `npm run build` first), `npm run lhci`
+- `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test` (Vitest), `npm run test:e2e` (Playwright, needs `npm run build` first), `npm run lhci`, `npm run check:map` (the map's size budgets, needs a build)
 - Required before merge: lint, typecheck, format:check, test and build. Report real command output; never claim a check passed if it was not run.
 - Commits follow Conventional Commits 1.0.0 (checked by commitlint); releases follow SemVer, 0.x until launch (release-please).
 - Styling is Tailwind v4 with design tokens in `src/app/globals.css`; no component or animation library without a need stated in the plan.

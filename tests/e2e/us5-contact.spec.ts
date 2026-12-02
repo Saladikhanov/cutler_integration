@@ -66,7 +66,8 @@ for (const { path, title, range, closed, closedText, map } of locales) {
       const phone = section.getByRole("link", { name: "+380 97 649 49 09" });
       await expect(phone).toHaveAttribute("href", PHONE);
 
-      const mapLink = section.getByRole("link", { name: map });
+      // The map's panel repeats this link until the map is ready; the section's own is the first in the page.
+      const mapLink = section.getByRole("link", { name: map }).first();
       await expect(mapLink).toHaveAttribute("target", "_blank");
       await expect(mapLink).toHaveAttribute("rel", /noopener/);
       await expect(section.getByRole("link", { name: "Instagram" })).toHaveAttribute(

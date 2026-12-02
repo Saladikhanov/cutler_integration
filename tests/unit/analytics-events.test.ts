@@ -2,6 +2,27 @@ import { describe, expect, it } from "vitest";
 import type { ConsentState } from "@/lib/analytics/consent";
 import { createTracker, sanitizeParams } from "@/lib/analytics/events";
 
+describe("sanitizeParams: directions links", () => {
+  it("keeps the contact method of each navigation app and nothing else added", () => {
+    for (const contact_method of ["maps_google", "maps_apple", "maps_waze"])
+      expect(
+        sanitizeParams("click_contact", { language: "uk", page_type: "home", contact_method }),
+      ).toEqual({ language: "uk", page_type: "home", contact_method });
+  });
+
+  it("drops a method that looks like a location or an address", () => {
+    for (const contact_method of [
+      "48.466135,35.0562421",
+      "48.466135",
+      "Lamana St 18",
+      "35.0562421",
+    ])
+      expect(
+        sanitizeParams("click_contact", { language: "en", page_type: "home", contact_method }),
+      ).toEqual({ language: "en", page_type: "home" });
+  });
+});
+
 describe("sanitizeParams", () => {
   it("keeps the allowed parameters of an event", () => {
     expect(

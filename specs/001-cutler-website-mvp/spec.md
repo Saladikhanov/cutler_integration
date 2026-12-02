@@ -151,7 +151,7 @@ The owner can find the site through search and share links, and can see how visi
 - **FR-005**: The site MUST present services and, where verified, prices and durations, in both languages.
 - **FR-006**: The site MUST omit any price, duration, barber detail, hour or contact that the owner has not verified.
 - **FR-007**: The site MUST show barber profiles and portfolio images only from approved content, and MUST hide the barbers page when none exists.
-- **FR-008**: The site MUST show the shop's address, map link, opening hours and contact methods once confirmed, with phone numbers and social links directly actionable on a phone.
+- **FR-008**: The site MUST show the shop's address, map link, opening hours and contact methods once confirmed, with phone numbers and social links directly actionable on a phone. (Extended by spec 002: a map and a "Get directions" action, see `specs/002-shop-map-directions/spec.md`.)
 - **FR-009**: The site MUST provide a language switcher on every page that opens the equivalent page in the other language where one exists, and the other language's home page otherwise.
 - **FR-010**: All visitor-facing text MUST be genuinely translated, with no machine-translated names or business facts without owner review, and the owner MUST approve the Ukrainian and English page copy before launch.
 - **FR-011**: Each page MUST have a localized title, description and sharing preview, a canonical address, and language-alternate links to its equivalent.

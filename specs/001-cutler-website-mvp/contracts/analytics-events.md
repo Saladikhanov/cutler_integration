@@ -19,7 +19,7 @@
 |---|---|---|
 | `view_services` | the services section becomes visible | `language`, `page_type` |
 | `view_barbers` | the barbers page is opened | `language`, `page_type` |
-| `click_contact` | a contact action is activated | `language`, `page_type`, `contact_method` (`phone`, `maps`, `instagram`, `facebook`, `tiktok`, or other listed network) |
+| `click_contact` | a contact action is activated | `language`, `page_type`, `contact_method` (`phone`, `maps`, `maps_google`, `maps_apple`, `maps_waze`, `instagram`, `facebook`, `tiktok`, or other listed network) |
 | `booking_cta_click` | a booking button is clicked | `language`, `page_type`, `cta_location` (`header`, `hero`, `services`, `barbers_card`, `barber_page`, `mobile_bar`, `contact`), `barber_slug` when it is a barber button |
 | `booking_widget_open` | the booking iframe confirms it loaded (see the widget contract) | `language`, `page_type` |
 | `booking_completed` | verified signal only (see the widget contract) | `language` |
@@ -29,6 +29,7 @@
 - Parameters come from a fixed set; no free text, and never a name, phone number, email address or anything typed by a visitor.
 - `barber_slug` is a public slug, not personal data.
 - The phone number and other contact values are never passed as parameters (only the method).
+- Directions (spec 002): choosing a navigation app records one `click_contact` with `contact_method` set to `maps_google`, `maps_apple` or `maps_waze`. No coordinates, address or visitor location is ever a parameter, and opening the directions menu sends nothing. The plain "Open in maps" link keeps `maps`.
 - Campaign and referrer information is recorded only through GA4's standard handling of `utm_*` and the referrer. The site does not claim an AI-assistant origin unless the data shows it.
 - `booking_completed` is never emitted until the verification flag is on.
 - Each event fires once per qualifying action (debounce repeated activations).

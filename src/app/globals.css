@@ -485,3 +485,26 @@ html[data-bar="on"] {
     transform: translateX(-5vw);
   }
 }
+
+/*
+  The map (specs/002-shop-map-directions): the library's one-finger and wheel hint on the site's own ground and font,
+  square, in both themes. Everything else on the map is styled in code from the same tokens.
+*/
+.maplibregl-cooperative-gesture-screen {
+  background: color-mix(in srgb, #222222 88%, transparent);
+  color: #fefefe;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.maplibregl-canvas-container.maplibregl-interactive {
+  cursor: grab;
+}
+
+/* The map clips its content, so the site's outside focus ring would be cut off: draw it just inside the canvas. */
+.maplibregl-canvas:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+}

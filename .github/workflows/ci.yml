@@ -43,6 +43,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # The map's budgets (code size, kept out of the page load, data size): specs/002-shop-map-directions.
+      - name: Map budgets
+        run: npm run check:map
+
       # Conventional Commits 1.0.0 (constitution v1.4.0), checked on pull requests.
       - name: Commit messages
         if: github.event_name == 'pull_request'

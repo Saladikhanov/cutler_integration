@@ -1,6 +1,12 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { localizedStringField } from "./types/localized";
-import { isValidEasyweekId, isValidPhone, isValidTime } from "./validation";
+import {
+  geoPairMessage,
+  isValidEasyweekId,
+  isValidGeoPair,
+  isValidPhone,
+  isValidTime,
+} from "./validation";
 
 const days = [
   { title: "Monday", value: "mon" },
@@ -130,7 +136,10 @@ export const shopDetails = defineType({
       name: "geo",
       title: "Map position",
       type: "object",
-      description: "Optional. Used for the business information search engines read.",
+      description:
+        "Optional. The shop's own door: it places the marker on the website map and is the destination of the Get directions links, and search engines read it too. Use the place pin, not the centre of a map view (those can differ by hundreds of metres). Fill in both numbers or neither.",
+      validation: (rule) =>
+        rule.custom((value) => (isValidGeoPair(value?.lat, value?.lng) ? true : geoPairMessage)),
       fields: [
         defineField({
           name: "lat",

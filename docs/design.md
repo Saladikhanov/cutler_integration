@@ -99,7 +99,7 @@ Families are `font-display` and `font-text`; they read the variables `next/font`
 ## Layout
 
 - **Grid**: 12 columns from tablet up, 4 on phones; left-aligned text (never justified; centered only for short single-line states such as the not-found message).
-- **Header**: fixed, with a solid ground: the small wordmark (a link home, on every page, including the home page where the giant one is on screen) on the left; the theme toggle (and later the language switcher) and a persistent Book button on the right (FR-003). No opening hours or open/closed notice in the header: hours live in the contact section.
+- **Header**: fixed, with a solid ground: the small wordmark (a link home, on every page, including the home page where the giant one is on screen) on the left; the theme toggle (and later the language switcher), a secondary "Get directions" menu (a text button from `md`, a pin icon below it; only while the shop's point or address is confirmed) and a persistent Book button on the right (FR-003). No opening hours or open/closed notice in the header: hours live in the contact section.
 - **Hero**: one screen tall. The giant wordmark (the traced `logo-wordmark.svg`, drawn in the text color), a photo slot overlapping it, a two-line tagline bottom left, the Book button bottom right. The first screen always shows the name, what the shop is and Book.
 - **Beats**: each section starts with a 3 px rule, a large heading in the display face on the left and content on the right (stacked on phones). Padding is generous; nothing is boxed in cards.
 - **Services**: rows, not cards: name left, duration and price right, a thin rule between rows. Price and duration only when the owner confirmed them.
@@ -167,6 +167,7 @@ Responsive from 320 px; visible keyboard focus everywhere (a 3 px ink outline wi
 
 ## Decisions log
 
+- 2026-12-02: the contact section gets a map and a "Get directions" action (specs/002-shop-map-directions). The map follows both themes (white or `#222222` ground, greys derived from the tokens), draws no icons or points of interest, and its one neon element is the marker, the favicon's C, a fill with a dark mark. Its zoom buttons are square on the tokens. "Get directions" is the contact section's primary button; in the header it is secondary, so the neon Book button stays the header's one primary action. The map data and fonts are the site's own files: no third party, no cookie.
 - 2026-11-01: the profile-picture placeholder (`PhotoPlaceholder`) is for the individual barber pages and cards (US4). The home hero shows no placeholder; it gets a picture of the barbershop when the owner supplies one.
 - 2026-11-01: corners back to square and borders removed from controls (the developer prefers the sharper, borderless look over matching the EasyWeek widget's rounded corners). Reverses the earlier radius decision of the same day.
 - 2026-11-01: today's hours and the closed notice removed from the header (little benefit, and "closed" at the top of every page sits next to the Book button); hours appear only in the contact section (US5).

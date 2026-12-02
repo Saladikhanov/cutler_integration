@@ -18,15 +18,19 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
+    "check:map": "node scripts/check-map-budget.mjs",
     "check:easyweek": "node scripts/check-easyweek.mjs"
   },
   "dependencies": {
     "@next/third-parties": "16.4.6",
+    "@protomaps/basemaps": "5.7.2",
     "@sanity/client": "8.14.1",
     "@sanity/image-url": "2.1.1",
+    "maplibre-gl": "5.24.1",
     "next": "16.4.6",
     "next-intl": "4.14.9",
     "next-sanity": "13.4.0",
+    "pmtiles": "4.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

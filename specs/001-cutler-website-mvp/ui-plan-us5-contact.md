@@ -34,7 +34,7 @@ Desktop                                    Phone
 - **Each item only when set.** No address, no address block; no phone, no phone line; and so on. With nothing set the whole section is absent.
 - **Hours** are a plain list of days and times in the visitor's language, built from the Studio's ranges (`src/lib/hours.ts`). No "open now" state and no time in the header (decided earlier). Days without a range read "closed". A note field appears under them when set.
 - **Phone** is a `tel:` link made from the digits; the text shows the number as stored.
-- **Map**: a link button that opens the owner's map link in a new tab (`rel="noopener"`). No embedded map: it would load a third party before consent and slow the page.
+- **Map**: a link button that opens the owner's map link in a new tab (`rel="noopener"`). No embedded map: it would load a third party before consent and slow the page. **Superseded in part by `specs/002-shop-map-directions/ui-plan-map.md`**: a "Get directions" menu (Google Maps, Apple Maps, Waze) is added here and in the header, and a map served from the site's own files is planned; the owner's map link stays.
 - **Social links** open in a new tab, labelled by network name.
 - **Touch**: all links at least 44 px high; nothing depends on hover.
 - Clicks on phone, map and social links record `click_contact` with only the method (`phone`, `maps`, `instagram`, `facebook`), after consent.

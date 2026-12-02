@@ -69,6 +69,24 @@
     "title": "Contacts",
     "openMap": "Open in maps",
     "googleMaps": "Google Maps",
+    "directions": {
+      "button": "Get directions",
+      "group": "Open directions in",
+      "google": "Google Maps",
+      "apple": "Apple Maps",
+      "waze": "Waze"
+    },
+    "map": {
+      "region": "Map: where CUTLER is",
+      "marker": "CUTLER",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "hintTouch": "Use two fingers to move the map",
+      "hintScroll": "Hold Ctrl and scroll to zoom the map",
+      "hintScrollMac": "Hold ⌘ and scroll to zoom the map",
+      "show": "Show map",
+      "attribution": "© OpenStreetMap contributors"
+    },
     "closed": "Closed",
     "networks": {
       "instagram": "Instagram",
