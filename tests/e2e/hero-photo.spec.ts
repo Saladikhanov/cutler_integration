@@ -1,16 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-// Geometry is measured without the entrance animations (they move things for the first two seconds).
 test.use({ reducedMotion: "reduce" });
 
-// The cookie banner would sit over the bottom of the hero on a first visit; here the choice is already made.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("cutler-consent", "declined"));
 });
 
-// The hero's picture slot is either the owner's photos (`data-hero-photo`) or, while the Studio has none, the
-// decorative placeholder (`data-placeholder="photo"`). These tests read the real dataset, so they hold for whichever
-// one is there; only the placeholder has to be decorative and empty.
 const SLOT = '[data-hero-photo], [data-placeholder="photo"]';
 
 test.describe("home hero: the barbershop photo slot", () => {
@@ -30,18 +25,16 @@ test.describe("home hero: the barbershop photo slot", () => {
       expect((await photo.innerText()).trim()).toBe("");
     }
 
-    const wordmark = page.locator("[data-hero-wordmark]").getByRole("img", { name: /CUTLER/ }); // the header logo is hidden while this one shows
+    const wordmark = page.locator("[data-hero-wordmark]").getByRole("img", { name: /CUTLER/ });
     const w = (await wordmark.boundingBox())!;
     const p = (await photo.boundingBox())!;
     const overlapW = Math.min(w.x + w.width, p.x + p.width) - Math.max(w.x, p.x);
     const overlapH = Math.min(w.y + w.height, p.y + p.height) - Math.max(w.y, p.y);
     expect(overlapW, "the picture overlaps the wordmark").toBeGreaterThan(20);
     expect(overlapH, "the picture overlaps the wordmark").toBeGreaterThan(10);
-    // The frame is a small part of the sign: it hides little more than half of the letters' height.
     expect(overlapH, "the frame stays small").toBeLessThan(w.height * 0.6);
     expect(p.width, "a smaller frame than before (it was 380 px wide)").toBeLessThanOrEqual(290);
 
-    // At the middle of the overlap, the topmost element is the picture, not a letter.
     const cx = Math.max(w.x, p.x) + overlapW / 2;
     const cy = Math.max(w.y, p.y) + overlapH / 2;
     const topmostIsPhoto = await page.evaluate(
@@ -72,7 +65,6 @@ test.describe("home hero: the barbershop photo slot", () => {
     expect(Math.abs(p.width - hero.width)).toBeLessThanOrEqual(2);
     expect(Math.abs(p.height - hero.height)).toBeLessThanOrEqual(2);
 
-    // The sign is in front of the photo and white, so it reads on the dark veil in both themes.
     const wordmarkBox = page.locator("[data-hero-wordmark]");
     const w = (await wordmarkBox.boundingBox())!;
     const topmostIsSign = await page.evaluate(
@@ -97,7 +89,6 @@ test.describe("home hero: the barbershop photo slot", () => {
       expect([...order].sort()).toEqual([...order.keys()]);
       const shown = Number(await photo.getAttribute("data-current"));
       expect(shown).toBe(order[0]);
-      // The picture that is visible is the one `data-current` names, the others are transparent.
       const opacities = await photo
         .locator("> [data-i]")
         .evaluateAll((layers) => layers.map((el) => Number(getComputedStyle(el).opacity)));
@@ -105,7 +96,6 @@ test.describe("home hero: the barbershop photo slot", () => {
       expect(opacities.filter((o) => o === 1)).toHaveLength(1);
       return shown;
     };
-    // With the lowest random number the shuffle starts with photo 2, with the highest with photo 1.
     const low = await first(0);
     const high = await first(0.999999);
     expect(low).not.toBe(high);

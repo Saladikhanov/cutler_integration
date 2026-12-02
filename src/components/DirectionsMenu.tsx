@@ -3,19 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 type Props = {
-  /** The visible text from `md` up and the accessible name of the icon button below it. */
   label: string;
-  /** The server-rendered group of navigation-app links. */
   children: ReactNode;
 };
 
-/**
- * The header's "Get directions" dropdown. It is a native `<details>`, so it opens and closes with the keyboard and
- * with scripts off. The script only tidies up what a native disclosure leaves open: Escape closes it (and returns focus
- * to its button), so does a press outside, tabbing away, or choosing an app (which opens in a new tab and would
- * otherwise leave the menu covering the page). Below `md` the button is a 44 px icon; the name stays for screen readers.
- * The panel is positioned against the sticky header, so it drops from the header's lower edge.
- */
 export function DirectionsMenu({ label, children }: Props) {
   const ref = useRef<HTMLDetailsElement>(null);
 
@@ -33,7 +24,6 @@ export function DirectionsMenu({ label, children }: Props) {
     const onPointerDown = (event: PointerEvent) => {
       if (!details.contains(event.target as Node)) close(false);
     };
-    // Choosing an app opens it in a new tab, so close the menu then (one listener for the three links).
     const onClick = (event: MouseEvent) => {
       if ((event.target as Element).closest("a")) details.open = false;
     };
@@ -53,7 +43,6 @@ export function DirectionsMenu({ label, children }: Props) {
       className="group"
       onBlur={(event) => {
         const next = event.relatedTarget as Node | null;
-        // Tabbing out of the menu closes it; a click on its own padding (no next target) does not.
         if (next && !event.currentTarget.contains(next)) event.currentTarget.open = false;
       }}
     >

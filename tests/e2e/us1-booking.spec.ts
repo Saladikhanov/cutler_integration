@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 const FALLBACK = "https://cutler.easyweek.com.ua/";
 const FALLBACK_HREF = /^https:\/\/cutler\.easyweek\.com\.ua\/?$/;
 
-// A stub of the EasyWeek widget: records how it was built and which methods were called.
 const WIDGET_STUB = `
   window.__ew = { options: [], calls: [] };
   window.EasyWeekWidget = class {

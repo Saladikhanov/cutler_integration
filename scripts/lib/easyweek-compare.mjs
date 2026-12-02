@@ -1,12 +1,8 @@
-// Pure comparison of what the Studio holds with what EasyWeek shows. No network here, so it can be unit tested.
-// A finding is { level: "problem" | "note", text }. "problem" fails the check; "note" is only reported.
-
 const norm = (text) =>
   String(text ?? "")
     .toLowerCase()
     .replace(/\s+/g, "");
 
-/** "1 година 30 хвилин", "1 год. 30 хв.", "45 хвилин", "1 год" -> minutes (null when unreadable). */
 export function parseDurationMinutes(text) {
   const hours = /(\d+)\s*год/i.exec(text ?? "");
   const minutes = /(\d+)\s*хв/i.exec(text ?? "");
@@ -14,16 +10,11 @@ export function parseDurationMinutes(text) {
   return (hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0);
 }
 
-/** "1 400,00 ₴" -> 1400 */
 export function parsePrice(text) {
   const match = /([\d\s  ]+)(?:[.,]\d+)?\s*₴/.exec(text ?? "");
   return match ? Number(match[1].replace(/[\s  ]/g, "")) : null;
 }
 
-/**
- * Barbers: the Studio's ids against EasyWeek's team, and whether each barber has services at the branch.
- * studioBarbers: [{ slug, name, easyweekUserId }]; team: [{ id, name }]; servicesCount: { [id]: number | null }
- */
 export function compareBarbers(studioBarbers, team, servicesCount) {
   const findings = [];
   const teamById = new Map(team.map((member) => [String(member.id), member]));
@@ -73,10 +64,6 @@ export function compareBarbers(studioBarbers, team, servicesCount) {
   return findings;
 }
 
-/**
- * Services: the Studio's services against the branch's list in the widget, by name.
- * studioServices: [{ name, price, durationMinutes }]; shown: [{ name, price, durationMinutes }]
- */
 export function compareServices(studioServices, shown) {
   const findings = [];
   const shownByName = new Map(shown.map((service) => [norm(service.name), service]));

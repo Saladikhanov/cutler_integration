@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BookingButton } from "@/components/BookingButton";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
@@ -17,13 +18,6 @@ type Props = {
   unavailableLabel: string;
 };
 
-/**
- * The top of a barber's page. With a cutout (the person on a transparent background) the name is giant, one row per word,
- * just behind the top of the head, inside the same box as the person, so it keeps its place whatever size the photo is; it
- * rises from behind the person when the page opens, and partly hidden is fine. The picture is never shown larger
- * than its own pixel size. Without a cutout the name stays on the left and the photo (or the profile
- * placeholder) stands on the right, so nothing is covered.
- */
 export function BarberHero({
   barber,
   name,
@@ -36,20 +30,12 @@ export function BarberHero({
   const cutout = Boolean(barber.cutout?.asset);
   const size = `${heroNameSize(name)}vw`;
   const rows = heroNameRows(name);
-  // The size is the smaller of the width-based size and 19% of the window height, so the name and the picture
-  // (capped at 62% of the height) always fit one screen, whatever the name or the window.
   const style = {
     "--name-size": size,
     "--name-fs": "min(var(--name-size), 19svh)",
   } as CSSProperties;
-  // Each row is 0.85 of the font size tall. The name sits just a bit behind the head: the bottom quarter of the last
-  // row overlaps the top of the head (about 8% down the picture), so the stack rises above the picture by this much.
   const rise = (rows.length * 0.85 - 0.2125).toFixed(4);
   const behindHeadStyle = { top: `calc(8% - ${rise} * var(--name-fs))` } as CSSProperties;
-  // Full-screen hero on larger screens (on phones it fits its content, no empty band above); it grows if a long name
-  // needs more room above the picture, so nothing is clipped.
-  // The picture's box is fixed from its known size before the file arrives (height from its own pixel height and the
-  // 62svh cap, width from its ratio), so the hero never collapses and then jumps when a slow photo loads.
   const cut = imageDimensions(barber.cutout?.asset?._ref);
   const heroStyle = {
     ...style,
@@ -96,28 +82,24 @@ export function BarberHero({
 
         className="relative isolate flex flex-col justify-end overflow-hidden [--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-8rem-var(--hero-pad))))] sm:min-h-[calc(100svh-4.5rem-var(--mobile-bar-h))] sm:[--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-var(--hero-pad))))] md:min-h-[calc(100svh-4.5rem)] md:[--img-cap:62svh]"
       >
-        {/* The brand C, as on PageLoader, until the person's picture has arrived (see .person-wait). */}
         <div
           aria-hidden="true"
           className="person-wait pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src="/icon.svg"
             alt=""
             width={56}
             height={56}
+            unoptimized
             className="size-14 motion-safe:animate-pulse"
           />
         </div>
         <div className="relative mx-auto w-4/5 sm:w-auto">
-          {/* A neutral glow behind the person's body, centred below the name so the name stays readable in both
-              themes. Decorative; it only pulses slowly for visitors who allow motion. */}
           <span
             aria-hidden="true"
             className="barber-glow glow-pulse pointer-events-none absolute z-0"
           />
-          {/* One row per word, centred on the person, just behind the top of the head; w-screen lets it be wider than the picture. */}
           <h1
             style={behindHeadStyle}
             className="hero-name name-in absolute left-1/2 z-0 -ml-[50vw] w-screen text-center whitespace-nowrap"

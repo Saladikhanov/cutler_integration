@@ -4,10 +4,6 @@ import { useEffect, useRef } from "react";
 import { useAnalytics } from "@/components/AnalyticsProvider";
 import type { EventName } from "@/lib/analytics/events";
 
-/**
- * Place at the top of a section: records the event once when that point scrolls into view. Renders nothing
- * visible. The event is dropped by the tracker unless the visitor has accepted.
- */
 export function TrackView({ event }: { event: EventName }) {
   const ref = useRef<HTMLSpanElement>(null);
   const { track } = useAnalytics();

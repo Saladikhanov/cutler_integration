@@ -1,18 +1,3 @@
-// Writes the favicon files from the site's own tokens, so the icon always has the accent color of the site:
-//
-//   npm run icons
-//
-//  - src/app/icon.svg        the icon for modern browsers
-//  - src/app/favicon.ico     16, 32 and 48 px, for old browsers and bookmarks
-//  - src/app/apple-icon.png  180 px, for the iOS home screen
-//
-// A favicon is a standalone image file: the browser tab and the phone read it in isolation, so it cannot use the page's
-// CSS variables the way the buttons do. That is why the color is written into the files, and why this script reads it
-// from `--accent` and `--on-accent` in src/app/globals.css (the light base). tests/unit/brand-icons.test.ts fails when
-// the files and the tokens disagree, so a changed accent shows up as a failing test, not as a stale tab icon.
-// The mark is the C of the wordmark (public/brand/logo-c.svg) in the dark ink on a square of the accent, at 68% height.
-//
-// It uses `sharp`, which Next.js installs with itself.
 import { readFileSync, writeFileSync } from "node:fs";
 
 const css = readFileSync("src/app/globals.css", "utf8");
@@ -28,8 +13,8 @@ if (!accent || !onAccent) {
 }
 
 const c = readFileSync("public/brand/logo-c.svg", "utf8").match(/ d="([^"]+)"/)?.[1];
-const [width, height] = [545, 828]; // the viewBox of logo-c.svg
-const scale = 68 / height; // the C is 68 units tall in a 100-unit square
+const [width, height] = [545, 828];
+const scale = 68 / height;
 const tx = (100 - width * scale) / 2;
 const ty = (100 - 68) / 2;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${accent}"/><path fill="${onAccent}" fill-rule="evenodd" transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${scale.toFixed(5)})" d="${c}"/></svg>\n`;

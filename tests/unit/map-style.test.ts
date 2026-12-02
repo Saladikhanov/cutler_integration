@@ -14,7 +14,6 @@ const root = new URL("../../", import.meta.url).pathname;
 const css = readFileSync(join(root, "src/app/globals.css"), "utf8");
 const ORIGIN = "https://cutler.example";
 
-// The raw colors of each theme, read from the same blocks the tokens test reads.
 const block = (source: string) =>
   Object.fromEntries(
     [...source.matchAll(/^\s*--([a-z-]+):\s*(#[0-9a-f]{6});/gim)].map((m) => [m[1], m[2]]),
@@ -112,7 +111,7 @@ describe("isWithinMapData", () => {
   });
 
   it("is false outside the data, so no blank map is ever shown", () => {
-    expect(isWithinMapData(50.45, 30.52)).toBe(false); // Kyiv
+    expect(isWithinMapData(50.45, 30.52)).toBe(false);
     expect(isWithinMapData(48.466135, 35.2)).toBe(false);
     expect(isWithinMapData(48.6, 35.0562421)).toBe(false);
     expect(isWithinMapData(0, 0)).toBe(false);

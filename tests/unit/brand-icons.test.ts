@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 const root = new URL("../../", import.meta.url).pathname;
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 
-// The light base of the tokens, the same block the generator reads.
 const base = read("src/app/globals.css").match(/:root \{([^}]*)\}/)?.[1] ?? "";
 const token = (name: string) =>
   base.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1] ?? "";
@@ -22,8 +21,6 @@ describe("the favicon files carry the site's accent", () => {
   });
 
   it("is the same icon the other sizes are made from: run `npm run icons` after changing the tokens", () => {
-    // A favicon is a standalone image and cannot read the page's CSS variables, so the color is written into it. If
-    // this fails, the accent in src/app/globals.css changed: run `npm run icons` and commit the new icon files.
     expect(svg.toLowerCase()).not.toContain("#edee1b");
   });
 

@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 const root = new URL("../../", import.meta.url).pathname;
 const css = readFileSync(join(root, "src/app/globals.css"), "utf8");
 
-// A step name has single hyphens only (display-xl); `--` starts a property such as --line-height.
 const textSteps = [...css.matchAll(/--text-([a-z]+(?:-[a-z]+)*): /g)].map((m) => m[1]);
 
 describe("design tokens", () => {

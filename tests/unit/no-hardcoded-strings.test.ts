@@ -3,9 +3,6 @@ import { join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-// Visitor-facing text lives in the message files (next-intl) or the CMS, never in components (constitution III).
-// This finds literal text between JSX tags and in attributes that screen readers or visitors can read.
-
 const VISIBLE_ATTRIBUTES = new Set([
   "alt",
   "title",

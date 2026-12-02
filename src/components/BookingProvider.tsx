@@ -15,7 +15,6 @@ import {
 
 type BookingContextValue = {
   fallbackUrl: string;
-  /** Resolves false when the caller should follow the plain link instead. */
   open: (intent: BookingIntent) => Promise<boolean>;
 };
 
@@ -32,11 +31,6 @@ type Props = {
   children: ReactNode;
 };
 
-/**
- * Owns the EasyWeek widget for the whole site: loads it when the browser is idle after first paint,
- * re-creates it when the language changes, and listens to the booking frame. Effects clean up after
- * themselves because Cache Components may hide and re-show a route (React `<Activity>`).
- */
 export function BookingProvider({ branchId, fallbackUrl, children }: Props) {
   const locale = useLocale();
   const { track } = useAnalytics();
@@ -60,7 +54,6 @@ export function BookingProvider({ branchId, fallbackUrl, children }: Props) {
     () =>
       listenToWidget({
         onWidgetLoaded: loader.notifyFrameLoaded,
-        // The completion signal is only used once it has been verified (task T091).
         onPageview: (path) => {
           if (bookingConfig.completionVerified && path.endsWith("/thank-you"))
             track("booking_completed");
@@ -71,7 +64,6 @@ export function BookingProvider({ branchId, fallbackUrl, children }: Props) {
 
   const exit = useMemo(() => createExitWatcher(() => loader.hide()), [loader]);
 
-  // Escape and the Back button close the booking window (see lib/booking/exit.ts).
   useEffect(() => exit.start(), [exit]);
 
   useEffect(() => {

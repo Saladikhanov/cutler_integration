@@ -2,11 +2,6 @@ export type HoursRange = { days: string[]; opens: string; closes: string };
 
 const SHOP_TIME_ZONE = "Europe/Kyiv";
 
-/**
- * Today's opening hours from the entries in Shop Details: the range that lists today's weekday, "closed"
- * when no range does, or null when no hours are entered at all (so nothing is shown). "Today" is the
- * calendar day in Kyiv, not in UTC or in the visitor's own time zone.
- */
 export function todayHours(
   ranges: HoursRange[] | null | undefined,
   now: Date,
@@ -25,10 +20,6 @@ const WEEK = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
 export type HoursGroup = { days: string[]; hours: { opens: string; closes: string } | null };
 
-/**
- * The week as groups for display: consecutive days with the same hours together, in week order, with days that
- * have no range as closed (hours null). Null when no hours are entered at all, so nothing is shown.
- */
 export function groupHours(ranges: HoursRange[] | null | undefined): HoursGroup[] | null {
   if (!ranges || ranges.length === 0) return null;
   const groups: HoursGroup[] = [];

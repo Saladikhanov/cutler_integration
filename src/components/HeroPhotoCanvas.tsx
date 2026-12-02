@@ -15,34 +15,25 @@ import { useEffect, useRef } from "react";
 import type { Upgrade3dProps } from "@/components/use3dUpgrade";
 import { coverTransform, parseObjectPosition } from "@/lib/photo-cover";
 
-/** How long the change from one photo to the next takes. */
 const TRANSITION_MS = 1300;
-/** The canvas fades in over the page's own photo (they show the same picture) before the page's one is no longer needed. */
 const FADE_MS = 320;
-/** How many diagonal bands the change is cut into across the width (the barber pole). */
 const BANDS = 9;
-/** Frame-rate test: drawn with the real transition shader at its busiest, before anything is shown. */
 const WARMUP_FRAMES = 8;
 const TEST_FRAMES = 30;
 const MAX_MEDIAN_MS = 24;
-/** While running: this many drawn frames in a row averaging slower than this (ms) means it is too slow. */
 const WATCH_FRAMES = 24;
 const MAX_WATCH_MS = 45;
 const GIVE_UP_MS = 10000;
-/** The longest side of a photo's texture, in pixels: the photos are 1200 x 1600, and a phone's screen needs no more. */
 const MAX_TEXTURE_SIDE = 1600;
 
-const VERTEX = /* glsl */ `
+const VERTEX = `
 varying vec2 vUv;
 void main() {
   vUv = uv;
   gl_Position = vec4(position.xy, 0.0, 1.0);
 }`;
 
-// The barber pole: the picture is cut into diagonal bands, like the stripes of a pole, and the next photo fills each band
-// in turn, left to right, alternately from the top and from the bottom. At uP = 0 it is exactly photo A, cropped like the
-// page's own image (uCoverA / uCoverB: scale in xy, offset in zw).
-const FRAGMENT = /* glsl */ `
+const FRAGMENT = `
 uniform sampler2D uA;
 uniform sampler2D uB;
 uniform vec4 uCoverA;
@@ -66,13 +57,6 @@ void main() {
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
-/**
- * The home hero's photo transition in 3D (specs/003-hero-wordmark-3d, extended scope). It sits over the page's own
- * photos, which stay the server-rendered content and the fallback, and draws the same photo with the same crop
- * (including each photo's focus point, read from the page's own image) until the page changes `data-current`; then it
- * fills the next photo in over the old one in diagonal bands, like a barber pole. It uses the pictures the page has already downloaded, so it fetches nothing.
- * It draws only while a change is under way. The only other file that imports three.js besides the wordmark's.
- */
 export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
   const host = useRef<HTMLDivElement>(null);
   const callbacks = useRef({ onReady, onFail });
@@ -89,7 +73,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
       if (!disposed) callbacks.current.onFail();
     };
 
-    // The page's own photos, in the Studio's order (data-i), and what they are made of.
     const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-i]")).sort(
       (a, b) => Number(a.dataset.i) - Number(b.dataset.i),
     );
@@ -181,7 +164,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
       last = now;
 
       if (phase === "test") {
-        // The busiest frame of the real shader, to see whether this device keeps up.
         setPair(shown, (shown + 1) % pictures.length, 0.5);
         draw();
         if (times.length >= WARMUP_FRAMES + TEST_FRAMES) {
@@ -192,7 +174,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
           last = 0;
           rest(shown);
           canvas.style.opacity = "1";
-          // Once it has faded in over the page's photo, the page's own crossfade is switched off (see the stylesheet).
           window.setTimeout(() => {
             if (!disposed) callbacks.current.onReady();
           }, FADE_MS + 40);
@@ -202,7 +183,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
         return;
       }
 
-      // A change is under way.
       const p = Math.min((now - start) / TRANSITION_MS, 1);
       setPair(from, target, ease(p));
       draw();
@@ -219,13 +199,11 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
       }
     };
 
-    // The page changes `data-current` when it is time for the next photo.
     const change = new MutationObserver(() => {
       if (phase !== "idle") return;
       const next = Math.max(0, Math.min(Number(root.dataset.current) || 0, pictures.length - 1));
       if (next === target) return;
       if (!visible || document.hidden) return rest(next);
-      // If one is still under way, go on from the photo it was heading to.
       from = target;
       target = next;
       start = performance.now();
@@ -254,7 +232,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
 
-    // The page's photos may not have loaded yet (the ones not on show load lazily): ask for them now and wait.
     const giveUp = window.setTimeout(fail, GIVE_UP_MS);
     pictures.forEach((image) => {
       image.loading = "eager";
@@ -268,8 +245,6 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
         if (disposed) return;
         window.clearTimeout(giveUp);
         if (pictures.some((image) => !image.naturalWidth || !image.naturalHeight)) return fail();
-        // A snapshot of each photo in a canvas of its own, not the page's live image: next/image may swap an <img> for
-        // another size after it has loaded, and a texture's memory is sized once (the swap made the picture black).
         for (const image of pictures) {
           const scale = Math.min(
             1,

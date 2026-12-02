@@ -15,9 +15,6 @@ import {
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 const CHANGE_EVENT = "cutler:theme-change";
 
-// The theme in effect, read from the <html data-theme> attribute (set by the pre-paint script or by
-// this toggle) and otherwise from the device setting. The attribute is the single source of truth,
-// so the button stays correct even when storage is blocked.
 function currentTheme(): ThemeChoice {
   const applied = parseStoredTheme(document.documentElement.getAttribute("data-theme"));
   return resolveTheme(applied, window.matchMedia(DARK_QUERY).matches);
@@ -25,8 +22,6 @@ function currentTheme(): ThemeChoice {
 
 const deviceTheme = (): ThemeChoice => (window.matchMedia(DARK_QUERY).matches ? "dark" : "light");
 
-// When the device switches between light and dark, a manual choice made before no longer applies: it is dropped
-// and the page follows the device again, so the site stays in sync with the device setting.
 function followDevice() {
   document.documentElement.removeAttribute("data-theme");
   clearStoredTheme(window.localStorage);
@@ -47,20 +42,13 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/**
- * Switches between light and dark and remembers the choice on this device only.
- * It stays hidden (but keeps its space, so nothing shifts) until the browser has run the script:
- * without JavaScript the theme follows the device setting and a dead button would only confuse.
- */
 export function ThemeToggle() {
   const t = useTranslations("ThemeToggle");
-  // null on the server and during hydration, so server and client markup match.
   const theme = useSyncExternalStore<ThemeChoice | null>(subscribe, currentTheme, () => null);
 
   function toggle() {
     const next: ThemeChoice = currentTheme() === "dark" ? "light" : "dark";
     if (next === deviceTheme()) {
-      // Back to what the device already is: no override needed, the site simply follows the device.
       followDevice();
     } else {
       document.documentElement.setAttribute("data-theme", next);

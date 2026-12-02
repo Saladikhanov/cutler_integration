@@ -1,17 +1,6 @@
-// Pure rules for the daily "who can be booked" status. No network here, so it can be unit tested.
-// Rules (docs/easyweek-check.md): a barber counts as bookable when EasyWeek's "Choose a barber" list shows them for
-// at least one service, whether or not they have free time; they are marked not bookable after four runs in a row (about two days) without
-// that; they come back after one run with it; and a run that looks broken changes nothing.
-
-/** The check runs twice a day, so 4 misses in a row is about two days. */
 export const HIDE_AFTER_MISSES = 4;
-/** Hiding more than this many at once points at a broken check, not at people leaving together. */
 export const BRAKE_MAX_NEWLY_HIDDEN = 3;
 
-/**
- * "Доступно з 3.11 о 12:00" -> "2026-11-03T12:00" (Dnipro local time, no zone). The widget gives no year, so it is the
- * current one, or the next when that date would be well in the past. Null when the text is not in that shape.
- */
 export function parseNextFree(text, now = new Date()) {
   const match = /(\d{1,2})\.(\d{1,2})\D+(\d{1,2}):(\d{2})/.exec(text ?? "");
   if (!match) return null;
@@ -23,14 +12,6 @@ export function parseNextFree(text, now = new Date()) {
   return `${year}-${pad(month)}-${pad(day)}T${pad(hour)}:${pad(minute)}`;
 }
 
-/**
- * studioIds: EasyWeek user ids of the Studio's barbers (strings)
- * previous: { entries: [{ userId, misses, visible }] } | null (the last saved status)
- * listedIds: Set of ids found in the barber list of any service
- * nextFreeById: Map of id -> earliest free time ("2026-11-03T12:00") seen in the lists, optional
- * listsRead / listsTotal: how many of the services' barber lists could be read
- * Returns { status: "ok" | "unreadable" | "braked", entries, newlyHidden, hidden, grace }.
- */
 export function planAvailability({
   studioIds,
   previous,

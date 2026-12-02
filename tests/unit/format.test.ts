@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatDuration, formatPhone, formatPrice, phoneHref, yearsSince } from "@/lib/format";
 
-// Intl uses non-breaking spaces between digits and before the currency sign; compare with plain spaces.
 const plain = (s: string) => s.replace(/[  ]/g, " ");
 
 describe("formatPrice", () => {

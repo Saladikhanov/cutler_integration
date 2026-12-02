@@ -14,7 +14,6 @@ type Props = {
   className?: string;
 };
 
-/** Every "Book" button: a booking link in the button look (see BookingLink for the behaviour). */
 export function BookingButton({
   intent,
   location,

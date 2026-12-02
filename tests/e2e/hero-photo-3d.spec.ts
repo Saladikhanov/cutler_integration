@@ -1,9 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The home hero's photo transition (specs/003-hero-wordmark-3d, story 4): the page's own photos are always there and
-// stay the content and the fallback. Whether a headless browser's software graphics pass the frame-rate test is not
-// something to assert, so the "capable device" test accepts either outcome and checks what must hold in both.
-
 type Signals = { saveData?: boolean; effectiveType?: string };
 
 async function open(page: Page, path: string, signals?: Signals) {
@@ -20,7 +16,6 @@ async function open(page: Page, path: string, signals?: Signals) {
 
 const photos = (page: Page) => page.locator("[data-hero-photo]");
 const state = (page: Page) => photos(page).getAttribute("data-photo-3d");
-// The loader waits for the load event and an idle moment (at most 3 s) before it decides anything.
 const SETTLE_MS = 4500;
 
 async function expectCrossfade(page: Page) {
@@ -66,7 +61,6 @@ test.describe("a device that may get the photo transition", () => {
       const final = await state(page);
       expect(["flat", "ready"]).toContain(final);
 
-      // The page's own photos stay in the document either way, and the canvas (if any) is hidden from assistive tech.
       expect(await photos(page).locator("[data-i] img").count()).toBeGreaterThan(1);
       const canvasHidden = await photos(page)
         .locator("canvas")

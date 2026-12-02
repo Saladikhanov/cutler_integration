@@ -36,7 +36,6 @@ describe("getEquivalentPath", () => {
   });
 
   it("does not treat a path that merely starts with en as English", () => {
-    // "/entrance" is an unknown Ukrainian path, not the English "/trance".
     expect(getEquivalentPath("/entrance", "en")).toBe("/en");
     expect(getEquivalentPath("/entrance", "uk")).toBe("/");
   });

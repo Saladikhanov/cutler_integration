@@ -15,8 +15,6 @@ import { getShopDetails } from "@/lib/sanity/queries";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-// Fonts are self-hosted by next/font (options must be literals). The subsets cover Ukrainian (cyrillic)
-// and the hryvnia sign (cyrillic-ext); the browser only downloads a subset file when its characters appear.
 const robotoCondensed = Roboto_Condensed({
   subsets: ["cyrillic", "cyrillic-ext", "latin"],
   weight: ["700", "800", "900"],
@@ -31,8 +29,6 @@ const onest = Onest({
   display: "swap",
 });
 
-// colorScheme tells the browser both themes exist (no white flash on a dark device before the CSS
-// loads); themeColor colors the browser bar to match each theme. The values are the --bg tokens.
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
@@ -41,7 +37,6 @@ export const viewport: Viewport = {
   ],
 };
 
-// Placeholder metadata; localized title, description and sharing data come with the SEO tasks (T081).
 export const metadata: Metadata = {
   title: "CUTLER",
 };
@@ -59,15 +54,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     <html
       lang={locale}
       className={`${robotoCondensed.variable} ${onest.variable}`}
-      // The theme script may add data-theme before React hydrates; the DOM wins for this attribute.
       suppressHydrationWarning
     >
       <head>
-        {/* The booking widget loads from here; connect early so the first click opens fast. */}
         <link rel="preconnect" href="https://booking.easyweek.com.ua" />
         <ThemeScript />
       </head>
-      {/* Browser extensions (for example ColorZilla) add attributes to <body> before React loads; ignore only that. */}
       <body
         className="flex min-h-dvh flex-col pb-(--mobile-bar-h) md:pb-0"
         suppressHydrationWarning

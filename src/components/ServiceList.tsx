@@ -7,12 +7,6 @@ import { formatDuration, formatPrice } from "@/lib/format";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getServices } from "@/lib/sanity/queries";
 
-/**
- * The services board (docs/design.md): a row per service with the duration and the price, each row a link
- * that opens the booking window (on that service when its EasyWeek id is known, otherwise on the branch).
- * A service without a name in this language is left out, price and duration appear only when set, and with
- * no services there is no section at all.
- */
 export async function ServiceList() {
   const [locale, t, services] = await Promise.all([
     getLocale() as Promise<Locale>,

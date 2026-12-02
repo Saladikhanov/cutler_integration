@@ -6,15 +6,9 @@ import { buttonClasses } from "@/components/Button";
 
 type Props = {
   onChoose: (choice: "accepted" | "declined") => void;
-  /** True when the visitor reopened it (Cookie settings): focus moves here so keyboard users land on it. */
   focusOnShow?: boolean;
 };
 
-/**
- * The analytics banner: a bar along the bottom edge, no overlay and no focus trap, so the site stays usable
- * while it is open. Accept and Decline are the same size and weight; Accept wears the neon fill as the one
- * primary action. Fixed, so it moves nothing on the page.
- */
 export function ConsentBanner({ onChoose, focusOnShow }: Props) {
   const t = useTranslations("Consent");
   const ref = useRef<HTMLElement>(null);

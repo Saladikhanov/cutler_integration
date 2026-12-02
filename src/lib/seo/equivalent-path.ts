@@ -1,6 +1,5 @@
 import { routing, type Locale } from "@/i18n/routing";
 
-// A barber slug is lowercase Latin letters, digits and single hyphens, identical in both languages.
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function splitPath(pathname: string): { locale: Locale; rest: string[] } {
@@ -25,10 +24,6 @@ function buildPath(locale: Locale, rest: string[]): string {
   return `${prefix}${tail}` || "/";
 }
 
-/**
- * The same page in another language. Pages with no equivalent (unknown paths) fall back to the
- * target language's home page (FR-009).
- */
 export function getEquivalentPath(pathname: string, target: Locale): string {
   const { rest } = splitPath(pathname);
   return buildPath(target, isKnownRoute(rest) ? rest : []);

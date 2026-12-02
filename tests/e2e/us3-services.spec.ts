@@ -5,7 +5,6 @@ const locales = [
   { path: "/en", title: "Services", first: "Haircut", book: "Book", price: /₴\d[\d,]*/ },
 ];
 
-// These read the real dataset until the planned fixtures (T044) exist: they expect the six Dnipro services.
 for (const { path, title, first, book, price } of locales) {
   test.describe(`services ${path}`, () => {
     test("lists the services in order with their durations and prices", async ({ page }) => {
@@ -36,7 +35,6 @@ for (const { path, title, first, book, price } of locales) {
       });
       const row = section.getByRole("listitem").first().getByRole("link");
       await expect(row).toHaveAttribute("href", /^https:\/\/cutler\.easyweek\.com\.ua\/?$/);
-      // The rows are the actions; a repeated Book button after them was removed (2026-11-01 review).
       await expect(section.getByRole("link", { name: book, exact: true })).toHaveCount(0);
       await row.click();
       await expect

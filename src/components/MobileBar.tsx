@@ -9,18 +9,11 @@ import { usePathname } from "@/i18n/navigation";
 import { getBarIntent, subscribeBarIntent } from "@/lib/booking/bar-intent";
 import { phoneHref } from "@/lib/format";
 
-/**
- * Phones only: Book (the primary action) and Call fixed to the bottom edge. Call appears only when the owner has
- * entered a phone. On a barber's page Book books that barber. While a page's own main Book button (marked
- * `data-primary-book`) is on screen the bar steps aside, so a screen never shows two. The page reserves the bar's
- * height (`--mobile-bar-h`) and the consent banner sits above the bar while it shows (`html[data-bar="on"]`).
- */
 export function MobileBar({ phone }: { phone?: string | null }) {
   const t = useTranslations("Common");
   const pathname = usePathname();
   const tel = phoneHref(phone);
   const barIntent = useSyncExternalStore(subscribeBarIntent, getBarIntent, () => null);
-  // Whether a main Book button of the current page is in view; ignored once the path has changed.
   const [primary, setPrimary] = useState({ path: pathname, visible: false });
   const hidden = primary.path === pathname && primary.visible;
 
@@ -57,7 +50,6 @@ export function MobileBar({ phone }: { phone?: string | null }) {
         barberSlug={barIntent?.barberSlug}
         className={buttonClasses("primary", "min-w-0 flex-1")}
       >
-        {/* On a barber's page the name follows, "Book · Ivan": no case ending is needed in either language. */}
         <span className="truncate">
           {barIntent?.name ? `${t("book")} · ${barIntent.name}` : t("book")}
         </span>

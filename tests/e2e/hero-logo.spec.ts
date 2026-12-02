@@ -1,12 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// One logo at a time on the home page: while the giant wordmark is on screen the header logo is hidden, and once it has
-// scrolled away C U T L E R enter one after another.
-
 async function open(page: Page, path: string) {
   await page.addInitScript(() => {
     localStorage.setItem("cutler-consent", "declined");
-    // The Next.js dev tools button floats over the page in `next dev` only.
     const style = document.createElement("style");
     style.textContent = "nextjs-portal { display: none !important; }";
     document.addEventListener("DOMContentLoaded", () => document.head.append(style));
@@ -32,7 +28,6 @@ test.describe("the header logo on the home page", () => {
       ).toBeVisible();
       await expect(letters(page)).toHaveCount(6);
       await expect.poll(() => opacities(page)).toEqual([0, 0, 0, 0, 0, 0]);
-      // Hidden also means out of the tab order and not announced (once the letters have left).
       await expect(link(page)).toHaveCSS("visibility", "hidden");
       await expect(link(page).getByRole("img", { name: /CUTLER/ })).toHaveCount(0);
 
@@ -51,7 +46,6 @@ test.describe("the header logo on the home page", () => {
     await open(page, "/en");
     await expect.poll(() => opacities(page)).toEqual([0, 0, 0, 0, 0, 0]);
     await scrollPastHero(page);
-    // Halfway through, the early letters are further along than the late ones.
     await page.waitForTimeout(250);
     const mid = await opacities(page);
     expect(mid[0]).toBeGreaterThan(mid[5]);

@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { useAnalytics } from "@/components/AnalyticsProvider";
 
-/** The footer's "Cookie settings": shows the analytics banner again. Absent when analytics is not configured. */
 export function CookieSettingsButton() {
   const t = useTranslations("Footer");
   const { enabled, reopenBanner } = useAnalytics();

@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { setBarIntent } from "@/lib/booking/bar-intent";
 
-/** Place on a barber's page: the phone bar's Book button then books this barber. Renders nothing. */
 export function BarIntent({
   userId,
   slug,

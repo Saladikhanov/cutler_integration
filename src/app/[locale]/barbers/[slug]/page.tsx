@@ -15,8 +15,6 @@ import { getBarber, getBarbers } from "@/lib/sanity/queries";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Cache Components needs at least one static param; with no barbers yet a reserved slug stands in (it is not
-// a valid slug, so it renders the not-found page and is never linked or listed).
 export async function generateStaticParams() {
   const barbers = await getBarbers();
   return barbers.length > 0
@@ -31,7 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = pickLocale(barber.name, locale);
   return {
     title: name ? `${name} | CUTLER` : undefined,
-    // A page that still has placeholders is not indexed until the real content is in place.
     robots: isBarberComplete(barber) ? undefined : { index: false, follow: false },
   };
 }

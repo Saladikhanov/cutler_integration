@@ -9,14 +9,12 @@ import { formatPhone, phoneHref } from "@/lib/format";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getBarbers, getShopDetails } from "@/lib/sanity/queries";
 
-/** The current year, read inside a cache so the prerender stays static; it refreshes with the cache. */
 async function getYear() {
   "use cache";
   cacheLife("days");
   return new Date().getFullYear();
 }
 
-/** Site footer: the full logo lockup and both languages. Contact details join it with the contact section (US5). */
 export async function Footer() {
   const [t, f, barbers, year, locale, shop] = await Promise.all([
     getTranslations("Nav"),

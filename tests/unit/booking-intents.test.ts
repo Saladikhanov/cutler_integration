@@ -12,8 +12,6 @@ function widget() {
   } satisfies WidgetInstance;
 }
 
-// A widget with the internals the service-first route uses (as in EasyWeek's widget.js): the address parts in
-// `_url`, `show(callback)` that opens the window, creates the frame the first time and then runs the callback.
 function widgetWithInternals() {
   const _url: Record<string, unknown> = {
     branchId: null,
@@ -30,7 +28,6 @@ function widgetWithInternals() {
       callback?.();
     }),
   });
-  // A live getter, like the widget's: the address is built from the parts at the moment it is read.
   Object.defineProperty(w, "url", {
     get: () =>
       ["https://booking.example/cutler", _url.branchId, _url.productId, _url.postfix]

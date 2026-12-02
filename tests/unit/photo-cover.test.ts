@@ -12,7 +12,6 @@ describe("coverTransform", () => {
   });
 
   it("crops the sides of a portrait picture in a narrower box, at the focus point", () => {
-    // 3:4 picture in a 1:2 box: the middle two thirds of the width show.
     const centre = coverTransform(0.75, 0.5, 0.5, 0.5);
     expect(centre.scaleX).toBeCloseTo(2 / 3);
     expect(centre.offsetX).toBeCloseTo(1 / 6);

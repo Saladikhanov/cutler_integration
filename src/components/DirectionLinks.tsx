@@ -13,17 +13,10 @@ const NAME = {
 
 type Props = {
   destination: Destination;
-  /** Layout of the group; the default is a column on phones and a row from `md`. */
   className?: string;
-  /** Look of each link; the default is the secondary button, full width on phones. */
   linkClassName?: string;
 };
 
-/**
- * The three navigation-app links (Google Maps, Apple Maps, Waze) as one labelled group. They are plain links that open
- * the visitor's own app (or its web page) in a new tab, so they work without scripts. Shared by the contact section and
- * the header menu. Each records `click_contact` with only the app, once the visitor has accepted analytics.
- */
 export async function DirectionLinks({ destination, className, linkClassName }: Props) {
   const t = await getTranslations("Contact");
   const links = directionsLinks(destination);

@@ -8,11 +8,9 @@ import { pickLocale } from "@/lib/sanity/localize";
 import { getBarbers } from "@/lib/sanity/queries";
 
 type Props = {
-  /** "home": only the barbers who can be booked, with a link to all of them. "all": everyone, in two groups. */
   variant?: "home" | "all";
 };
 
-/** "2026-11-03T12:00" -> "3 лист." / "3 Nov". The date only: the time is as old as the last check. */
 function formatDay(nextFree: string, locale: Locale) {
   return new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -21,12 +19,6 @@ function formatDay(nextFree: string, locale: Locale) {
   }).format(new Date(`${nextFree.slice(0, 10)}T00:00:00Z`));
 }
 
-/**
- * The barbers. Every barber has a card and a page with their bio; who can be booked comes from the daily EasyWeek
- * check. The barbers page lists the ones who can be booked first (soonest free time at the top), then the others in
- * their own group without a Book button. The home page shows only the ones who can be booked, with a link to all.
- * With no barbers there is no section.
- */
 export async function BarberList({ variant = "all" }: Props) {
   const [locale, t, barbers] = await Promise.all([
     getLocale() as Promise<Locale>,
@@ -42,7 +34,6 @@ export async function BarberList({ variant = "all" }: Props) {
         barber,
         name,
         position: pickLocale(barber.position, locale),
-        // The card link already carries the name, so without a written description the picture adds nothing to read out.
         photoAlt: pickLocale(barber.photo?.alt, locale) ?? "",
         english: (barber.languages ?? []).includes("en"),
       },
@@ -51,12 +42,10 @@ export async function BarberList({ variant = "all" }: Props) {
 
   const available = cards.filter((card) => card.barber.bookable);
   const others = cards.filter((card) => !card.barber.bookable);
-  // With nobody bookable the home page falls back to the full list rather than an empty section.
   const shown = variant === "home" && available.length > 0 ? available : cards;
   const grouped = variant === "all" && available.length > 0 && others.length > 0;
   if (shown.length === 0) return null;
   const onlyAvailable = variant === "home" && available.length > 0;
-  // The barbers page is a page of its own: its title is the page heading (h1); on the home page it is a section (h2).
   const Heading = variant === "all" ? "h1" : "h2";
 
   const cardFor = (card: (typeof cards)[number], index: number) => (
@@ -81,8 +70,6 @@ export async function BarberList({ variant = "all" }: Props) {
       }
     />
   );
-  // On phones the cards sit in one row that swipes sideways, one barber at a time with the next one peeking in;
-  // from `sm` up they are a grid. All cards are in the HTML either way.
   const grid =
     "max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:gap-4 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-4 max-sm:py-3 max-sm:[scrollbar-width:none] sm:grid sm:grid-cols-2 sm:gap-8 lg:grid-cols-3";
 
