@@ -66,6 +66,11 @@ export function applyIntent(
     widget.show();
     return;
   }
+  // The service-first route leaves `postfix: "users"` on the widget's address, and setBranch does not clear it,
+  // so the next opening from another button would request a broken address. Start every other intent clean.
+  const parts = (widget as unknown as WidgetInternals)._url;
+  const serviceFirst = intent.kind === "service" && !intent.userId;
+  if (parts && !serviceFirst) parts.postfix = "";
   if (intent.kind === "barber" && intent.userId) {
     widget.setUser(intent.userId, branchId);
   } else if (intent.kind === "service" && intent.userId) {
