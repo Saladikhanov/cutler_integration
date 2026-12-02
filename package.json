@@ -20,7 +20,8 @@
     "lhci": "lhci autorun",
     "check:map": "node scripts/check-map-budget.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "check:easyweek": "node scripts/check-easyweek.mjs"
+    "check:easyweek": "node scripts/check-easyweek.mjs",
+    "sync:reviews": "node scripts/sync-reviews.mjs"
   },
   "dependencies": {
     "@next/third-parties": "16.4.6",

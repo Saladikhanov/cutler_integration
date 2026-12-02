@@ -1,0 +1,32 @@
+name: Reviews sync
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: EasyWeek reviews to the Studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NEXT_PUBLIC_SANITY_PROJECT_ID: j0lzx1oo
+      NEXT_PUBLIC_SANITY_DATASET: production
+      SANITY_AVAILABILITY_TOKEN: ${{ secrets.SANITY_AVAILABILITY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync the reviews
+        run: npm run sync:reviews

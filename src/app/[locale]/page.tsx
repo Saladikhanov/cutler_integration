@@ -7,6 +7,7 @@ import { HomePhotoRotation } from "@/components/HomePhotoRotation";
 import { HeroLogoWatch } from "@/components/HeroLogoWatch";
 import { HeroWordmark3D } from "@/components/HeroWordmark3D";
 import { Logo } from "@/components/Logo";
+import { ReviewsSection } from "@/components/ReviewsSection";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { ServiceList } from "@/components/ServiceList";
 import type { Locale } from "@/i18n/routing";
@@ -79,6 +80,7 @@ export default async function Home() {
       </section>
       <ServiceList />
       <BarberList variant="home" />
+      <ReviewsSection />
       <ContactSection />
     </main>
   );

@@ -68,6 +68,17 @@
     "next": "Next barber",
     "years": "{n, plural, one {# year} other {# years}}"
   },
+  "Reviews": {
+    "title": "Reviews",
+    "summary": "{count, plural, one {# CUTLER customer review} other {# CUTLER customer reviews}}",
+    "ratingLabel": "Rated {rating} out of 5",
+    "groupLabel": "Customer reviews",
+    "previous": "Previous review",
+    "next": "Next review",
+    "pause": "Pause review rotation",
+    "play": "Start review rotation",
+    "counter": "Review {index} of {count}"
+  },
   "Contact": {
     "title": "Contacts",
     "openMap": "Open in maps",

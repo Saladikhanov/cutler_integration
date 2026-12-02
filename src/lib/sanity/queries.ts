@@ -62,6 +62,21 @@ export type SiteSettings = {
   homePhotos?: Image[] | null;
 };
 
+export type ReviewExcerpt = {
+  _key: string;
+  author?: string | null;
+  date: string;
+  text: string;
+  lang?: "uk" | "en" | null;
+};
+
+export type CustomerReviews = {
+  showOnSite?: boolean | null;
+  ratingValue?: number | null;
+  reviewCount?: number | null;
+  excerpts?: ReviewExcerpt[] | null;
+};
+
 const IMAGE = `{ asset, alt }`;
 
 async function fetchTagged<T>(
@@ -141,4 +156,15 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
   cacheTag(TAGS.siteSettings);
   cacheLife("days");
   return fetchTagged<SiteSettings | null>(`*[_id == "siteSettings"][0]`, {}, null);
+}
+
+export async function getCustomerReviews(): Promise<CustomerReviews | null> {
+  "use cache";
+  cacheTag(TAGS.reviews);
+  cacheLife("days");
+  return fetchTagged<CustomerReviews | null>(
+    `*[_id == "customerReviews"][0]{ showOnSite, ratingValue, reviewCount, "excerpts": excerpts[hidden != true]{ _key, author, date, text, lang } }`,
+    {},
+    null,
+  );
 }

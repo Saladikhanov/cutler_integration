@@ -1,5 +1,6 @@
 import { barber } from "./barber";
 import { barberAvailability } from "./barberAvailability";
+import { customerReviews } from "./customerReviews";
 import { service } from "./service";
 import { shopDetails } from "./shopDetails";
 import { siteSettings } from "./siteSettings";
@@ -12,9 +13,15 @@ export const schemaTypes = [
   service,
   barber,
   barberAvailability,
+  customerReviews,
   shopDetails,
   siteSettings,
 ];
 
 // Documents with exactly one instance each.
-export const singletonTypes = ["shopDetails", "siteSettings", "barberAvailability"];
+export const singletonTypes = [
+  "shopDetails",
+  "siteSettings",
+  "barberAvailability",
+  "customerReviews",
+];

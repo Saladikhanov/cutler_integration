@@ -18,6 +18,8 @@ export function tagsForDocument(document: PublishedDocument): string[] {
       return [TAGS.barber];
     case "shopDetails":
       return [TAGS.shopDetails];
+    case "customerReviews":
+      return [TAGS.reviews];
     case "siteSettings":
       return [TAGS.siteSettings];
     default:
