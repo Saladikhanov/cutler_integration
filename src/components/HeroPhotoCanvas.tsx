@@ -48,7 +48,7 @@ vec2 cover(vec2 uv, vec4 c) { return uv * c.xy + c.zw; }
 
 void main() {
   float k = floor((vUv.x * uAspect + (1.0 - vUv.y) * 0.35) * uBands);
-  float local = clamp((uP * 1.7 - mod(k, 9.0) * 0.075) / 0.7, 0.0, 1.0);
+  float local = clamp((uP * 1.32 - mod(k, 9.0) * 0.075) / 0.7, 0.0, 1.02);
   float along = mod(k, 2.0) < 0.5 ? (1.0 - vUv.y) : vUv.y;
   float showB = (1.0 - smoothstep(local - 0.02, local, along)) * step(0.0005, local);
   vec3 col = mix(texture2D(uA, cover(vUv, uCoverA)).rgb, texture2D(uB, cover(vUv, uCoverB)).rgb, showB);
