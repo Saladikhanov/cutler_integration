@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.3.0...cutler-v0.4.0) (2026-12-02)
+
+
+### Features
+
+* **home:** optional 3D hero wordmark for capable devices ([e9c0331](https://github.com/Saladikhanov/cutler_integration/commit/e9c033164c47351335ce880f38ee91f8484bbda5))
+* **home:** optional 3D hero wordmark for capable devices ([915d2b7](https://github.com/Saladikhanov/cutler_integration/commit/915d2b70e9633f5558b48d9c036394ed8fbdcfd9))
+
 ## [0.3.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.2.0...cutler-v0.3.0) (2026-12-02)
 
 
