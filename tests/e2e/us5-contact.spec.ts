@@ -72,12 +72,6 @@ for (const { path, title, range, closed, closedText, map } of locales) {
       );
     });
 
-    test("shows no reviews or ratings (FR-029)", async ({ page }) => {
-      await page.goto(path);
-      const text = (await page.locator("main").innerText()).toLowerCase();
-      expect(text).not.toMatch(/відгук|review|rating|рейтинг|★/);
-    });
-
     test("loads nothing from a map provider", async ({ page }) => {
       const hosts: string[] = [];
       page.on("request", (request) => hosts.push(new URL(request.url()).host));

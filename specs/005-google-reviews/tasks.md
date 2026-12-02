@@ -55,7 +55,7 @@ description: "Task list for the customer reviews feature"
 - [X] T011 [US1] Changed from the plan: `SwipeRow` is not touched; a new `src/components/ReviewsRow.tsx` holds the row (scroll by card width, so 2 and 3 cards per view work), because `SwipeRow` centres one card and stores a link return position
 - [X] T012 [US1] Create `src/components/ReviewsSection.tsx` (server component): `getCustomerReviews()`, `visibleReviews`, return `null` when hidden; left column with the title and the summary (rating as a very large figure formatted with `Intl.NumberFormat(locale, { minimumFractionDigits: 1 })`, count line, square star marks in ink, screen-reader `ratingLabel`); right column with `SwipeRow` (reviews namespace, controls on touch) holding the cards; same `beat` rhythm and 1/3 + 2/3 grid as `BarberList`; card widths 85% on phones, half on `sm`, a third on `lg`
 - [X] T013 [US1] Render `<ReviewsSection />` in `src/app/[locale]/page.tsx` after `<BarberList variant="home" />` and before `<ContactSection />`
-- [ ] T014 [P] [US1] Add `tests/e2e/reviews.spec.ts`: against a stubbed document (or the dataset used by other e2e tests) check the section on `/` and `/en`, localized labels, `lang` attributes, hidden when switch off, hidden below 3, all excerpts present with scripts disabled, no cookies and no request to a new origin
+- [X] T014 [P] [US1] Add `tests/e2e/reviews.spec.ts`: against a stubbed document (or the dataset used by other e2e tests) check the section on `/` and `/en`, localized labels, `lang` attributes, hidden when switch off, hidden below 3, all excerpts present with scripts disabled, no cookies and no request to a new origin
 
 **Checkpoint (review gate)**: lint, typecheck, unit tests. Show the user the section on the dev server in both themes and both locales before the rotation work.
 
@@ -68,7 +68,7 @@ description: "Task list for the customer reviews feature"
 - [X] T015 [P] [US1] Write `tests/unit/autoplay.test.ts` for a pure `nextIndex(index, count)` that wraps to 0 after the last card, in `src/lib/reviews.ts`
 - [X] T016 [US1] Add optional `autoplay` (interval 6000 ms) to `src/components/SwipeRow.tsx`: advance one card with the existing `go`, wrapping with `nextIndex`; stop for good on first pointer, touch, wheel, key press or focus inside the row; pause while the row is off screen (IntersectionObserver) or `document.hidden`; never start with `prefers-reduced-motion: reduce` (and use instant scroll then); expose a pause/play button (44px, `aria-pressed`, labels `pause` and `play`) rendered only when autoplay can run; no `aria-live`
 - [X] T017 [US1] Turn `autoplay` on for the reviews row in `src/components/ReviewsSection.tsx`
-- [ ] T018 [P] [US1] Extend `tests/e2e/reviews.spec.ts`: row advances without input; pause button stops it; a touch on the row stops it; with reduced motion emulated it never advances and no pause button is present
+- [X] T018 [P] [US1] Extend `tests/e2e/reviews.spec.ts`: row advances without input; pause button stops it; a touch on the row stops it; with reduced motion emulated it never advances and no pause button is present
 
 **Checkpoint (review gate)**: lint, typecheck, tests. Then run the `web-design-guidelines` and `vercel-react-best-practices` audits on the section, fix findings, and only then run `npm run build` and `npm run test:e2e` once the user says the UI is finished.
 
