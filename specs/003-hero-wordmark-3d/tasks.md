@@ -10,4 +10,4 @@
 - [x] T008 `docs/design.md`: reverse "Depth without 3D" for the home hero; record the budget
 - [x] T009 Lint, typecheck, format, unit tests; measure the chunk size; report gaps against the spec
 
-Notes: the glint, the roll and the solid sides replaced the first idea (a pointer tilt, grain and shaded sides) after review; the loader is the shared `use3dUpgrade` hook. Extended scope (hero photo transition, contact icons, footer logo) is not part of these tasks.
+Notes: the glint, the roll and the solid sides replaced the first idea (a pointer tilt, grain and shaded sides) after review; the loader is the shared `use3dUpgrade` hook. The hero photo transition (story 4) was added afterwards, with `tests/e2e/hero-photo-3d.spec.ts`; contact icons and the footer logo (stories 5 and 6) are not part of these tasks.
