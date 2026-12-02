@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SanityImage } from "@/components/SanityImage";
+import { use3dUpgrade } from "@/components/use3dUpgrade";
 import { parseOrder, shuffledOrder } from "@/lib/hero-photos";
 
 type Photo = { image: { asset?: { _ref: string } | null }; alt: string; focus?: string };
@@ -38,12 +39,18 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
   }, [photos.length]);
 
   const current = order[step] ?? 0;
+  // On a capable device the change from one photo to the next is drawn in 3D over these photos (HeroPhotoCanvas).
+  const upgrade = use3dUpgrade(
+    () => import("@/components/HeroPhotoCanvas").then((module) => module.HeroPhotoCanvas),
+    photos.length > 1,
+  );
 
   return (
     <div
       ref={root}
       data-hero-photo="photos"
       data-current={current}
+      data-photo-3d={upgrade.state}
       // The inline script may already have set `data-current` and `data-order` before this was hydrated.
       suppressHydrationWarning
       className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}
@@ -66,6 +73,7 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
           />
         </div>
       ))}
+      {upgrade.Canvas && <upgrade.Canvas onReady={upgrade.onReady} onFail={upgrade.onFail} />}
     </div>
   );
 }

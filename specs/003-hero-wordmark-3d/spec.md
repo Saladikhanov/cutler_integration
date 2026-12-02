@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-02
 
-**Status**: Hero wordmark (user stories 1 to 3) implemented; extended scope (4 to 6) is draft
+**Status**: Hero wordmark (user stories 1 to 3) implemented; story 4 (hero photo transition) implemented; stories 5 and 6 are draft
 
 **Input**: User description: "On the home page, the giant CUTLER hero wordmark gets an optional 3D variant with real depth (extruded, lit letters built from the traced logo), shown only on powerful devices on a fast connection (about 4G or better, no Save-Data, enough processor cores and memory, WebGL available, no reduced motion). Everyone else keeps the current flat wordmark, which is also the server-rendered first paint and the fallback if the 3D code fails to load. The 3D code loads separately after the browser is idle, so the main bundle and the first paint are unaffected. It keeps the white-on-photo look on phones, the theme colors, the photo overlap on wide screens, the rise and drift animations and the header logo handoff, and stays accessible. Reverses the design rule 'Depth without 3D' for the hero only."
 
@@ -143,13 +143,13 @@ The 3D variant is optional weight. It must not slow the page, drain a phone's ba
 
 ## Extended scope: other 3D elements
 
-**Status: draft, experimental. Not built in the pull request that ships the hero wordmark (user stories 1 to 3); the stories below are kept here for the follow-up.**
+**Status: story 4 is built (the "barber pole" wipe, 1.3 s, chosen by the developer from several variants). Stories 5 and 6 are draft and not built. Tilting headings, Book button and barber cards were tried and dropped.**
 
 These stories add to the hero wordmark above. The same rules apply to all of them: the flat version is the server-rendered default and the fallback, the 3D version is optional, nothing shifts when it takes over, it is hidden from assistive technology, and nothing here sets cookies or stores data.
 
 ### User Story 4 - The hero photos change with a depth transition (Priority: P4)
 
-On a qualifying device the four hero photos, which now crossfade, change with a short transition that has depth (the next photo pushes in as a shallow displacement or wipe on the real photo). The same photo order, timing and crops as today.
+On a qualifying device the four hero photos, which now crossfade, change with a short transition that has depth (the next photo is revealed by a "barber pole" wipe of diagonal bands on the real photo). The same photo order, timing and crops as today.
 
 **Independent Test**: on a qualifying device, watch the hero photo change; block the 3D code and confirm the crossfade; confirm reduced motion keeps the first photo.
 

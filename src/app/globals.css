@@ -620,3 +620,24 @@ html[data-hero-logo="on"] [data-header-logo] {
 .hero-wordmark:has([data-wordmark-3d="ready"]) {
   clip-path: none;
 }
+
+/*
+  The home hero's photo transition in 3D (specs/003-hero-wordmark-3d, extended scope): a canvas over the photos, which
+  stay the content and the fallback. Once it is showing, the page's own crossfade has nothing left to do, so it is
+  switched off. Print and forced-colors always show the page's photos.
+*/
+.photo-3d-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-hero-photo][data-photo-3d="ready"] > [data-i] {
+  transition: none;
+}
+
+@media print, (forced-colors: active) {
+  .photo-3d-canvas {
+    display: none;
+  }
+}
