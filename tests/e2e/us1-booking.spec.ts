@@ -100,7 +100,7 @@ test.describe("design rules", () => {
     }) => {
       await page.goto(path);
       const button = page.getByRole("link", { name: book, exact: true }).last();
-      await expect(button).toHaveCSS("background-color", "rgb(237, 238, 27)");
+      await expect(button).toHaveCSS("background-color", "rgb(255, 165, 0)");
       await expect(button).toHaveCSS("color", "rgb(34, 34, 34)");
     });
   }

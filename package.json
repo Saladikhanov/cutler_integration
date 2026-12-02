@@ -19,6 +19,7 @@
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
     "check:map": "node scripts/check-map-budget.mjs",
+    "icons": "node scripts/make-icons.mjs",
     "check:easyweek": "node scripts/check-easyweek.mjs"
   },
   "dependencies": {

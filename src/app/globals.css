@@ -15,7 +15,7 @@
   --surface: #f2f2f0;
   --ink: #222222;
   --muted: #5a5a5a;
-  --accent: #edee1b;
+  --accent: #ffa500;
   --on-accent: #222222;
 }
 
@@ -37,7 +37,7 @@ html[data-bar="on"] {
     --surface: #2c2c2c;
     --ink: #fefefe;
     --muted: #a8a8a8;
-    --accent: #edee1b;
+    --accent: #ffa500;
     --on-accent: #222222;
   }
 }
@@ -48,7 +48,7 @@ html[data-bar="on"] {
   --surface: #2c2c2c;
   --ink: #fefefe;
   --muted: #a8a8a8;
-  --accent: #edee1b;
+  --accent: #ffa500;
   --on-accent: #222222;
 }
 
@@ -66,6 +66,9 @@ html[data-bar="on"] {
 }
 
 @theme {
+  /* Text over a photograph: always the light ink, in both themes (the photo and its dark scrim stay dark either way). */
+  --color-photo-ink: #fefefe;
+
   /*
     Corner radii: square, by decision (2026-11-01). The EasyWeek widget has 10px and 16px corners that we
     cannot restyle; we prefer our own sharp look. The tokens stay so a change is one line.
@@ -317,6 +320,13 @@ html[data-bar="on"] {
     animation: lift 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms both;
   }
 
+  /* The same lift, from the sm breakpoint up: on a phone the hero photo fills the screen and must not move. */
+  @media (min-width: 40rem) {
+    .lift-wide {
+      animation: lift 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 350ms both;
+    }
+  }
+
   /* A barber page: the person appears first, then the name rises from behind their head and shoulders. */
   .person-in {
     animation: fade-in 700ms ease-out both;
@@ -486,6 +496,15 @@ html[data-bar="on"] {
   }
 }
 
+/* On a phone the wordmark has 1 rem of side padding: drift no further than that, so no letter is cut at the screen edge. */
+@media (max-width: 39.99rem) {
+  @keyframes drift {
+    to {
+      transform: translateX(-1rem);
+    }
+  }
+}
+
 /*
   The map (specs/002-shop-map-directions): the library's one-finger and wheel hint on the site's own ground and font,
   square, in both themes. Everything else on the map is styled in code from the same tokens.
@@ -507,4 +526,63 @@ html[data-bar="on"] {
 .maplibregl-canvas:focus-visible {
   outline-offset: -6px;
   box-shadow: none;
+}
+
+/*
+  One logo at a time on the home page. While the giant wordmark is on screen the header's wordmark is hidden; once the
+  giant one has scrolled away, C U T L E R enter one after another, and they leave again the same way when it comes back
+  (HeroLogoWatch sets data-hero-logo; --i is the letter's place, 0 to 5). Without scripts the attribute is never set, so
+  the whole wordmark always shows. The shapes move in the SVG's own units (3276 wide), so 140 is about a sixth of the
+  letter height. Each letter keeps its place and the link keeps its box, so nothing shifts. Hidden, the link itself is
+  `visibility: hidden`, after the letters have finished leaving, so it is out of the tab order and not announced.
+*/
+[data-header-letter] {
+  transition:
+    opacity 260ms ease-out,
+    transform 260ms ease-out;
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+html[data-hero-logo="on"] [data-header-letter] {
+  opacity: 0;
+  transform: translateY(140px);
+  transition-delay: calc((5 - var(--i)) * 35ms);
+}
+
+html[data-hero-logo="on"] [data-header-logo] {
+  visibility: hidden;
+  transition: visibility 0s linear 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-header-letter],
+  html[data-hero-logo="on"] [data-header-letter],
+  html[data-hero-logo="on"] [data-header-logo] {
+    transition: none;
+  }
+}
+
+/*
+  Which of the home hero's photos shows: the one `data-current` names (set by the inline script before the first paint,
+  then by HomePhotoRotation), with a fade between them. Up to four photos, as in the Studio.
+*/
+[data-hero-photo] > [data-i] {
+  opacity: 0;
+}
+
+[data-hero-photo][data-current="0"] > [data-i="0"],
+[data-hero-photo][data-current="1"] > [data-i="1"],
+[data-hero-photo][data-current="2"] > [data-i="2"],
+[data-hero-photo][data-current="3"] > [data-i="3"] {
+  opacity: 1;
+}
+
+/*
+  The veil over the home hero's photo on phones (docs/design.md): an even dark layer, a little darker toward the bottom
+  where the tagline and Book sit, so white type stays readable on every photo, the pale ones too.
+*/
+.hero-scrim {
+  background:
+    linear-gradient(to bottom, rgb(34 34 34 / 0.5), rgb(34 34 34 / 0.5)),
+    linear-gradient(to top, rgb(34 34 34 / 0.55), transparent 45%);
 }

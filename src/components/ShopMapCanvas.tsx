@@ -113,17 +113,15 @@ export function ShopMapCanvas({ lat, lng, locale, labels, onReady, onFail }: Pro
       map.touchZoomRotate.disableRotation();
       map.getCanvas().setAttribute("aria-label", latest.current.labels.region);
 
+      // The brand mark, drawn like `BrandMark`: the accent as the fill and the C as a mask, so it follows the accent token.
       const marker = document.createElement("div");
       marker.setAttribute("role", "img");
       marker.setAttribute("aria-label", latest.current.labels.marker);
-      marker.style.cssText = "width:32px;height:32px";
-      const mark = document.createElement("img");
-      mark.src = "/icon.svg";
-      mark.alt = "";
-      mark.width = 32;
-      mark.height = 32;
-      mark.style.cssText = "display:block;width:32px;height:32px";
-      marker.append(mark);
+      marker.style.cssText = "position:relative;width:32px;height:32px;background:var(--accent)";
+      const letter = document.createElement("div");
+      const mask = "url(/brand/logo-c.svg) center / contain no-repeat";
+      letter.style.cssText = `position:absolute;inset:16% 27.6%;background:var(--on-accent);mask:${mask};-webkit-mask:${mask}`;
+      marker.append(letter);
       new maplibregl.Marker({ element: marker, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
 
       const giveUp = window.setTimeout(() => {

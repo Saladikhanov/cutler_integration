@@ -17,7 +17,7 @@ EasyWeek research and widget findings: `specs/001-cutler-website-mvp/research-ea
 ## Commands
 - `nvm use` (Node 26 from `.nvmrc`), `npm install`
 - `npm run dev`, `npm run build`, `npm run start`
-- `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test` (Vitest), `npm run test:e2e` (Playwright, needs `npm run build` first), `npm run lhci`, `npm run check:map` (the map's size budgets, needs a build)
+- `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test` (Vitest), `npm run test:e2e` (Playwright, needs `npm run build` first), `npm run lhci`, `npm run check:map` (the map's size budgets, needs a build), `npm run icons` (rewrites the favicon files from the `--accent` token)
 - Required before merge: lint, typecheck, format:check, test and build. Report real command output; never claim a check passed if it was not run.
 - Commits follow Conventional Commits 1.0.0 (checked by commitlint); releases follow SemVer, 0.x until launch (release-please).
 - Styling is Tailwind v4 with design tokens in `src/app/globals.css`; no component or animation library without a need stated in the plan.
@@ -52,7 +52,7 @@ EasyWeek research and widget findings: `specs/001-cutler-website-mvp/research-ea
 ## Design
 - Direction ("the sign, up close", `docs/design.md`, reference `docs/design-reference/sign-up-close.html`):
   contemporary urban barbershop; a giant logo wordmark across the hero, tiny quiet interface, scale contrast,
-  deliberate grid; white and `#222222` grounds with strong type and one neon accent (`#EDEE1B`) used only as a
+  deliberate grid; white and `#222222` grounds with strong type and one accent color (`--accent` in `src/app/globals.css`, orange `#FFA500` since 2026-12-02; older notes call it the neon) used only as a
   fill with dark text (never a line or text on the light theme). Booking CTAs and service clarity beat
   decoration. Mobile-first: no state may depend on hover alone. Respect `prefers-reduced-motion`. Real CUTLER
   photography only.

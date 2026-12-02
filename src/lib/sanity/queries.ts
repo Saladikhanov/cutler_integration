@@ -11,7 +11,12 @@ import {
   type BarberStatus,
 } from "./availability";
 
-type Image = { asset?: { _ref: string } | null; alt?: LocalizedField } | null;
+type Image = {
+  asset?: { _ref: string } | null;
+  alt?: LocalizedField;
+  /** The focus point the owner set in the Studio, if any. */
+  hotspot?: { x?: number | null; y?: number | null } | null;
+} | null;
 
 export type Service = {
   _id: string;
