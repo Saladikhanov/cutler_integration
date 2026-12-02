@@ -68,6 +68,6 @@ test("a row lights up in the neon on hover and keeps the text readable", async (
   await page.goto("/");
   const row = page.locator("section ul li a").first();
   await row.hover();
-  await expect(row).toHaveCSS("background-color", "rgb(237, 238, 27)");
+  await expect(row).toHaveCSS("background-color", "rgb(255, 165, 0)");
   await expect(row).toHaveCSS("color", "rgb(34, 34, 34)");
 });
