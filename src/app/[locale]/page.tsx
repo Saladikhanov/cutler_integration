@@ -4,6 +4,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { BookingButton } from "@/components/BookingButton";
 import { HomePhotoRotation } from "@/components/HomePhotoRotation";
 import { HeroLogoWatch } from "@/components/HeroLogoWatch";
+import { HeroWordmark3D } from "@/components/HeroWordmark3D";
 import { Logo } from "@/components/Logo";
 import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { ServiceList } from "@/components/ServiceList";
@@ -40,12 +41,14 @@ export default async function Home() {
         <div className="my-auto">
           {/* The giant wordmark rises into place on load (clipped above and below, so it comes up out of a slot) and drifts sideways as the hero scrolls away (not clipped at the sides, or its edge would be cut). On phones it is white over the full-bleed photo. */}
           <div
-            className={`relative z-[2] [clip-path:inset(0_-20vw)] ${hasPhotos ? "text-photo-ink sm:text-ink" : ""}`}
+            className={`hero-wordmark relative z-[2] [clip-path:inset(0_-20vw)] ${hasPhotos ? "text-photo-ink sm:text-ink" : ""}`}
             data-hero-wordmark
           >
             <div className="drift">
               <div className="rise">
-                <Logo variant="wordmark" className="w-full" />
+                <HeroWordmark3D>
+                  <Logo variant="wordmark" className="w-full" />
+                </HeroWordmark3D>
               </div>
             </div>
           </div>
