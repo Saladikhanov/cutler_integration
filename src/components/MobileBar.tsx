@@ -1,11 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { BookingLink } from "@/components/BookingLink";
 import { buttonClasses } from "@/components/Button";
 import { ContactLink } from "@/components/ContactLink";
 import { usePathname } from "@/i18n/navigation";
+import { watchArrival } from "@/lib/arrival";
 import { getBarIntent, subscribeBarIntent } from "@/lib/booking/bar-intent";
 import { phoneHref } from "@/lib/format";
 
@@ -16,36 +17,38 @@ function isPrimaryBookOnScreen() {
   });
 }
 
-function subscribePrimaryBook(onChange: () => void) {
-  const targets = [...document.querySelectorAll("[data-primary-book]")];
-  if (targets.length === 0 || typeof IntersectionObserver === "undefined") return () => {};
-  const observer = new IntersectionObserver(onChange);
-  targets.forEach((target) => observer.observe(target));
-  return () => observer.disconnect();
-}
-
 export function MobileBar({ phone }: { phone?: string | null }) {
   const t = useTranslations("Common");
-  usePathname();
+  const pathname = usePathname();
   const tel = phoneHref(phone);
   const barIntent = useSyncExternalStore(subscribeBarIntent, getBarIntent, () => null);
-  const hidden = useSyncExternalStore(
-    (onChange) => subscribePrimaryBook(onChange),
-    isPrimaryBookOnScreen,
-    () => false,
-  );
+  const bar = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    document.documentElement.dataset.bar = hidden ? "off" : "on";
-    return () => {
-      delete document.documentElement.dataset.bar;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const element = bar.current;
+    const apply = () => {
+      const hidden = isPrimaryBookOnScreen();
+      root.dataset.bar = hidden ? "off" : "on";
+      if (hidden) element?.setAttribute("aria-hidden", "true");
+      else element?.removeAttribute("aria-hidden");
     };
-  }, [hidden]);
+    const stop = watchArrival(apply);
+    const observer =
+      typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(apply);
+    document.querySelectorAll("[data-primary-book]").forEach((target) => observer?.observe(target));
+    return () => {
+      stop();
+      observer?.disconnect();
+      delete root.dataset.bar;
+    };
+  }, [pathname]);
 
   return (
     <div
-      aria-hidden={hidden || undefined}
-      className={`fixed inset-x-0 bottom-0 z-30 flex h-(--mobile-bar-h) items-center gap-3 bar-shadow bg-surface px-4 transition-transform duration-200 motion-reduce:transition-none md:hidden ${hidden ? "invisible translate-y-full" : ""}`}
+      ref={bar}
+      data-mobile-bar
+      className="fixed inset-x-0 bottom-0 z-30 flex h-(--mobile-bar-h) items-center gap-3 bar-shadow bg-surface px-4 transition-transform duration-200 motion-reduce:transition-none md:hidden"
     >
       <BookingLink
         location="mobile_bar"
