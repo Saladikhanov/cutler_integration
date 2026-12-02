@@ -103,7 +103,7 @@ description: "Task list for the customer reviews feature"
 
 ## Phase 6: Polish and cross-cutting
 
-- [ ] T027 [P] Update the privacy text from spec 004 when it exists: customer first names and texts shown on the home page come from EasyWeek reviews
+- [X] T027 [P] Update the privacy text from spec 004 when it exists: customer first names and texts shown on the home page come from EasyWeek reviews
 - [ ] T028 [P] Add the feature to the "Spec Kit" notes in `CLAUDE.md` only if the project instructions list features (one line: reviews from EasyWeek, monthly job, `showOnSite`); skip if no such list exists
 - [ ] T029 Run the full set: `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test`, `npm run build`, `npm run test:e2e`, `npm run lhci`; compare Lighthouse performance, accessibility and CLS on `/` and `/en` with the baseline from T001 (spec SC-003); report real output
 - [ ] T030 Walk [quickstart.md](quickstart.md) end to end, list gaps against the spec, rename the feature folder to `005-customer-reviews` and fix links if the user agrees, then stop at the review gate
