@@ -53,7 +53,8 @@ export function BarberHero({
   const heroStyle = {
     ...style,
     ...(cut ? { "--cut-h": `${cut.height}px`, "--cut-ratio": `${cut.width} / ${cut.height}` } : {}),
-    paddingTop: `calc(${rise} * var(--name-fs) + 1rem)`,
+    "--hero-pad": `calc(${rise} * var(--name-fs) + 1rem)`,
+    paddingTop: "var(--hero-pad)",
   } as CSSProperties;
   const nameRows = rows.map((row, index) => (
     <span key={`${row}-${index}`} className="block">
@@ -90,7 +91,7 @@ export function BarberHero({
     return (
       <section
         style={heroStyle}
-        className="relative isolate flex flex-col justify-end overflow-hidden sm:min-h-[calc(100svh-4.5rem)]"
+        className="relative isolate flex flex-col justify-end overflow-hidden [--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-8rem-var(--hero-pad))))] sm:min-h-[calc(100svh-4.5rem-var(--mobile-bar-h))] sm:[--img-cap:max(14rem,min(62svh,calc(100svh-4.5rem-var(--mobile-bar-h)-var(--hero-pad))))] md:min-h-[calc(100svh-4.5rem)] md:[--img-cap:62svh]"
       >
         <div className="relative mx-auto w-4/5 sm:w-auto">
           {/* A neutral glow behind the person's body, centred below the name so the name stays readable in both
@@ -113,8 +114,8 @@ export function BarberHero({
             sizes="(min-width: 640px) 60vw, 80vw"
             priority
             native
-            maxHeight="62svh"
-            className="person-in relative z-10 block h-auto w-full [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] sm:aspect-(--cut-ratio) sm:h-[min(var(--cut-h),62svh)] sm:w-auto"
+            maxHeight="var(--img-cap)"
+            className="person-in relative z-10 block h-auto w-full object-contain [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent)] [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] sm:aspect-(--cut-ratio) sm:h-[min(var(--cut-h),var(--img-cap))] sm:w-auto"
           />
         </div>
         {meta}
