@@ -136,6 +136,10 @@ On a capable device the giant hero wordmark becomes solid, extruded letters (`sp
 - **Fallbacks**: any failure (no WebGL, a blocked file, a lost graphics context, a slow frame rate, reduced motion or Save-Data turned on later) returns to the flat wordmark. Print and forced colors always show the flat one.
 - **Accessibility**: the flat logo keeps the one accessible name and is only made transparent; the canvas is `aria-hidden` and takes no pointer or focus.
 
+### Hero photo transition
+
+On the same capable devices, when the hero has more than one photo, the change from one photo to the next is a "barber pole" wipe drawn on a canvas over the page's own photos (1.3 s): the picture is cut into diagonal bands that swap in a staggered sweep, alternating upward and downward. The photos, their order, timing and focus-point crops are unchanged; the photos in the HTML stay the content and the fallback. The canvas fades in over them (320 ms) once the frame-rate test passes, after which the page's own crossfade is switched off. Any failure, reduced motion, Save-Data, print or forced colors leaves the crossfade. It shares the wordmark's capability check and loader (`use3dUpgrade`), and has its own chunk, loaded after idle.
+
 ## Motion
 
 - **Scroll, on transform and opacity**: the photo slot rises about 60 px over the wordmark as the visitor leaves the hero; beat headings and content fade and rise 28 px once when they enter the screen.
@@ -202,3 +206,4 @@ Responsive from 320 px; visible keyboard focus everywhere (a 3 px ink outline wi
 4. Owner review of this direction.
 - 2026-12-02: a barber page's entrance (the person fades in, the glow and the name follow) now starts when the person's picture has arrived, not when the page paints; before that the brand C (the same mark as the page loader) pulses in the middle of the hero and fades out as the person fades in. A grey silhouette placeholder was tried and dropped as ugly. Without scripts, or if the file never loads, everything shows after 3 s. Under reduced motion nothing waits. Fixes the cutout popping in with no fade on a slow connection.
 - 2026-12-02: on a phone, coming back from a barber's page returns the swipe row to the card that was opened (remembered per row for the session, only when a card was opened).
+- 2026-12-02: the hero photo change gets an optional canvas transition (barber-pole bands) for capable devices, chosen by the developer from a throwaway page of about ten variants. Tilting section headings, a tilting Book button and tilting barber cards (CSS 3D) were built and dropped the same day as not wanted; the rule that only the wordmark rolls stands, and no other element is 3D.

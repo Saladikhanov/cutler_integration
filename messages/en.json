@@ -21,7 +21,10 @@
     }
   },
   "Footer": {
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "copyright": "© {year} CUTLER. All rights reserved.",
+    "privacy": "Privacy policy",
+    "phone": "Phone"
   },
   "Consent": {
     "text": "We use analytics to understand how visitors use the site. It only turns on after you agree.",
@@ -96,5 +99,60 @@
       "other": "Social media"
     },
     "newTab": "(opens in a new tab)"
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 2 December 2026",
+    "sections": [
+      {
+        "title": "Who we are",
+        "body": [
+          "This website belongs to the CUTLER barbershop in Dnipro, Ukraine. Our contact details are in the footer and in the Contacts section."
+        ]
+      },
+      {
+        "title": "What we collect",
+        "body": [
+          "We do not ask you to create an account or fill in forms on this site, so we do not collect your name, phone number or email here.",
+          "If you accept analytics, we use Google Analytics 4 to count how the site is used: pages viewed, the language, and clicks on the Book button. The events carry no personal data. If you decline, or do not choose, analytics is not loaded.",
+          "Our hosting provider may keep standard server logs (such as IP address and time of request) for security and operation."
+        ]
+      },
+      {
+        "title": "Booking",
+        "body": [
+          "Booking happens on EasyWeek, a separate service with its own terms and privacy policy. When you open the booking window, EasyWeek receives the address of the page you are on. Whatever you enter there (name, phone, email) is handled by EasyWeek and the barbershop to make your appointment, not by this site."
+        ]
+      },
+      {
+        "title": "Cookies and storage",
+        "body": [
+          "Before you choose, the site sets no cookies. It stores two small items in your browser: your analytics choice and, if you change it, your theme (light or dark). Neither leaves your device.",
+          "If you accept analytics, Google Analytics may set its own cookies. You can change your choice at any time with Cookie settings in the footer."
+        ]
+      },
+      {
+        "title": "Maps",
+        "body": [
+          "The map on this site is drawn from data we host ourselves, so no map service learns that you visited. The Get directions links open your own navigation app, which has its own privacy policy."
+        ]
+      },
+      {
+        "title": "Services we use",
+        "body": [
+          "Hosting, content management, analytics (Google Analytics 4, only after you accept) and booking (EasyWeek). These providers may process data outside Ukraine."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "body": [
+          "You can ask what data we hold about you, ask us to correct or delete it, and withdraw your consent at any time. Contact us using the details in the footer. You can also complain to the Ukrainian Parliament Commissioner for Human Rights or to the data protection authority in your country."
+        ]
+      },
+      {
+        "title": "Changes",
+        "body": ["If this policy changes, we update the date at the top of this page."]
+      }
+    ]
   }
 }
