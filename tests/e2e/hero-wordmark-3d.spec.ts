@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 
 type Signals = { saveData?: boolean; effectiveType?: string };
@@ -98,4 +99,33 @@ test.describe("a device that may get the 3D wordmark", () => {
       }
     });
   }
+});
+
+test.describe("the 3D wordmark rolls", () => {
+  test("the letters move soon after the swap, not only at the first repeat", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "desktop",
+      "the photo frame sits away from the left letters only on wide screens",
+    );
+    await open(page, "/", { saveData: false, effectiveType: "4g" });
+    const deadline = Date.now() + 15000;
+    while ((await state(page)) !== "ready" && Date.now() < deadline) await page.waitForTimeout(100);
+    test.skip((await state(page)) !== "ready", "this device did not pass the frame-rate test");
+
+    const box = await hero(page).boundingBox();
+    expect(box).not.toBeNull();
+    const clip = { x: box!.x, y: box!.y, width: box!.width * 0.35, height: box!.height };
+    const seen = new Set<string>();
+    for (let i = 0; i < 12; i++) {
+      seen.add(
+        createHash("md5")
+          .update(await page.screenshot({ clip }))
+          .digest("hex"),
+      );
+      await page.waitForTimeout(150);
+    }
+    expect(seen.size).toBeGreaterThan(2);
+  });
 });
