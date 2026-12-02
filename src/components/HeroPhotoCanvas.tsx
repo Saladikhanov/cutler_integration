@@ -25,6 +25,7 @@ const WATCH_FRAMES = 24;
 const MAX_WATCH_MS = 45;
 const GIVE_UP_MS = 10000;
 const MAX_TEXTURE_SIDE = 1600;
+const SHARP_WIDTH = 1920;
 
 const VERTEX = `
 varying vec2 vUv;
@@ -54,6 +55,29 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
   #include <colorspace_fragment>
 }`;
+
+function sharpSource(image: HTMLImageElement): string | null {
+  try {
+    const shown = new URL(image.currentSrc || image.src, window.location.href);
+    const target = new URL(shown.searchParams.get("url") ?? shown.href);
+    if (target.hostname !== "cdn.sanity.io") return null;
+    target.searchParams.set("w", String(MAX_TEXTURE_SIDE));
+    return `/_next/image?url=${encodeURIComponent(target.href)}&w=${SHARP_WIDTH}&q=75`;
+  } catch {
+    return null;
+  }
+}
+
+function loadSharp(image: HTMLImageElement): Promise<HTMLImageElement> {
+  const source = sharpSource(image);
+  if (!source) return Promise.resolve(image);
+  const sharp = new Image();
+  sharp.src = source;
+  return sharp
+    .decode()
+    .then(() => sharp)
+    .catch(() => image);
+}
 
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
@@ -241,11 +265,12 @@ export function HeroPhotoCanvas({ onReady, onFail }: Upgrade3dProps) {
         image.complete && image.naturalWidth > 0 ? Promise.resolve() : image.decode(),
       ),
     )
-      .then(() => {
+      .then(() => Promise.all(pictures.map(loadSharp)))
+      .then((sources) => {
         if (disposed) return;
         window.clearTimeout(giveUp);
         if (pictures.some((image) => !image.naturalWidth || !image.naturalHeight)) return fail();
-        for (const image of pictures) {
+        for (const image of sources) {
           const scale = Math.min(
             1,
             MAX_TEXTURE_SIDE / Math.max(image.naturalWidth, image.naturalHeight),
