@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.3.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.2.0...cutler-v0.3.0) (2026-12-02)
+
+
+### Features
+
+* **barbers:** add a brand loader so the footer stays put while loading ([837ede1](https://github.com/Saladikhanov/cutler_integration/commit/837ede16414f0ee21f60705ec72d8e87ce1ce5fe))
+* **brand:** add favicon, SVG icon and Apple touch icon ([f9d7a6f](https://github.com/Saladikhanov/cutler_integration/commit/f9d7a6fbeca17a3e8fef2eba6f56791df6c2bbc3))
+* **brand:** move the accent to #FFA500 and draw the loader and map marker from the token ([982e8e6](https://github.com/Saladikhanov/cutler_integration/commit/982e8e6ece4e8cdcbd51820273dc471426e31e99))
+* **directions:** add a Get directions menu to the header and contact section ([6595dc4](https://github.com/Saladikhanov/cutler_integration/commit/6595dc40bf6dec4d1a0a56bca113cad61c025d63))
+* Get directions menus and an interactive shop map ([9aa0980](https://github.com/Saladikhanov/cutler_integration/commit/9aa0980d931b8919d4fba2b8bf0f141cf3d553e9))
+* **header:** show one logo at a time and bring the header wordmark in letter by letter ([9bf5adb](https://github.com/Saladikhanov/cutler_integration/commit/9bf5adb1d0d07746963258be408e221648f6148d))
+* **home:** hero rework, one logo at a time, random photos, orange accent ([e3145bf](https://github.com/Saladikhanov/cutler_integration/commit/e3145bfc255d302c56c8da1b4fb9e119558e7490))
+* **home:** one full-bleed photo behind a white sign on phones, smaller frame on wide screens ([a844081](https://github.com/Saladikhanov/cutler_integration/commit/a8440819b8ef48a684dfdce4d7a4e92fe66f451f))
+* **home:** show the hero photos in a random order and crop them at the Studio focus point ([4a95c91](https://github.com/Saladikhanov/cutler_integration/commit/4a95c913a2792c726d6013000ed2b8c10f55b176))
+* **map:** add an interactive shop map and reorganise the contact section ([cdd100b](https://github.com/Saladikhanov/cutler_integration/commit/cdd100b5a93f57e6bcc2f7c2083b02c2b999a0ba))
+
+
+### Bug Fixes
+
+* **booking:** reset the widget route before each opening ([fed6764](https://github.com/Saladikhanov/cutler_integration/commit/fed676477155c89da9961c07e154d0accfdc0d3e))
+* widget route reset, favicon, barber page loader, Studio host ([fbb272a](https://github.com/Saladikhanov/cutler_integration/commit/fbb272ad3f2f37ba86d4f2c116461969c7c17913))
+
 ## [0.2.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.1.0...cutler-v0.2.0) (2026-11-24)
 
 
