@@ -12,6 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { firstName, isBarberComplete, withExperienceYears } from "@/lib/sanity/barber-content";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getBarber, getBarbers } from "@/lib/sanity/queries";
+import { pageAlternates } from "@/lib/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,9 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [barber, locale] = await Promise.all([getBarber(slug), getLocale() as Promise<Locale>]);
   if (!barber) return {};
   const name = pickLocale(barber.name, locale);
+  const complete = isBarberComplete(barber);
   return {
     title: name ? `${name} | CUTLER` : undefined,
-    robots: isBarberComplete(barber) ? undefined : { index: false, follow: false },
+    alternates: complete ? pageAlternates(locale, ["barbers", slug]) : undefined,
+    robots: complete ? undefined : { index: false, follow: false },
   };
 }
 

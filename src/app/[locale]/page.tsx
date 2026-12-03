@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BarberList } from "@/components/BarberList";
 import { ContactSection } from "@/components/ContactSection";
@@ -16,6 +17,12 @@ import { heroPhotosInitScript } from "@/lib/hero-photos";
 import { focusPosition } from "@/lib/sanity/image";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getSiteSettings } from "@/lib/sanity/queries";
+import { pageAlternates } from "@/lib/seo/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await getLocale()) as Locale;
+  return { alternates: pageAlternates(locale) };
+}
 
 export default async function Home() {
   const [t, locale, settings] = await Promise.all([
