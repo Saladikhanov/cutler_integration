@@ -77,28 +77,16 @@ test.describe("home hero: the barbershop photo slot", () => {
     await expect(page.locator(".hero-scrim")).toBeVisible();
   });
 
-  test("shows the photos in a random order, so the first picture can differ between visits", async ({
-    page,
-  }) => {
-    const first = async (random: number) => {
-      await page.addInitScript(`Math.random = () => ${random};`);
-      await page.goto("/");
-      const photo = page.locator("[data-hero-photo]");
-      test.skip((await photo.count()) === 0, "no home photos in the dataset");
-      const order = (await photo.getAttribute("data-order"))!.split(",").map(Number);
-      expect([...order].sort()).toEqual([...order.keys()]);
-      const shown = Number(await photo.getAttribute("data-current"));
-      expect(shown).toBe(order[0]);
-      const opacities = await photo
-        .locator("> [data-i]")
-        .evaluateAll((layers) => layers.map((el) => Number(getComputedStyle(el).opacity)));
-      expect(opacities[shown]).toBe(1);
-      expect(opacities.filter((o) => o === 1)).toHaveLength(1);
-      return shown;
-    };
-    const low = await first(0);
-    const high = await first(0.999999);
-    expect(low).not.toBe(high);
+  test("always starts on the first photo, so only that one is preloaded", async ({ page }) => {
+    await page.goto("/");
+    const photo = page.locator("[data-hero-photo]");
+    test.skip((await photo.count()) === 0, "no home photos in the dataset");
+    await expect(photo).toHaveAttribute("data-current", "0");
+    const opacities = await photo
+      .locator("> [data-i]")
+      .evaluateAll((layers) => layers.map((el) => Number(getComputedStyle(el).opacity)));
+    expect(opacities[0]).toBe(1);
+    expect(opacities.filter((o) => o === 1)).toHaveLength(1);
   });
 
   test("never covers the heading or the Book button", async ({ page }) => {

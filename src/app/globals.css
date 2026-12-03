@@ -605,8 +605,7 @@ html[data-bar="off"] [data-mobile-bar] {
 }
 
 /*
-  Which of the home hero's photos shows: the one `data-current` names (set by the inline script before the first paint,
-  then by HomePhotoRotation), with a fade between them. Up to four photos, as in the Studio.
+  Which of the home hero's photos shows: the one `data-current` names (0 on first paint, then advanced by HomePhotoRotation), with a fade between them. Up to four photos, as in the Studio.
 */
 [data-hero-photo] > [data-i] {
   opacity: 0;
