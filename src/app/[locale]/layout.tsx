@@ -28,6 +28,7 @@ const onest = Onest({
   weight: ["400", "600"],
   variable: "--font-onest",
   display: "swap",
+  preload: false,
 });
 
 export const viewport: Viewport = {

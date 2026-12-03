@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
+    qualities: [60, 75],
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" }],
   },
   turbopack: {
