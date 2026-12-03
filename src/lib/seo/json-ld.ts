@@ -69,6 +69,36 @@ export function businessJsonLd(
   return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
 }
 
+type PersonInput = {
+  name: string;
+  slug: string;
+  jobTitle?: string;
+  description?: string;
+  imageUrl?: string;
+  speaksEnglish: boolean;
+};
+
+export function barberJsonLd(
+  person: PersonInput,
+  locale: Locale,
+  siteUrl: URL,
+): Record<string, unknown> {
+  const path = localizedPath(locale, ["barbers", person.slug]);
+  const fields: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": new URL(`${path}#person`, siteUrl).href,
+    name: person.name,
+    url: new URL(path, siteUrl).href,
+    jobTitle: person.jobTitle,
+    description: person.description,
+    image: person.imageUrl,
+    knowsLanguage: person.speaksEnglish ? ["uk", "en"] : undefined,
+    worksFor: { "@id": new URL("/#business", siteUrl).href },
+  };
+  return Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
+}
+
 export function serializeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
