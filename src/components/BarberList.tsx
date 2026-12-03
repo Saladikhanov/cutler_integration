@@ -51,7 +51,7 @@ export async function BarberList({ variant = "all" }: Props) {
   const cardFor = (card: (typeof cards)[number], index: number) => (
     <BarberCard
       key={card.barber._id}
-      priority={index === 0}
+      priority={variant === "all" && index === 0}
       barber={card.barber}
       name={card.name}
       position={card.position}

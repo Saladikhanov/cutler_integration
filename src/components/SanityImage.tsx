@@ -8,6 +8,7 @@ type Props = {
   sizes?: string;
   className?: string;
   priority?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
   native?: boolean;
   maxHeight?: string;
   objectPosition?: string;
@@ -20,6 +21,7 @@ export function SanityImage({
   sizes,
   className,
   priority,
+  fetchPriority,
   native,
   maxHeight,
   objectPosition,
@@ -35,6 +37,7 @@ export function SanityImage({
       sizes={sizes}
       className={`select-none ${className ?? ""}`.trim()}
       priority={priority}
+      fetchPriority={fetchPriority}
       draggable={false}
       style={
         native || objectPosition
