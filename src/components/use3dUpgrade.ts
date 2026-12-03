@@ -8,7 +8,7 @@ export type Upgrade3dProps = {
   onFail: () => void;
 };
 
-const FALLBACK_MS = 4000;
+const FALLBACK_MS = 1000;
 
 type State = "flat" | "loading" | "ready";
 
