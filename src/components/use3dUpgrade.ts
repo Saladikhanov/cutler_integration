@@ -8,6 +8,8 @@ export type Upgrade3dProps = {
   onFail: () => void;
 };
 
+const FALLBACK_MS = 10000;
+
 type State = "flat" | "loading" | "ready";
 
 export function use3dUpgrade(
@@ -35,7 +37,6 @@ export function use3dUpgrade(
       return;
     }
     let cancelled = false;
-    let idle: number | undefined;
     let timer: number | undefined;
     const start = () => {
       if (cancelled || !canUseWordmark3D(readWordmarkSignals())) return;
@@ -51,18 +52,27 @@ export function use3dUpgrade(
           if (!cancelled) setFailed(true);
         });
     };
+    const triggers = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+    const stopWaiting = () => {
+      triggers.forEach((name) => window.removeEventListener(name, onSignal));
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+    const onSignal = () => {
+      stopWaiting();
+      start();
+    };
     const whenLoaded = () => {
-      if (typeof window.requestIdleCallback === "function")
-        idle = window.requestIdleCallback(start, { timeout: 3000 });
-      else timer = window.setTimeout(start, 1500);
+      triggers.forEach((name) =>
+        window.addEventListener(name, onSignal, { once: true, passive: true }),
+      );
+      timer = window.setTimeout(onSignal, FALLBACK_MS);
     };
     if (document.readyState === "complete") whenLoaded();
     else window.addEventListener("load", whenLoaded, { once: true });
     return () => {
       cancelled = true;
       window.removeEventListener("load", whenLoaded);
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-      if (timer !== undefined) window.clearTimeout(timer);
+      stopWaiting();
     };
   }, [enabled, failed]);
 
