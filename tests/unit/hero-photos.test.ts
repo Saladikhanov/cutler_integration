@@ -62,8 +62,15 @@ describe("parseOrder", () => {
 describe("heroPhotosInitScript", () => {
   function run(randoms: number[], layers: number) {
     const attrs: Record<string, string> = {};
+    const images = Array.from({ length: layers }, () => {
+      const image: Record<string, string> = {};
+      return { image, setAttribute: (name: string, value: string) => (image[name] = value) };
+    });
     const container = {
-      children: { length: layers },
+      children: Object.assign(
+        images.map((entry) => ({ querySelector: () => entry })),
+        { length: layers },
+      ),
       setAttribute: (name: string, value: string) => {
         attrs[name] = value;
       },
@@ -76,7 +83,7 @@ describe("heroPhotosInitScript", () => {
     } finally {
       Math.random = realRandom;
     }
-    return attrs;
+    return Object.assign(attrs, { images: images.map((entry) => entry.image) });
   }
 
   it("saves a valid order and makes its first photo the visible one", () => {
@@ -84,6 +91,16 @@ describe("heroPhotosInitScript", () => {
     const order = parseOrder(attrs["data-order"], 4);
     expect(order).not.toBeNull();
     expect(attrs["data-current"]).toBe(String(order?.[0]));
+  });
+
+  it("loads the visible photo eagerly at high priority and leaves the others alone", () => {
+    const attrs = run([0.3, 0.7, 0.1], 4);
+    const shown = Number(attrs["data-current"]);
+    attrs.images.forEach((image, index) =>
+      expect(image, String(index)).toEqual(
+        index === shown ? { loading: "eager", fetchpriority: "high" } : {},
+      ),
+    );
   });
 
   it("agrees with the component's shuffle for the same random numbers", () => {

@@ -14,4 +14,4 @@ export function parseOrder(value: string | null | undefined, count: number): num
   return new Set(order).size === count ? order : null;
 }
 
-export const heroPhotosInitScript = `(function(){var c=document.querySelector('[data-hero-photo]');if(!c)return;var n=c.children.length,a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}c.setAttribute('data-order',a.join(','));c.setAttribute('data-current',String(a[0]))})()`;
+export const heroPhotosInitScript = `(function(){var c=document.querySelector('[data-hero-photo]');if(!c)return;var n=c.children.length,a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}c.setAttribute('data-order',a.join(','));c.setAttribute('data-current',String(a[0]));var f=c.children[a[0]],m=f&&f.querySelector('img');if(m){m.setAttribute('loading','eager');m.setAttribute('fetchpriority','high')}})()`;
