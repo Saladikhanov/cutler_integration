@@ -37,14 +37,7 @@ const FADE_MS = 320;
 const GLINT_WIDTH = 420;
 const GLINT_STRENGTH = 0.6;
 const GLINT_TILT = 0.35;
-
-function sideColor(ink: Color): Color {
-  const luminance = 0.2126 * ink.r + 0.7152 * ink.g + 0.0722 * ink.b;
-  const side = ink.clone();
-  if (luminance > 0.4) side.multiplyScalar(0.55);
-  else side.lerp(new Color(1, 1, 1), 0.28);
-  return side;
-}
+const SIDE_LIFT = 0.025;
 
 export function HeroWordmark3DCanvas({ onReady, onFail }: Upgrade3dProps) {
   const host = useRef<HTMLDivElement>(null);
@@ -79,33 +72,51 @@ export function HeroWordmark3DCanvas({ onReady, onFail }: Upgrade3dProps) {
     const camera = new PerspectiveCamera(20, 1, 1000, 60000);
     camera.position.set(0, 0, CAMERA_Z);
     const front = new MeshBasicMaterial({ color: 0x000000 });
-    const side = new MeshBasicMaterial({ color: 0x808080, side: DoubleSide });
+    const side = new MeshBasicMaterial({ color: 0x000000, side: DoubleSide });
     const group = new Group();
     scene.add(group);
 
     const glint = { x: { value: 0 }, k: { value: 0 } };
-    for (const material of [front, side])
-      material.onBeforeCompile = (shader) => {
-        shader.uniforms.uGlintX = glint.x;
-        shader.uniforms.uGlintK = glint.k;
-        shader.vertexShader = shader.vertexShader
-          .replace("#include <common>", "#include <common>\nvarying vec3 vGlintPos;")
-          .replace(
-            "#include <begin_vertex>",
-            "#include <begin_vertex>\nvGlintPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
-          );
-        shader.fragmentShader = shader.fragmentShader
-          .replace(
-            "#include <common>",
-            "#include <common>\nuniform float uGlintX;\nuniform float uGlintK;\nvarying vec3 vGlintPos;",
-          )
-          .replace(
-            "#include <opaque_fragment>",
-            `float glintBand = uGlintK * (1.0 - smoothstep(0.0, ${GLINT_WIDTH.toFixed(1)}, abs(vGlintPos.x + vGlintPos.y * ${GLINT_TILT.toFixed(2)} - uGlintX)));
+    const withGlint = (shader: {
+      uniforms: Record<string, unknown>;
+      vertexShader: string;
+      fragmentShader: string;
+    }) => {
+      shader.uniforms.uGlintX = glint.x;
+      shader.uniforms.uGlintK = glint.k;
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vGlintPos;")
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nvGlintPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform float uGlintX;\nuniform float uGlintK;\nvarying vec3 vGlintPos;",
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `float glintBand = uGlintK * (1.0 - smoothstep(0.0, ${GLINT_WIDTH.toFixed(1)}, abs(vGlintPos.x + vGlintPos.y * ${GLINT_TILT.toFixed(2)} - uGlintX)));
 outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFixed(2)});
 #include <opaque_fragment>`,
-          );
-      };
+        );
+    };
+    front.onBeforeCompile = withGlint;
+
+    side.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vSidePos;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSidePos = transformed;");
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vSidePos;")
+        .replace(
+          "#include <opaque_fragment>",
+          `float sideDepth = smoothstep(${(-DEPTH / 2).toFixed(1)}, ${(DEPTH / 2).toFixed(1)}, vSidePos.z);
+outgoingLight = vec3(sideDepth * ${SIDE_LIFT.toFixed(2)});
+#include <opaque_fragment>`,
+        );
+    };
 
     let waveStart = Number.POSITIVE_INFINITY;
     const letters: Group[] = [];
@@ -122,7 +133,6 @@ outgoingLight = mix(outgoingLight, vec3(1.0), glintBand * ${GLINT_STRENGTH.toFix
     const applyColor = () => {
       const ink = new Color(getComputedStyle(box).color);
       front.color.copy(ink);
-      side.color.copy(sideColor(ink));
     };
 
     const fit = () => {
