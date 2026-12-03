@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { BarberList } from "@/components/BarberList";
-import type { Locale } from "@/i18n/routing";
 import { getBarbers } from "@/lib/sanity/queries";
-import { pageAlternates } from "@/lib/seo/site";
+import { sitePageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await getLocale()) as Locale;
-  return { alternates: pageAlternates(locale, ["barbers"]) };
+  const t = await getTranslations("Barbers");
+  return sitePageMetadata({ rest: ["barbers"], title: `${t("title")} | CUTLER` });
 }
 
 export default async function BarbersPage() {

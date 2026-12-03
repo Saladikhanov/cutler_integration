@@ -16,19 +16,22 @@ import { heroLogoInitScript } from "@/lib/hero-logo";
 import { heroPhotosInitScript } from "@/lib/hero-photos";
 import { focusPosition } from "@/lib/sanity/image";
 import { pickLocale } from "@/lib/sanity/localize";
-import { getSiteSettings } from "@/lib/sanity/queries";
-import { pageAlternates } from "@/lib/seo/site";
+import { StructuredData } from "@/components/StructuredData";
+import { getShopDetails, getSiteSettings } from "@/lib/sanity/queries";
+import { businessJsonLd } from "@/lib/seo/json-ld";
+import { sitePageMetadata } from "@/lib/seo/page-metadata";
+import { getSiteUrl } from "@/lib/seo/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const locale = (await getLocale()) as Locale;
-  return { alternates: pageAlternates(locale) };
+  return sitePageMetadata({ useDefaultTitle: true });
 }
 
 export default async function Home() {
-  const [t, locale, settings] = await Promise.all([
+  const [t, locale, settings, shop] = await Promise.all([
     getTranslations("Home"),
     getLocale() as Promise<Locale>,
     getSiteSettings(),
+    getShopDetails(),
   ]);
   const photos = (settings?.homePhotos ?? []).flatMap((photo) =>
     photo?.asset
@@ -89,6 +92,7 @@ export default async function Home() {
       <BarberList variant="home" />
       <ReviewsSection />
       <ContactSection />
+      <StructuredData data={businessJsonLd(shop, locale, getSiteUrl())} />
     </main>
   );
 }

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/Container";
-import type { Locale } from "@/i18n/routing";
-import { pageAlternates } from "@/lib/seo/site";
+import { sitePageMetadata } from "@/lib/seo/page-metadata";
 
 type Section = { title: string; body: string[] };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [t, locale] = await Promise.all([
-    getTranslations("Privacy"),
-    getLocale() as Promise<Locale>,
-  ]);
-  return { title: `${t("title")} | CUTLER`, alternates: pageAlternates(locale, ["privacy"]) };
+  const t = await getTranslations("Privacy");
+  return sitePageMetadata({ rest: ["privacy"], title: `${t("title")} | CUTLER` });
 }
 
 export default async function PrivacyPage() {
