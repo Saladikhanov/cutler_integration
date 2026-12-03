@@ -33,6 +33,7 @@ Sources are the Next.js docs shipped in `node_modules/next/dist/docs/01-app/` an
 
 ## D6 Preview deployments (FR-008a)
 
+- **Result 2026-12-03**: a preview deployment sends `X-Robots-Tag: noindex` on every path by itself, so no rule of our own was needed.
 - **Decision**: verify first. Check the response headers of a preview deployment, or of any non-production deployment, for `X-Robots-Tag: noindex`. Only if it is absent, add an explicit rule keyed on the Vercel environment value, producing `X-Robots-Tag: noindex` for non-production.
 - **Rationale**: I believe Vercel adds `noindex` to preview deployments by itself, but that is from memory and not in the Next.js docs, so it is a task, not an assumption. 001 T011 also plans to deploy only the production branch, in which case previews may not exist at all.
 - **Alternatives**: `robots.txt` disallow for previews (rejected as the only measure: a blocked crawler never sees `noindex` and a linked page can still be listed).
