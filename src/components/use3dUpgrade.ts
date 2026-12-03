@@ -8,7 +8,7 @@ export type Upgrade3dProps = {
   onFail: () => void;
 };
 
-const FALLBACK_MS = 10000;
+const FALLBACK_MS = 1000;
 
 type State = "flat" | "loading" | "ready";
 
@@ -52,7 +52,7 @@ export function use3dUpgrade(
           if (!cancelled) setFailed(true);
         });
     };
-    const triggers = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+    const triggers = ["pointerdown", "pointermove", "keydown", "scroll", "touchstart"] as const;
     const stopWaiting = () => {
       triggers.forEach((name) => window.removeEventListener(name, onSignal));
       if (timer !== undefined) window.clearTimeout(timer);
