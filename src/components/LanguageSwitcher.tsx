@@ -33,7 +33,7 @@ export function LanguageSwitcher({ variant, className }: Props) {
                 href={getEquivalentPath(pathname, l)}
                 hrefLang={l}
                 lang={l}
-                aria-label={t(l)}
+                aria-label={`${t(`code.${l}`)}, ${t(l)}`}
                 className={`${item} bg-surface transition-colors duration-150 hover:bg-ink hover:text-bg active:bg-ink active:text-bg motion-reduce:transition-none`}
               >
                 {t(`code.${l}`)}

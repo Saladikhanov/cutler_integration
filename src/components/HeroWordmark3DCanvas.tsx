@@ -256,7 +256,7 @@ outgoingLight = vec3(sideDepth * ${SIDE_LIFT.toFixed(2)});
       .then((text) => {
         if (disposed) return;
         const data = new SVGLoader().parse(text);
-        const shapes = data.paths.flatMap((path) => SVGLoader.createShapes(path));
+        const shapes = data.paths.flatMap((path) => path.toShapes());
         const parts = shapes
           .map((shape) => {
             const bounds = new Box2();

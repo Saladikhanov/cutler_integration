@@ -67,13 +67,14 @@ export function BookingProvider({ branchId, fallbackUrl, children }: Props) {
   useEffect(() => exit.start(), [exit]);
 
   useEffect(() => {
-    const preload = () => void loader.load(locale);
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(preload);
-      return () => window.cancelIdleCallback(id);
+    const events = ["pointerdown", "touchstart", "keydown", "scroll", "pointermove"] as const;
+    const stop = () => events.forEach((name) => window.removeEventListener(name, preload));
+    function preload() {
+      stop();
+      void loader.load(locale);
     }
-    const id = window.setTimeout(preload, 1500);
-    return () => window.clearTimeout(id);
+    events.forEach((name) => window.addEventListener(name, preload, { passive: true }));
+    return stop;
   }, [loader, locale]);
 
   const value = useMemo<BookingContextValue>(

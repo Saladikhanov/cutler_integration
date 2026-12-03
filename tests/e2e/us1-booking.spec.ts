@@ -23,8 +23,8 @@ async function stubWidget(page: Page) {
 }
 
 const locales = [
-  { path: "/", lang: "uk", book: "Записатися", headline: /Барбершоп/ },
-  { path: "/en", lang: "en", book: "Book", headline: /Barbershop/ },
+  { path: "/", lang: "uk", book: "Записатися", headline: /Барбершоп CUTLER/ },
+  { path: "/en", lang: "en", book: "Book", headline: /CUTLER barbershop/ },
 ];
 
 for (const { path, lang, book, headline } of locales) {
