@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { businessJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
+import { barberJsonLd, businessJsonLd, serializeJsonLd } from "@/lib/seo/json-ld";
 import type { ShopDetails } from "@/lib/sanity/queries";
 
 const site = new URL("https://cutler.com.ua");
@@ -104,5 +104,27 @@ describe("serializeJsonLd", () => {
     const text = serializeJsonLd({ name: "</script><b>" });
     expect(text).not.toContain("<");
     expect(JSON.parse(text)).toEqual({ name: "</script><b>" });
+  });
+});
+
+describe("barberJsonLd", () => {
+  it("describes the barber as working at the shop and drops the fields it lacks", () => {
+    expect(
+      barberJsonLd({ name: "Іван Івашин", slug: "ivan", speaksEnglish: true }, "uk", site),
+    ).toEqual({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://cutler.com.ua/barbers/ivan#person",
+      name: "Іван Івашин",
+      url: "https://cutler.com.ua/barbers/ivan",
+      knowsLanguage: ["uk", "en"],
+      worksFor: { "@id": "https://cutler.com.ua/#business" },
+    });
+  });
+
+  it("uses the English address in the English locale", () => {
+    const data = barberJsonLd({ name: "Ivan", slug: "ivan", speaksEnglish: false }, "en", site);
+    expect(data.url).toBe("https://cutler.com.ua/en/barbers/ivan");
+    expect(data.knowsLanguage).toBeUndefined();
   });
 });

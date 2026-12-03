@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Suspense } from "react";
 import { BarIntent } from "@/components/BarIntent";
 import { BarberHero } from "@/components/BarberHero";
-import { PageLoader } from "@/components/PageLoader";
 import { BarberWorks } from "@/components/BarberWorks";
 import { BookingButton } from "@/components/BookingButton";
+import { StructuredData } from "@/components/StructuredData";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { firstName, isBarberComplete, withExperienceYears } from "@/lib/sanity/barber-content";
+import { imageUrl } from "@/lib/sanity/image";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getBarber, getBarbers } from "@/lib/sanity/queries";
+import { barberJsonLd } from "@/lib/seo/json-ld";
 import { sitePageMetadata } from "@/lib/seo/page-metadata";
+import { getSiteUrl } from "@/lib/seo/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -104,17 +106,29 @@ async function BarberContent({ params }: Props) {
       )}
       <BarberWorks
         works={barber.works}
-        alts={(barber.works ?? []).map((work) => pickLocale(work?.alt, locale))}
+        alts={(barber.works ?? []).map(
+          (work, index) => pickLocale(work?.alt, locale) ?? `${name}: ${t("works")} ${index + 1}`,
+        )}
         title={t("works")}
+      />
+      <StructuredData
+        data={barberJsonLd(
+          {
+            name,
+            slug: barber.slug,
+            jobTitle: pickLocale(barber.position, locale),
+            description: description?.includes("{years}") ? undefined : description,
+            imageUrl: barber.photo?.asset ? imageUrl(barber.photo, 800) : undefined,
+            speaksEnglish: (barber.languages ?? []).includes("en"),
+          },
+          locale,
+          getSiteUrl(),
+        )}
       />
     </main>
   );
 }
 
 export default function BarberPage({ params }: Props) {
-  return (
-    <Suspense fallback={<PageLoader />}>
-      <BarberContent params={params} />
-    </Suspense>
-  );
+  return <BarberContent params={params} />;
 }

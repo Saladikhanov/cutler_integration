@@ -26,7 +26,14 @@ describe("robots", () => {
   it("allows the site, blocks the service endpoints and names the sitemap", async () => {
     const { default: robots } = await import("@/app/robots");
     expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+      rules: [
+        { userAgent: "*", allow: "/", disallow: "/api/" },
+        {
+          userAgent: expect.arrayContaining(["GPTBot", "ClaudeBot", "PerplexityBot"]),
+          allow: "/",
+          disallow: "/api/",
+        },
+      ],
       sitemap: "https://cutler.com.ua/sitemap.xml",
     });
   });
