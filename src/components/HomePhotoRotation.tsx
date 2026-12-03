@@ -1,25 +1,15 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { SanityImage } from "@/components/SanityImage";
 import { use3dUpgrade } from "@/components/use3dUpgrade";
-import { parseOrder, shuffledOrder } from "@/lib/hero-photos";
 
 type Photo = { image: { asset?: { _ref: string } | null }; alt: string; focus?: string };
 
 const SHOW_MS = 5000;
 
 export function HomePhotoRotation({ photos, className }: { photos: Photo[]; className?: string }) {
-  const root = useRef<HTMLDivElement>(null);
-  const [order, setOrder] = useState<number[]>(() => photos.map((_, index) => index));
   const [step, setStep] = useState(0);
-
-  useLayoutEffect(() => {
-    setOrder(
-      parseOrder(root.current?.dataset.order, photos.length) ?? shuffledOrder(photos.length),
-    );
-    setStep(0);
-  }, [photos.length]);
 
   useEffect(() => {
     if (photos.length < 2) return;
@@ -29,7 +19,7 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
     return () => window.clearInterval(timer);
   }, [photos.length]);
 
-  const current = order[step] ?? 0;
+  const current = step;
   const upgrade = use3dUpgrade(
     () => import("@/components/HeroPhotoCanvas").then((module) => module.HeroPhotoCanvas),
     photos.length > 1,
@@ -37,11 +27,9 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
 
   return (
     <div
-      ref={root}
       data-hero-photo="photos"
       data-current={current}
       data-photo-3d={upgrade.state}
-      suppressHydrationWarning
       className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}
     >
       {photos.map((photo, index) => (
@@ -56,8 +44,8 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
             alt={photo.alt}
             width={1200}
             sizes="(min-width: 640px) 22vw, 100vw"
-            priority
-            fetchPriority="high"
+            priority={index === 0}
+            fetchPriority={index === 0 ? "high" : "low"}
             quality={60}
             objectPosition={photo.focus}
             className="h-full w-full object-cover"

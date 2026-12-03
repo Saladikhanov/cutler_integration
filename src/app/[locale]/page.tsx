@@ -13,7 +13,6 @@ import { PhotoPlaceholder } from "@/components/PhotoPlaceholder";
 import { ServiceList } from "@/components/ServiceList";
 import type { Locale } from "@/i18n/routing";
 import { heroLogoInitScript } from "@/lib/hero-logo";
-import { heroPhotosInitScript } from "@/lib/hero-photos";
 import { focusPosition } from "@/lib/sanity/image";
 import { pickLocale } from "@/lib/sanity/localize";
 import { StructuredData } from "@/components/StructuredData";
@@ -65,7 +64,6 @@ export default async function Home() {
           {hasPhotos ? (
             <>
               <HomePhotoRotation photos={photos.slice(0, 4)} className={frame} />
-              <FirstLoadScript code={heroPhotosInitScript} />
               <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[1] sm:hidden" />
             </>
           ) : (
