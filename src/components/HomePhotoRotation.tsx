@@ -57,6 +57,7 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
             width={1200}
             sizes="(min-width: 640px) 22vw, 100vw"
             priority
+            fetchPriority="high"
             objectPosition={photo.focus}
             className="h-full w-full object-cover"
           />
