@@ -67,7 +67,7 @@ Rules: every field is optional except `easyweekBranchId`, `bookingFallbackUrl` a
 | Field | Type | Rules |
 |---|---|---|
 | seoDefaults | {title, description} per language | fallback metadata |
-| shareImage | image | default Open Graph image |
+| shareImage | image | default Open Graph image; when empty the site uses the logo card in the repository (decision 2026-12-03) |
 
 ## Derived and runtime entities (not stored)
 

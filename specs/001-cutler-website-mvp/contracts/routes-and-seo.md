@@ -26,6 +26,8 @@ Slugs are Latin and identical across languages, so the equivalent page is the sa
 
 - `<html lang>` is `uk` or `en`.
 - `title`, `description`, Open Graph (`og:title`, `og:description`, `og:locale`, `og:image`, `og:url`), Twitter card.
+- `og:image` is the Studio's `shareImage` when the owner has uploaded one, otherwise the logo card in the repository (1200 by 630 PNG, no photography; decisions 2026-12-03). The same image serves both languages, at a full address on the site address, with `og:image:alt` in the page's language. `twitter:card` is `summary_large_image`.
+- `description` comes from the Studio's `seoDefaults` for the page's language; it is omitted when absent, never invented.
 - `alternates.canonical`: the page's own absolute URL.
 - `alternates.languages`: `uk`, `en`, and `x-default` (the Ukrainian page).
 - Barber pages use the barber's name and short description in the matching language.

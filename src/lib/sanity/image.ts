@@ -7,6 +7,18 @@ export function imageUrl(source: SanityImageSource, width: number): string {
   return builder.image(source).width(width).auto("format").fit("max").url();
 }
 
+export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+export function shareImageUrl(source: SanityImageSource): string {
+  return builder
+    .image(source)
+    .width(SHARE_IMAGE_SIZE.width)
+    .height(SHARE_IMAGE_SIZE.height)
+    .fit("crop")
+    .format("jpg")
+    .url();
+}
+
 export type Hotspot = { x?: number | null; y?: number | null } | null | undefined;
 
 export function focusPosition(

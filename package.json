@@ -20,6 +20,7 @@
     "lhci": "lhci autorun",
     "check:map": "node scripts/check-map-budget.mjs",
     "icons": "node scripts/make-icons.mjs",
+    "share-image": "node scripts/make-share-image.mjs",
     "check:easyweek": "node scripts/check-easyweek.mjs",
     "sync:reviews": "node scripts/sync-reviews.mjs"
   },

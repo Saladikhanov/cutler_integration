@@ -13,6 +13,7 @@ import { Header } from "@/components/Header";
 import { ThemeScript } from "@/components/ThemeScript";
 import { getShopDetails } from "@/lib/sanity/queries";
 import { routing } from "@/i18n/routing";
+import { getSiteUrl } from "@/lib/seo/site";
 import "../globals.css";
 
 const robotoCondensed = Roboto_Condensed({
@@ -38,6 +39,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: "CUTLER",
 };
 

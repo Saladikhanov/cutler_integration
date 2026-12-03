@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/Container";
+import { sitePageMetadata } from "@/lib/seo/page-metadata";
 
 type Section = { title: string; body: string[] };
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Privacy");
-  return { title: `${t("title")} | CUTLER` };
+  return sitePageMetadata({ rest: ["privacy"], title: `${t("title")} | CUTLER` });
 }
 
 export default async function PrivacyPage() {

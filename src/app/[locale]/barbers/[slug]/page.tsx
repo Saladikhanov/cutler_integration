@@ -12,6 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { firstName, isBarberComplete, withExperienceYears } from "@/lib/sanity/barber-content";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getBarber, getBarbers } from "@/lib/sanity/queries";
+import { sitePageMetadata } from "@/lib/seo/page-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,13 +25,25 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const [barber, locale] = await Promise.all([getBarber(slug), getLocale() as Promise<Locale>]);
+  const [barber, locale, t] = await Promise.all([
+    getBarber(slug),
+    getLocale() as Promise<Locale>,
+    getTranslations("Barbers"),
+  ]);
   if (!barber) return {};
   const name = pickLocale(barber.name, locale);
-  return {
-    title: name ? `${name} | CUTLER` : undefined,
-    robots: isBarberComplete(barber) ? undefined : { index: false, follow: false },
-  };
+  const title = name ? `${name} | CUTLER` : undefined;
+  const description = withExperienceYears(
+    pickLocale(barber.shortDescription, locale),
+    barber.experienceYears,
+    (n) => t("years", { n }),
+  );
+  if (!isBarberComplete(barber)) return { title, robots: { index: false, follow: false } };
+  return sitePageMetadata({
+    rest: ["barbers", slug],
+    title,
+    description: description?.includes("{years}") ? undefined : description,
+  });
 }
 
 async function BarberContent({ params }: Props) {
