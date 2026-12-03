@@ -36,7 +36,7 @@ export function BarberCard({
             alt={photoAlt}
             width={900}
             priority={priority}
-            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 90vw"
+            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 80vw"
             className={`aspect-4/5 w-full object-cover sm:aspect-square${barber.bookable ? "" : " grayscale"}`}
           />
         ) : (

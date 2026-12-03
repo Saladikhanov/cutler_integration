@@ -17,14 +17,14 @@ import { getSiteUrl } from "@/lib/seo/site";
 import "../globals.css";
 
 const robotoCondensed = Roboto_Condensed({
-  subsets: ["cyrillic", "cyrillic-ext", "latin"],
+  subsets: ["cyrillic", "latin"],
   weight: ["700", "800", "900"],
   variable: "--font-roboto-condensed",
   display: "swap",
 });
 
 const onest = Onest({
-  subsets: ["cyrillic", "cyrillic-ext", "latin"],
+  subsets: ["cyrillic", "latin"],
   weight: ["400", "600"],
   variable: "--font-onest",
   display: "swap",
@@ -59,7 +59,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://booking.easyweek.com.ua" />
         <ThemeScript />
       </head>
       <body
