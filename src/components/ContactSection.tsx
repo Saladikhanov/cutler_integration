@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatPhone, phoneHref } from "@/lib/format";
 import { groupHours } from "@/lib/hours";
 import { getDestination } from "@/lib/maps/destination";
+import { getParkingPlaces } from "@/lib/maps/parking";
 import { isWithinMapData } from "@/lib/maps/style";
 import { pickLocale } from "@/lib/sanity/localize";
 import { getShopDetails } from "@/lib/sanity/queries";
@@ -45,26 +46,8 @@ export async function ContactSection() {
     destination?.kind === "coords" && isWithinMapData(destination.lat, destination.lng)
       ? destination
       : null;
-  const parking = (shop.parkingSpots ?? []).flatMap((spot) =>
-    typeof spot.lat === "number" &&
-    typeof spot.lng === "number" &&
-    isWithinMapData(spot.lat, spot.lng)
-      ? [
-          {
-            id: spot._key,
-            lat: spot.lat,
-            lng: spot.lng,
-            spots: spot.spots ?? null,
-            label:
-              [
-                pickLocale(spot.name, locale),
-                spot.spots ? t("map.parkingSpots", { count: spot.spots }) : null,
-              ]
-                .filter(Boolean)
-                .join(", ") || null,
-          },
-        ]
-      : [],
+  const parking = getParkingPlaces(shop.parkingSpots, locale, (count) =>
+    t("map.parkingSpots", { count }),
   );
   const hasLocation = address || destination || shop.mapUrl || shop.googleMapsListingUrl;
   const hasReach = tel || social.length > 0;

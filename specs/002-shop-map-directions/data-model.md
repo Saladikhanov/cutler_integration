@@ -2,7 +2,17 @@
 
 **Date**: 2026-12-02 | **Spec**: [spec.md](spec.md) | **Research**: [research.md](research.md)
 
-No new content type and no new field is added. The feature reads what the shop details already hold.
+The first delivery added no content type and no field: it reads what the shop details already hold. **Update 2026-12-07**: one field is added, `parkingSpots`, described below.
+
+## Parking places (added 2026-12-07)
+
+`parkingSpots` is an array in the shop details, each item of type `parkingPlace`:
+
+| Field | Rules |
+|---|---|
+| `name` | Optional, localized (both languages or neither). |
+| `spots` | Optional whole number, at least 1: how many cars fit. Shown on the marker and in the legend. |
+| `lat`, `lng` | Required, within -90 to 90 and -180 to 180. The site shows the place only when it lies within the map data. |
 
 ## Shop location (read from the existing shop details)
 

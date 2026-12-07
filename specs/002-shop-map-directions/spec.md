@@ -104,10 +104,13 @@ The map is an extra. It must not slow the home page, move content around, set tr
 - **FR-016**: The section MUST reflow without horizontal scrolling at 320 px wide, with touch targets of comfortable size.
 - **FR-017**: No new paid service, no change to a business-owned account and no deployment MAY be introduced by this feature without the owner's approval.
 - **FR-018**: A "Get directions" action MUST also be in the site header on every public page, offering the same three choices as the location section, MUST be hidden under the same condition as FR-010, MUST fit the header on a 320 px wide phone, and its choices MUST close on Escape, on a tap outside and after a choice, while still opening and closing without scripts.
+- **FR-019** *(added 2026-12-07)*: The map's shop marker MUST sit on the shop's entrance, so a visitor can see which door to use; the "Get directions" links lead to the same point. The owner sets the point in the shop details.
+- **FR-020** *(added 2026-12-07)*: The shop details MUST hold a list of parking places, each with a position, an optional name in both languages and a number of spots, managed by the owner with no code change. The map MUST draw each place inside the map area as a "P" marker that has a text alternative, drawn beneath the entrance marker where they overlap, with a legend line under the map. A place outside the map area, or without a full position, MUST NOT be shown. With no places there is no parking marker and no legend entry. Nothing MUST be invented: no place exists until the owner enters it.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Shop location**: the shop's confirmed coordinates and its address, both in the shop details the owner already manages; the address is per language, the coordinates are one value.
+- **Parking place**: a position, an optional name (per language) and a number of spots, in the shop details.
 - **Navigation app choice**: one of Google Maps, Apple Maps or Waze, each with a visitor-facing name and a way of opening directions to the shop's location.
 
 ## Success Criteria *(mandatory)*
@@ -142,5 +145,5 @@ The map is an extra. It must not slow the home page, move content around, set tr
 ## Open Questions
 
 1. **Map data source, ownership and cost.** Which free or owner-approved source supplies the map, and who owns any account it needs? Until answered, nothing is chosen and no account is created (FR-012, FR-017).
-2. **Confirmed coordinates.** A pair is published (checked 2026-12-02) but it is not confirmed: it matches the view centre of the owner's own map link, not the shop's pin, which lies about 190 m to the east. The owner must confirm the exact point. Until then it must not be treated as final, and the map is hidden if the pair is removed (FR-010).
+2. **Confirmed coordinates.** *(Update 2026-12-07: the point is now the entrance, `48.46614203598663, 35.05624438221666`, set in the Studio with the owner's approval; one parking place of 3 spots was added the same day. The owner is still to confirm both on site.)* A pair was published (checked 2026-12-02) but it is not confirmed: it matches the view centre of the owner's own map link, not the shop's pin, which lies about 190 m to the east. The owner must confirm the exact point. Until then it must not be treated as final, and the map is hidden if the pair is removed (FR-010).
 3. **Interface copy.** The exact Ukrainian and English wording of the directions action, its three choices, and the map's labels is to be proposed in the plan and approved by the owner (spec 001 FR-010).
