@@ -4,10 +4,12 @@ import { ContactLink } from "@/components/ContactLink";
 import { ShopMap } from "@/components/ShopMap";
 import { VisuallyHidden } from "@/components/VisuallyHidden";
 import type { Locale } from "@/i18n/routing";
+import type { ParkingSpot } from "@/lib/maps/labels";
 
 type Props = {
   lat: number;
   lng: number;
+  parking: ParkingSpot[];
   locale: Locale;
   mapUrl?: string | null;
   className?: string;
@@ -15,8 +17,9 @@ type Props = {
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-export async function ShopMapPanel({ lat, lng, locale, mapUrl, className = "" }: Props) {
+export async function ShopMapPanel({ lat, lng, parking, locale, mapUrl, className = "" }: Props) {
   const t = await getTranslations("Contact");
+  const spotTotal = parking.reduce((sum, place) => sum + (place.spots ?? 0), 0);
   return (
     <div className={`min-w-0 ${className}`.trim()}>
       <div
@@ -27,10 +30,12 @@ export async function ShopMapPanel({ lat, lng, locale, mapUrl, className = "" }:
         <ShopMap
           lat={lat}
           lng={lng}
+          parking={parking}
           locale={locale}
           labels={{
             region: t("map.region"),
             marker: t("map.marker"),
+            parking: t("map.parking"),
             zoomIn: t("map.zoomIn"),
             zoomOut: t("map.zoomOut"),
             hintTouch: t("map.hintTouch"),
@@ -53,7 +58,15 @@ export async function ShopMapPanel({ lat, lng, locale, mapUrl, className = "" }:
           )}
         </ShopMap>
       </div>
-      <p className="mt-2 text-small text-muted">
+      <p className="mt-2 flex flex-wrap gap-x-4 text-small text-muted">
+        <span>{t("map.legendEntrance")}</span>
+        {parking.length > 0 && (
+          <span>
+            {spotTotal > 0
+              ? t("map.legendParkingCount", { count: spotTotal })
+              : t("map.legendParking")}
+          </span>
+        )}
         <a
           href="https://www.openstreetmap.org/copyright"
           {...external}

@@ -4,7 +4,7 @@ import maplibregl, { type Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { PMTiles, Protocol } from "pmtiles";
 import { useEffect, useRef, useState } from "react";
-import type { MapLabels } from "@/lib/maps/labels";
+import type { MapLabels, ParkingSpot } from "@/lib/maps/labels";
 import {
   buildMapStyle,
   MAP_BOUNDS,
@@ -16,6 +16,7 @@ import {
 type Props = {
   lat: number;
   lng: number;
+  parking: ParkingSpot[];
   locale: MapLanguage;
   labels: MapLabels;
   onReady: () => void;
@@ -45,7 +46,7 @@ function currentTheme(): MapTheme {
 const zoomButton =
   "inline-flex size-11 items-center justify-center bg-bg text-ink transition-colors duration-150 hover:bg-ink hover:text-bg active:bg-ink active:text-bg motion-reduce:transition-none";
 
-export function ShopMapCanvas({ lat, lng, locale, labels, onReady, onFail }: Props) {
+export function ShopMapCanvas({ lat, lng, parking, locale, labels, onReady, onFail }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -103,12 +104,29 @@ export function ShopMapCanvas({ lat, lng, locale, labels, onReady, onFail }: Pro
       const marker = document.createElement("div");
       marker.setAttribute("role", "img");
       marker.setAttribute("aria-label", latest.current.labels.marker);
-      marker.style.cssText = "position:relative;width:32px;height:32px;background:var(--accent)";
+      marker.style.cssText =
+        "position:relative;z-index:2;width:32px;height:32px;background:var(--accent)";
       const letter = document.createElement("div");
       const mask = "url(/brand/logo-c.svg) center / contain no-repeat";
       letter.style.cssText = `position:absolute;inset:16% 27.6%;background:var(--on-accent);mask:${mask};-webkit-mask:${mask}`;
       marker.append(letter);
       new maplibregl.Marker({ element: marker, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+
+      for (const spot of parking) {
+        const pin = document.createElement("div");
+        pin.setAttribute("role", "img");
+        const name = spot.label
+          ? `${latest.current.labels.parking}: ${spot.label}`
+          : latest.current.labels.parking;
+        pin.setAttribute("aria-label", name);
+        pin.title = name;
+        pin.textContent = "P";
+        pin.style.cssText =
+          "z-index:1;display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--ink);color:var(--bg);font:700 15px/1 system-ui,sans-serif";
+        new maplibregl.Marker({ element: pin, anchor: "center" })
+          .setLngLat([spot.lng, spot.lat])
+          .addTo(map);
+      }
 
       const giveUp = window.setTimeout(() => {
         if (!loaded && !cancelled) latest.current.onFail();
@@ -146,7 +164,7 @@ export function ShopMapCanvas({ lat, lng, locale, labels, onReady, onFail }: Pro
       cancelled = true;
       cleanup?.();
     };
-  }, [lat, lng, locale]);
+  }, [lat, lng, parking, locale]);
 
   return (
     <div className="absolute inset-0">
