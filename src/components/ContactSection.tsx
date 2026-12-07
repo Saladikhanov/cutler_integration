@@ -45,6 +45,27 @@ export async function ContactSection() {
     destination?.kind === "coords" && isWithinMapData(destination.lat, destination.lng)
       ? destination
       : null;
+  const parking = (shop.parkingSpots ?? []).flatMap((spot) =>
+    typeof spot.lat === "number" &&
+    typeof spot.lng === "number" &&
+    isWithinMapData(spot.lat, spot.lng)
+      ? [
+          {
+            id: spot._key,
+            lat: spot.lat,
+            lng: spot.lng,
+            spots: spot.spots ?? null,
+            label:
+              [
+                pickLocale(spot.name, locale),
+                spot.spots ? t("map.parkingSpots", { count: spot.spots }) : null,
+              ]
+                .filter(Boolean)
+                .join(", ") || null,
+          },
+        ]
+      : [],
+  );
   const hasLocation = address || destination || shop.mapUrl || shop.googleMapsListingUrl;
   const hasReach = tel || social.length > 0;
   if (!hasLocation && !hours && !hasReach) return null;
@@ -166,6 +187,7 @@ export async function ContactSection() {
                   className="md:col-span-3"
                   lat={point.lat}
                   lng={point.lng}
+                  parking={parking}
                   locale={locale}
                   mapUrl={shop.mapUrl}
                 />

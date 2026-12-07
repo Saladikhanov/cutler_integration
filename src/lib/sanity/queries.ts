@@ -52,6 +52,15 @@ export type ShopDetails = {
   hoursNote?: LocalizedField;
   social?: { network: string; url: string }[] | null;
   geo?: { lat?: number | null; lng?: number | null } | null;
+  parkingSpots?:
+    | {
+        _key: string;
+        name?: LocalizedField;
+        spots?: number | null;
+        lat?: number | null;
+        lng?: number | null;
+      }[]
+    | null;
   easyweekBranchId: string;
   bookingFallbackUrl: string;
 };

@@ -92,7 +92,12 @@
     },
     "map": {
       "region": "Map: where CUTLER is",
-      "marker": "CUTLER",
+      "marker": "CUTLER: entrance",
+      "parking": "Parking",
+      "legendEntrance": "C: Entrance",
+      "legendParking": "P: Parking",
+      "legendParkingCount": "P: Parking, {count, plural, one {# spot} other {# spots}}",
+      "parkingSpots": "{count, plural, one {# spot} other {# spots}}",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
       "hintTouch": "Use two fingers to move the map",

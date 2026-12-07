@@ -137,7 +137,7 @@ export const shopDetails = defineType({
       title: "Map position",
       type: "object",
       description:
-        "Optional. The shop's own door: it places the marker on the website map and is the destination of the Get directions links, and search engines read it too. Use the place pin, not the centre of a map view (those can differ by hundreds of metres). Fill in both numbers or neither.",
+        "Optional. The shop's entrance (the door visitors walk through, not the building's centre): it places the marker on the website map and is the destination of the Get directions links, and search engines read it too. Use the place pin, not the centre of a map view (those can differ by hundreds of metres). Fill in both numbers or neither.",
       validation: (rule) =>
         rule.custom((value) => (isValidGeoPair(value?.lat, value?.lng) ? true : geoPairMessage)),
       fields: [
@@ -152,6 +152,53 @@ export const shopDetails = defineType({
           title: "Longitude",
           type: "number",
           validation: (rule) => rule.min(-180).max(180),
+        }),
+      ],
+    }),
+    defineField({
+      name: "parkingSpots",
+      title: "Parking places",
+      type: "array",
+      description:
+        "Each place gets a P pin on the website map, with its number of spots. Add more places or raise the number here at any time; places outside the map area are not shown.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "parkingPlace",
+          fields: [
+            localizedStringField({
+              name: "name",
+              title: "Name",
+              description: 'Optional, for example "Free parking behind the building".',
+            }),
+            defineField({
+              name: "spots",
+              title: "Number of spots",
+              type: "number",
+              description:
+                "How many cars fit here. Shown on the map; raise it when more are added.",
+              validation: (rule) => rule.integer().min(1),
+            }),
+            defineField({
+              name: "lat",
+              title: "Latitude",
+              type: "number",
+              validation: (rule) => rule.required().min(-90).max(90),
+            }),
+            defineField({
+              name: "lng",
+              title: "Longitude",
+              type: "number",
+              validation: (rule) => rule.required().min(-180).max(180),
+            }),
+          ],
+          preview: {
+            select: { name: "name.uk", spots: "spots", lat: "lat", lng: "lng" },
+            prepare: ({ name, spots, lat, lng }) => ({
+              title: name || "Parking place",
+              subtitle: `${spots ?? "?"} spots · ${lat ?? "?"}, ${lng ?? "?"}`,
+            }),
+          },
         }),
       ],
     }),

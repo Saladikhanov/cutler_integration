@@ -92,7 +92,12 @@
     },
     "map": {
       "region": "Мапа: де знаходиться CUTLER",
-      "marker": "CUTLER",
+      "marker": "CUTLER: вхід",
+      "parking": "Парковка",
+      "legendEntrance": "C: Вхід",
+      "legendParking": "P: Парковка",
+      "legendParkingCount": "P: Парковка, {count, plural, one {# місце} few {# місця} many {# місць} other {# місця}}",
+      "parkingSpots": "{count, plural, one {# місце} few {# місця} many {# місць} other {# місця}}",
       "zoomIn": "Збільшити",
       "zoomOut": "Зменшити",
       "hintTouch": "Щоб рухати мапу, використовуйте два пальці",

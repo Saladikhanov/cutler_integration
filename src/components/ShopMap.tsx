@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { buttonClasses } from "@/components/Button";
-import type { MapLabels } from "@/lib/maps/labels";
+import type { MapLabels, ParkingSpot } from "@/lib/maps/labels";
 import type { MapLanguage } from "@/lib/maps/style";
 
 type Props = {
   lat: number;
   lng: number;
+  parking: ParkingSpot[];
   locale: MapLanguage;
   labels: MapLabels;
   children: ReactNode;
@@ -22,7 +23,7 @@ function savesData(): boolean {
   return connection?.saveData === true;
 }
 
-export function ShopMap({ lat, lng, locale, labels, children }: Props) {
+export function ShopMap({ lat, lng, parking, locale, labels, children }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<State>("idle");
   const [Canvas, setCanvas] = useState<ComponentType<CanvasProps> | null>(null);
@@ -75,6 +76,7 @@ export function ShopMap({ lat, lng, locale, labels, children }: Props) {
           <Canvas
             lat={lat}
             lng={lng}
+            parking={parking}
             locale={locale}
             labels={labels}
             onReady={() => setState("ready")}
