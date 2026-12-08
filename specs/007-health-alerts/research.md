@@ -16,7 +16,7 @@ No `NEEDS CLARIFICATION` items remained in the plan. These are the decisions tha
 
 ## 3. Sending without slowing a page
 
-- **Decision**: Telegram Bot API `sendMessage` over built-in `fetch`, `AbortSignal.timeout(3000)`, all errors caught. Await it only inside `onRequestError` (error path, documented as awaited), use `after()` in the route handler, start-and-forget inside the `'use cache'` read wrapper.
+- **Decision**: Telegram Bot API `sendMessage` over built-in `fetch`, `AbortSignal.timeout(3000)`, all errors caught. Start the send without awaiting it inside `onRequestError` (awaiting it made the first failing response wait the full 3 s when Telegram hung, measured 2026-12-08), use `after()` in the route handler, start-and-forget inside the `'use cache'` read wrapper.
 - **Rationale**: no dependency; a slow Telegram costs at most 3 s on an already failed request. `after` is documented for route handlers and server components; it is not used inside cached functions, so there the send is fire-and-forget and best effort.
 - **Alternatives**: a queue or background function (new service, rejected); `@vercel/functions` `waitUntil` (new dependency, not needed).
 - **Token safety**: the Bot API puts the token in the URL path, so the sender never logs or rethrows the URL, and logs only a constant text with a status code or error name. A unit test fails if any log argument contains the token.
