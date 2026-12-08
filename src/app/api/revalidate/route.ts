@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
 import { parseBody } from "next-sanity/webhook";
+import { reportProblem } from "@/lib/health/report";
 import { tagsForDocument } from "@/lib/sanity/revalidate-tags";
 
 type Body = { _type?: string; slug?: string | null };
@@ -24,7 +25,12 @@ export async function POST(request: NextRequest) {
   const tags = tagsForDocument(body);
   if (tags.length === 0) return Response.json({ revalidated: false });
 
-  for (const tag of tags) revalidateTag(tag, { expire: 0 });
+  try {
+    for (const tag of tags) revalidateTag(tag, { expire: 0 });
+  } catch {
+    after(() => reportProblem("webhook-failed", "/api/revalidate"));
+    return Response.json({ message: "Revalidation failed" }, { status: 500 });
+  }
   return Response.json({ revalidated: true, tags });
 }
 
