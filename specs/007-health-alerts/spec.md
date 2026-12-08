@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-08
 
-**Status**: Draft
+**Status**: Implemented (job-failure alerts not exercised on GitHub, owner handover deferred to 2027-12-08)
 
 **Input**: User description: "Private health alerts for CUTLER, sent to a separate Telegram bot owned by the developer and transferable to the business owner. No database, no admin area, no personal data in messages (constitution VI). Alert when: an unexpected server error happens in a page or route (onRequestError), the Sanity webhook /api/revalidate fails after the signature check, a Sanity content fetch fails, or the daily EasyWeek check or weekly reviews sync workflow fails. Group repeated errors so one problem sends one alert per 15 minutes per instance. Ignore bot probes for missing files. Environment variables HEALTH_TELEGRAM_BOT_TOKEN and HEALTH_TELEGRAM_CHAT_ID, listed in .env.example with descriptions only. A message never throws or slows a page, and the bot token is never logged."
 
@@ -151,3 +151,5 @@ The developer can move the alerts to the business owner by changing which chat r
 - Alert language is chosen in the plan; the default is English with plain technical terms.
 - The existing EasyWeek check (twice a day) and monthly reviews sync workflows keep their current schedule and behavior; only a failure notice is added.
 - Alerts are skipped during the production build; a failed build already stops the deploy and shows in the hosting log.
+- A CMS read failure that also breaks a page sends two alerts (one of each kind); measured on 2026-12-08 as exactly two, and accepted.
+- The bot and chat stay with the developer for the first year after launch (until 2027-12-08), to monitor support. Handing them to the owner is a later step that follows `docs/health-alerts.md`; the bot is not a business-owned account.
