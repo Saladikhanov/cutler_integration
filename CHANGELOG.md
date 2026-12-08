@@ -1,5 +1,51 @@
 # Changelog
 
+## [0.7.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.6.0...cutler-v0.7.0) (2026-12-08)
+
+
+### Features
+
+* **health:** private Telegram health alerts ([aea1c48](https://github.com/Saladikhanov/cutler_integration/commit/aea1c48a1535e5514811e2bc39bdacd8947046f6))
+* **health:** send grouped Telegram alerts for server, webhook and CMS read errors ([1da07e9](https://github.com/Saladikhanov/cutler_integration/commit/1da07e96ba977dcae854d176c2ac419bfdb21055))
+* **hero:** black sides on the 3D wordmark ([5eb0389](https://github.com/Saladikhanov/cutler_integration/commit/5eb0389d39b388dab19bf6c83b0baa16627e16f2))
+* **hero:** black sides on the 3D wordmark ([48a9870](https://github.com/Saladikhanov/cutler_integration/commit/48a9870d080806f7793e86a4c2ab762e02ce6ac0))
+* **map:** add a parking pin with its spot count, controlled from Sanity ([83ab2f7](https://github.com/Saladikhanov/cutler_integration/commit/83ab2f7a93ce8d16776e4c3b0b14f0c3cf01383c))
+* **map:** add a parking pin with its spot count, controlled from Sanity ([c54a57e](https://github.com/Saladikhanov/cutler_integration/commit/c54a57e3060c2475335498fc879f8a821e6f72de))
+* **seo:** barber pages without JS, Person data, llms.txt, AI crawler rules ([701cb28](https://github.com/Saladikhanov/cutler_integration/commit/701cb283cebd36ae359b6628829d938d73fedd5f))
+* **seo:** canonical, hreflang, sitemap and robots on the site address ([dc84258](https://github.com/Saladikhanov/cutler_integration/commit/dc842585fa3b5676efdabd5450cf58ce083209d8))
+* **seo:** production domain setup, sharing tags and business structured data ([363dc25](https://github.com/Saladikhanov/cutler_integration/commit/363dc25400707b8853e2ac13c8ab1c69de4dbc3d))
+* **seo:** render barber pages without JS, add Person data, llms.txt and AI crawler rules ([9896a93](https://github.com/Saladikhanov/cutler_integration/commit/9896a93ce8213811ed4a503186b49998ee6de372))
+* **seo:** sharing tags, logo share card and business structured data ([b60ce27](https://github.com/Saladikhanov/cutler_integration/commit/b60ce27ab01f18116f81f0fab764a096413c397a))
+
+
+### Bug Fixes
+
+* **health:** start the alert send without waiting for it in onRequestError ([e51a098](https://github.com/Saladikhanov/cutler_integration/commit/e51a098cc830352a755c351638a57ba96de368b1))
+* **hero:** start the 3D upgrade 1 s after load ([9486d6d](https://github.com/Saladikhanov/cutler_integration/commit/9486d6d321eb594eb144bbca017cb40f83a5a0a1))
+* **hero:** start the 3D upgrade on mouse move and after 4 s ([1dfbf3b](https://github.com/Saladikhanov/cutler_integration/commit/1dfbf3b2b24dad33aa3d36786590615cb2dbf2c2))
+* **hero:** start the 3D upgrade sooner ([c68835d](https://github.com/Saladikhanov/cutler_integration/commit/c68835d19315ca2c9e2801dd25996b0130168313))
+* **hero:** use path.toShapes() instead of the deprecated SVGLoader.createShapes ([c1f1b84](https://github.com/Saladikhanov/cutler_integration/commit/c1f1b8467a699c78ef8add9e57692e766b10ce2b))
+
+
+### Performance Improvements
+
+* **booking:** load the EasyWeek widget on first interaction ([3c8548c](https://github.com/Saladikhanov/cutler_integration/commit/3c8548c2afb4e3c2a5636eea2dd91d6d7b2c84c0))
+* **booking:** load the EasyWeek widget on first interaction, fix language link name ([40e8680](https://github.com/Saladikhanov/cutler_integration/commit/40e86802f7997d1c01ac6248caa845c7c70074c5))
+* drop cyrillic-ext fonts, unused easyweek preconnect and oversize team photo sizes ([4a706b1](https://github.com/Saladikhanov/cutler_integration/commit/4a706b157ca083f07b6a13be7d644fffb894fd82))
+* **hero:** defer the three.js 3D upgrade ([e1e2d4a](https://github.com/Saladikhanov/cutler_integration/commit/e1e2d4a2c9f4c8ad842f860f7380ec922726d351))
+* **hero:** drop body font preload and lower hero image quality to 60 ([e899c46](https://github.com/Saladikhanov/cutler_integration/commit/e899c469b99e08cefd15af707a5e804511284fce))
+* **hero:** fixed first photo, one preload ([bd9d7cf](https://github.com/Saladikhanov/cutler_integration/commit/bd9d7cfcddfddef236fabc747f1fe02dba19dd88))
+* **hero:** lighter preloads for simulated LCP ([7e60700](https://github.com/Saladikhanov/cutler_integration/commit/7e60700f84cb55c68172de35f657ffa1733a4e15))
+* **hero:** load the shown home photo eagerly at high priority ([726ad1d](https://github.com/Saladikhanov/cutler_integration/commit/726ad1df299b9aba4cbea41a36b474dbae7baa95))
+* **hero:** make every home hero photo discoverable and high priority ([9abc4bb](https://github.com/Saladikhanov/cutler_integration/commit/9abc4bbbafba016cdd9a8054e130aa62f35cf2e1))
+* **hero:** make every home hero photo discoverable and high priority ([6d76984](https://github.com/Saladikhanov/cutler_integration/commit/6d769846ad93578e365cd625c32f38ea910098de))
+* **hero:** preload hero photos at high priority ([3272f9f](https://github.com/Saladikhanov/cutler_integration/commit/3272f9fc3cc14b4a671ce960e705d49027b297c5))
+* **hero:** preload hero photos at high priority and drop the below-fold card preload ([7fa7ecd](https://github.com/Saladikhanov/cutler_integration/commit/7fa7ecd3c81e5a82cfb5baa3d2ce314da1bee593))
+* **hero:** prioritise the home photo that is shown first ([d1038bd](https://github.com/Saladikhanov/cutler_integration/commit/d1038bd8baa00f6fcdefa9b02b53307a0e3bbb8a))
+* **hero:** start on the first photo and preload only it ([c920cb3](https://github.com/Saladikhanov/cutler_integration/commit/c920cb3e0f6dcbcd8c75adf9e3ddb593a48d75b3))
+* **hero:** start the 3D upgrade on first interaction or after 10 s ([215d0e2](https://github.com/Saladikhanov/cutler_integration/commit/215d0e24e58c62e8e25b7549642315568772848d))
+* trim font preloads, unused preconnect, team photo sizes ([a4c7f38](https://github.com/Saladikhanov/cutler_integration/commit/a4c7f38569d496567ecb1c7e8600f795476e2bbf))
+
 ## [0.6.0](https://github.com/Saladikhanov/cutler_integration/compare/cutler-v0.5.0...cutler-v0.6.0) (2026-12-02)
 
 
