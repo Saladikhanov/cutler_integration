@@ -25,8 +25,8 @@ Exit code 0 means no problems (notes are fine); 1 means at least one problem; 2 
 - It never calls EasyWeek's data endpoints directly. Those answer only to EasyWeek's own pages ("Unauthenticated"),
   and getting around that is not acceptable.
 - It identifies itself (`cutler-site-check`, and `ref=site-check` in the widget address), runs about 12 page loads,
-  and runs once a day. Before leaving it on a schedule, the owner (who holds the EasyWeek account) should be fine
-  with an automated daily visit; disabling the workflow stops it at once.
+  and runs twice a day, every day including weekends. Before leaving it on a schedule, the owner (who holds the EasyWeek
+  account) should be fine with an automated visit twice a day; disabling the workflow stops it at once.
 
 ## When to run it
 
@@ -52,7 +52,7 @@ emails the repository owner; the report is in the run's summary.
 
 Every barber has a card and a page with their bio, always. What changes is whether they can be booked:
 
-- **Bookable:** they have an EasyWeek id in the Studio, and the daily check has not marked them as not bookable.
+- **Bookable:** they have an EasyWeek id in the Studio, and the twice-daily check has not marked them as not bookable.
   They get a Book button, and a "Free from 3 Nov" line when EasyWeek showed their earliest free time at the last check
   (the day only; it can be several hours old).
 - **Not taking bookings now:** no id, or marked not bookable. Grey picture, a plain label instead of the button, and a
@@ -88,7 +88,7 @@ cache refresh as publishing a barber, so a change shows on the site within minut
 - A barber returning to work needs nothing from you: once EasyWeek lists them again, the next run marks them
   bookable.
 
-## Setting up the daily save (needs the owner)
+## Setting up the saved availability (needs the owner)
 
 1. In the owner's Sanity project (manage.sanity.io, API, Tokens), create a token named for this check with the
    **Editor** role. It can write documents, so treat it as a secret.

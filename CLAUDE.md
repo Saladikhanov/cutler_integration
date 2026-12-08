@@ -44,6 +44,7 @@ EasyWeek research and widget findings: `specs/001-cutler-website-mvp/research-ea
 - Barber language skills (for example English-speaking) are owner-confirmed content, kept in the CMS.
 - Never send personal data to analytics. Do not claim a visitor came from an AI assistant unless the data shows it.
 - Never commit secrets or `.env` files; keep `.env.example` with names and descriptions only.
+- Health alerts (`specs/007-health-alerts`, `docs/health-alerts.md`): a private Telegram bot sends operational alerts using `HEALTH_TELEGRAM_BOT_TOKEN` and `HEALTH_TELEGRAM_CHAT_ID`. Messages carry no personal data and the token is never logged. The bot stays with the developer until 2027-12-08.
 - Both locales are complete before a feature is done: real translations, localized metadata, canonical, hreflang.
 - No new dependency, service or abstraction without a stated need in the plan.
 - Do not deploy, change DNS, create paid services or touch business-owned accounts without owner approval.

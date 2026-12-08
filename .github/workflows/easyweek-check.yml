@@ -40,3 +40,10 @@ jobs:
 
       - name: Run the check
         run: npm run check:easyweek
+
+      - name: Notify on failure
+        if: failure()
+        env:
+          HEALTH_TELEGRAM_BOT_TOKEN: ${{ secrets.HEALTH_TELEGRAM_BOT_TOKEN }}
+          HEALTH_TELEGRAM_CHAT_ID: ${{ secrets.HEALTH_TELEGRAM_CHAT_ID }}
+        run: node scripts/notify-failure.mjs

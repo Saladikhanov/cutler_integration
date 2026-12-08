@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { yearsSince } from "@/lib/format";
+import { reportProblem } from "@/lib/health/report";
 import { sanityClient, isSanityConfigured } from "./client";
 import { TAGS } from "./tags";
 import type { LocalizedField } from "./localize";
@@ -94,7 +95,12 @@ async function fetchTagged<T>(
   fallback: T,
 ): Promise<T> {
   if (!isSanityConfigured) return fallback;
-  return (await sanityClient.fetch<T | null>(query, params)) ?? fallback;
+  try {
+    return (await sanityClient.fetch<T | null>(query, params)) ?? fallback;
+  } catch (error) {
+    void reportProblem("cms-read-failed", "sanity-read");
+    throw error;
+  }
 }
 
 export async function getServices(): Promise<Service[]> {
