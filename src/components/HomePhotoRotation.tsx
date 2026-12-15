@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { SanityImage } from "@/components/SanityImage";
-import { use3dUpgrade } from "@/components/use3dUpgrade";
 
 type Photo = { image: { asset?: { _ref: string } | null }; alt: string; focus?: string };
 
@@ -20,16 +19,10 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
   }, [photos.length]);
 
   const current = step;
-  const upgrade = use3dUpgrade(
-    () => import("@/components/HeroPhotoCanvas").then((module) => module.HeroPhotoCanvas),
-    photos.length > 1,
-  );
-
   return (
     <div
       data-hero-photo="photos"
       data-current={current}
-      data-photo-3d={upgrade.state}
       className={`overflow-hidden bg-surface ${className ?? ""}`.trim()}
     >
       {photos.map((photo, index) => (
@@ -52,7 +45,6 @@ export function HomePhotoRotation({ photos, className }: { photos: Photo[]; clas
           />
         </div>
       ))}
-      {upgrade.Canvas && <upgrade.Canvas onReady={upgrade.onReady} onFail={upgrade.onFail} />}
     </div>
   );
 }

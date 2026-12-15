@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { canUseWordmark3D, getConnection, readWordmarkSignals } from "@/lib/wordmark-3d";
+import { canUseWordmark3D, readWordmarkSignals } from "@/lib/wordmark-3d";
 
 export type Upgrade3dProps = {
   onReady: () => void;
@@ -75,21 +75,6 @@ export function use3dUpgrade(
       stopWaiting();
     };
   }, [enabled, failed]);
-
-  useEffect(() => {
-    if (state === "flat") return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = getConnection();
-    const check = () => {
-      if (!canUseWordmark3D(readWordmarkSignals())) setFailed(true);
-    };
-    motion.addEventListener("change", check);
-    connection?.addEventListener?.("change", check);
-    return () => {
-      motion.removeEventListener("change", check);
-      connection?.removeEventListener?.("change", check);
-    };
-  }, [state]);
 
   const active = enabled && !failed && Canvas !== null && state !== "flat";
   return {

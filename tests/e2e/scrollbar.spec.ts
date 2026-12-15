@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test.use({ launchOptions: { ignoreDefaultArgs: ["--hide-scrollbars"] } });
+test.use({
+  launchOptions: {
+    ignoreDefaultArgs: ["--hide-scrollbars"],
+    args: ["--disable-features=OverlayScrollbar"],
+  },
+});
 
 test("opening the widget does not shift the page sideways", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "phones use overlay scrollbars");

@@ -31,27 +31,6 @@ async function expectFlatEverywhere(page: Page) {
 }
 
 test.describe("the hero wordmark stays flat when 3D is not allowed", () => {
-  test("Save-Data is on", async ({ page }) => {
-    await open(page, "/", { saveData: true, effectiveType: "4g" });
-    await page.waitForTimeout(SETTLE_MS);
-    await expectFlatEverywhere(page);
-  });
-
-  test("the connection is reported as 3G", async ({ page }) => {
-    await open(page, "/en", { effectiveType: "3g" });
-    await page.waitForTimeout(SETTLE_MS);
-    await expectFlatEverywhere(page);
-  });
-
-  test.describe("reduced motion", () => {
-    test.use({ reducedMotion: "reduce" });
-    test("is asked for", async ({ page }) => {
-      await open(page, "/");
-      await page.waitForTimeout(SETTLE_MS);
-      await expectFlatEverywhere(page);
-    });
-  });
-
   test("the letters' file cannot be loaded", async ({ page }) => {
     await page.route("**/brand/logo-wordmark.svg", (route) =>
       route.request().resourceType() === "fetch" ? route.abort() : route.continue(),

@@ -45,6 +45,8 @@ test.describe("the header logo on the home page", () => {
   test("the letters enter one after another, left to right", async ({ page }) => {
     await open(page, "/en");
     await expect.poll(() => opacities(page)).toEqual([0, 0, 0, 0, 0, 0]);
+    await expect(page.locator("html")).toHaveAttribute("data-hero-logo", "on");
+    await expect(page.locator("html")).not.toHaveAttribute("data-arrival");
     await scrollPastHero(page);
     await page.waitForTimeout(250);
     const mid = await opacities(page);
