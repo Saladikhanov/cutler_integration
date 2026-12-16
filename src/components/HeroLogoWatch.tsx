@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 import { holdInstant, watchArrival } from "@/lib/arrival";
-import { HEADER_EDGE_PX } from "@/lib/hero-logo";
+import { HEADER_EDGE_PX, HEADER_TOP_PX } from "@/lib/hero-logo";
 
 export function HeroLogoWatch() {
   useLayoutEffect(() => {
@@ -12,7 +12,12 @@ export function HeroLogoWatch() {
     const set = (onScreen: boolean) => {
       root.dataset.heroLogo = onScreen ? "on" : "off";
     };
-    const stop = watchArrival(() => set(target.getBoundingClientRect().bottom > HEADER_EDGE_PX));
+    const setTop = () => root.toggleAttribute("data-header-top", window.scrollY <= HEADER_TOP_PX);
+    const stop = watchArrival(() => {
+      set(target.getBoundingClientRect().bottom > HEADER_EDGE_PX);
+      setTop();
+    });
+    window.addEventListener("scroll", setTop, { passive: true });
     const observer = new IntersectionObserver(([entry]) => set(entry.isIntersecting), {
       rootMargin: `-${HEADER_EDGE_PX}px 0px 0px 0px`,
     });
@@ -20,6 +25,8 @@ export function HeroLogoWatch() {
     return () => {
       stop();
       observer.disconnect();
+      window.removeEventListener("scroll", setTop);
+      root.removeAttribute("data-header-top");
       holdInstant(100);
       delete root.dataset.heroLogo;
     };

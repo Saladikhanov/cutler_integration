@@ -45,7 +45,9 @@ export default async function Home() {
 
   return (
     <main id="main" className="flex-1 text-ink">
-      <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-between gap-10 px-4 pt-10 pb-8 sm:px-6">
+      <section
+        className={`relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-between gap-10 px-4 pt-10 pb-8 sm:px-6 ${hasPhotos ? "max-sm:-mt-[calc(4.5rem+3px)] max-sm:min-h-svh max-sm:pt-[calc(7rem+3px)]" : ""}`}
+      >
         <div className="my-auto">
           <div
             className={`hero-wordmark relative z-[2] [clip-path:inset(0_-20vw)] ${hasPhotos ? "text-photo-ink sm:text-ink" : ""}`}
