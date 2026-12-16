@@ -23,7 +23,7 @@ export async function Header() {
   ]);
   const destination = shop ? getDestination(shop, locale) : null;
   return (
-    <header className="fade-in sticky top-0 z-40 border-b-3 border-ink bg-bg">
+    <header data-site-header className="fade-in sticky top-0 z-40 border-b-3 border-ink bg-bg">
       <div className="flex h-18 w-full items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"

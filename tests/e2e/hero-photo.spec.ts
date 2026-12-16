@@ -107,3 +107,19 @@ test.describe("home hero: the barbershop photo slot", () => {
     }
   });
 });
+
+test.describe("home header over the photo", () => {
+  test("phones: see-through at the top, solid once the page scrolls", async ({ page }) => {
+    await page.goto("/");
+    test.skip((page.viewportSize()?.width ?? 0) >= 640, "wide screens keep a solid header");
+    test.skip((await page.locator("[data-hero-photo]").count()) === 0, "no home photos");
+    const header = page.locator("[data-site-header]");
+    const clear = "rgba(0, 0, 0, 0)";
+
+    await expect(header).toHaveCSS("background-color", clear);
+    expect((await page.locator("[data-hero-photo]").boundingBox())!.y).toBeLessThanOrEqual(1);
+
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(header).not.toHaveCSS("background-color", clear);
+  });
+});

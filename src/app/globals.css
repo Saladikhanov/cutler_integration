@@ -605,6 +605,33 @@ html[data-bar="off"] [data-mobile-bar] {
 }
 
 /*
+  Phones, home page with photos: at the very top the header is see-through over the hero photo (its buttons keep their
+  fills); once the page scrolls it is solid again (HeroLogoWatch sets data-header-top).
+*/
+@media (max-width: 39.99rem) {
+  [data-site-header] {
+    transition:
+      background-color 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  html[data-header-top]:has([data-hero-photo="photos"]) [data-site-header] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  html[data-arrival] [data-site-header] {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-header] {
+    transition: none;
+  }
+}
+
+/*
   Which of the home hero's photos shows: the one `data-current` names (0 on first paint, then advanced by HomePhotoRotation), with a fade between them. Up to four photos, as in the Studio.
 */
 [data-hero-photo] > [data-i] {
